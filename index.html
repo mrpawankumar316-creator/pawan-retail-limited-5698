@@ -1,701 +1,2049 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Pawan Retail Limited — Premium</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #F7F7F5; --surface: #FFFFFF; --text: #171717; --text-dim: #777777;
-  --accent: #B38A45; --accent-hover: #967136; --border: #EAEAEA;
-  --success: #16865B; --danger: #D64545;
-  --font-display: 'Playfair Display', serif; --font-body: 'Inter', sans-serif;
-  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04); --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
-  --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); background-color: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; padding-bottom: 80px; }
-img { max-width: 100%; display: block; object-fit: cover; }
-button { font-family: inherit; cursor: pointer; border: none; background: none; }
-a { text-decoration: none; color: inherit; }
-input, textarea, select { font-family: inherit; font-size: 14px; width: 100%; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Pawan Retail Limited · Luxury</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Firebase SDK (compat for simplicity) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-@keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulseScore { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(179,138,69,0.4); } 50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(179,138,69,0.1); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(179,138,69,0); } }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #171717;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* HEADER & NAV */
-.header { position: sticky; top: 0; z-index: 100; background: rgba(247, 247, 245, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 16px 24px; }
-.header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-.logo { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
-.logo span { color: var(--accent); }
-.nav-desktop { display: none; gap: 32px; }
-@media (min-width: 900px) { .nav-desktop { display: flex; } }
-.nav-desktop button { font-size: 13px; font-weight: 500; color: var(--text-dim); transition: color var(--transition); }
-.nav-desktop button:hover, .nav-desktop button.active { color: var(--accent); }
-.header-actions { display: flex; align-items: center; gap: 16px; }
-.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--surface); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; cursor: pointer; }
-.btn-logout { font-size: 12px; color: var(--danger); font-weight: 500; }
+    :root {
+      --cream: #F7F7F5;
+      --gold: #B38A45;
+      --gold-light: #D4AF77;
+      --text: #171717;
+      --gray: #6B6B6B;
+      --border: #E8E8E6;
+      --success: #2E7D32;
+      --error: #C62828;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-height: 72px;
+      --bottom-nav-height: 64px;
+    }
 
-.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: space-around; }
-@media (min-width: 900px) { .bottom-nav { display: none; } }
-.bottom-nav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: var(--text-dim); }
-.bottom-nav button.active { color: var(--accent); }
-.bottom-nav button svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; }
+    /* ----- TYPOGRAPHY & UTILS ----- */
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
 
-/* LAYOUT & UI */
-.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
-.page { display: none; animation: fadeUp var(--transition) both; }
-.page.active { display: block; }
-h2.section-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 24px; }
-.text-dim { color: var(--text-dim); }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* BUTTONS & FORMS */
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; font-size: 13px; font-weight: 600; border-radius: var(--radius-sm); transition: all var(--transition); text-transform: uppercase; }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-.btn-outline { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-.btn-block { width: 100%; }
-.btn-sm { padding: 8px 16px; font-size: 11px; }
-.btn-danger { background: var(--danger); color: #fff; }
-.btn-success { background: var(--success); color: #fff; }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+    }
 
-.form-group { margin-bottom: 20px; }
-.form-label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 8px; }
-.form-input { padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
-.form-input:focus { outline: none; border-color: var(--accent); }
-.auth-card { max-width: 400px; margin: 40px auto; background: var(--surface); padding: 40px; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border 0.2s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
 
-/* HOME & PRODUCTS */
-.hero { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 64px 32px; text-align: center; margin-bottom: 48px; }
-.hero h1 { font-family: var(--font-display); font-size: 48px; margin-bottom: 16px; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
-@media (max-width: 600px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-.product-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; transition: transform var(--transition); }
-.product-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-.product-image { width: 100%; aspect-ratio: 4/5; }
-.product-info { padding: 16px; }
-.product-name { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.product-price { font-size: 16px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+      background: var(--cream);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:hover { background: #EFEFEA; }
+    .btn-gold {
+      background: var(--gold);
+      color: #FFFFFF;
+      border: none;
+    }
+    .btn-gold:hover { background: #9E7A3C; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--cream); }
+    .btn-danger {
+      background: var(--error);
+      color: white;
+      border: none;
+    }
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
 
-/* PROFILE SCORE ANIMATION */
-.score-display { 
-  width: 120px; height: 120px; border-radius: 50%; 
-  background: linear-gradient(135deg, var(--accent), #d4af37); 
-  color: white; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  margin: 0 auto 24px; animation: pulseScore 2s infinite;
-}
-.score-display span { font-size: 36px; font-weight: 700; line-height: 1; }
-.score-display small { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-6 { gap: 24px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-6 { margin-bottom: 24px; }
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .text-center { text-align: center; }
+    .text-gold { color: var(--gold); }
+    .text-gray { color: var(--gray); }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .w-full { width: 100%; }
+    .rounded { border-radius: var(--radius); }
+    .rounded-sm { border-radius: var(--radius-sm); }
+    .border { border: 1px solid var(--border); }
+    .bg-cream { background: var(--cream); }
+    .bg-white { background: #FFFFFF; }
+    .shadow-sm { box-shadow: var(--shadow-sm); }
+    .shadow-md { box-shadow: var(--shadow-md); }
+    .hidden { display: none !important; }
 
-/* TABLES */
-.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-th { padding: 16px; font-size: 12px; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); background: #FAFAFA; }
-td { padding: 16px; font-size: 14px; border-bottom: 1px solid var(--border); }
+    /* ----- NAVIGATION ----- */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: var(--nav-height);
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-height);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 8px;
+    }
+    .bottom-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 100%;
+    }
+    .bottom-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      color: var(--gray);
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .bottom-nav a.active { color: var(--gold); }
+    .bottom-nav a .icon { font-size: 1.2rem; }
 
-/* MODAL & ALERTS */
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
-.modal-box { background: var(--surface); border-radius: var(--radius-md); padding: 32px; max-width: 400px; width: 100%; text-align: center; border: 1px solid var(--danger); }
-.spinner { width: 24px; height: 24px; border: 3px solid #ddd; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 40px auto; }
-.feedback-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; padding: 14px; text-align: center; font-size: 14px; color: #fff; }
-.fb-success { background: var(--success); }
-.fb-error { background: var(--danger); }
-</style>
+    /* ----- BANNERS ----- */
+    #banner-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .banner {
+      width: 100%;
+      padding: 12px 24px;
+      text-align: center;
+      font-weight: 500;
+      color: white;
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+      pointer-events: auto;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .banner.show { transform: translateY(0); }
+    .banner.success { background: var(--success); }
+    .banner.error { background: var(--error); }
+    .banner.info { background: var(--gold); }
+
+    /* ----- SPINNER ----- */
+    .spinner-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      backdrop-filter: blur(2px);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ----- MAIN LAYOUT ----- */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 100px;
+      min-height: calc(100vh - var(--nav-height));
+    }
+
+    /* ----- CARDS & GRIDS ----- */
+    .card {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    /* ----- SCORE BADGE ----- */
+    .score-badge {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F5E6D3, var(--gold));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      box-shadow: 0 0 0 0 rgba(179, 138, 69, 0.6);
+      animation: pulse-gold 2s infinite;
+      margin: 0 auto;
+    }
+    @keyframes pulse-gold {
+      0% { box-shadow: 0 0 0 0 rgba(179, 138, 69, 0.6); }
+      70% { box-shadow: 0 0 0 24px rgba(179, 138, 69, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(179, 138, 69, 0); }
+    }
+    .score-value {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* ----- MODAL / POPUP ----- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      padding: 24px;
+    }
+    .modal {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .modal h2 {
+      margin-bottom: 12px;
+    }
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 16px 0;
+    }
+
+    /* ----- TABLES ----- */
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--cream);
+      font-weight: 600;
+      color: var(--gray);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 768px) {
+      .top-nav .nav-links { display: none; }
+      .top-nav { padding: 0 16px; }
+      .bottom-nav { display: block; }
+      main { padding: 24px 16px 100px; }
+      h1 { font-size: 1.6rem; }
+      .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+      .card { padding: 16px; }
+      .score-badge { width: 110px; height: 110px; }
+      .score-value { font-size: 2.2rem; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .btn { padding: 10px 18px; font-size: 0.85rem; }
+    }
+
+    /* ----- MISC ----- */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+    .product-card-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: var(--cream);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-placed { background: #E3F2FD; color: #1565C0; }
+    .status-making { background: #FFF8E1; color: #B38A45; }
+    .status-delivered { background: #E8F5E9; color: #2E7D32; }
+    .status-suspended { background: #FFEBEE; color: #C62828; }
+    .status-blocked { background: #F3E5F5; color: #6A1B9A; }
+    .status-active { background: #E8F5E9; color: #2E7D32; }
+
+    .rating-stars {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    .rating-stars span {
+      color: #DDD;
+      transition: color 0.2s;
+    }
+    .rating-stars span.active { color: var(--gold); }
+  </style>
 </head>
 <body>
 
-<header class="header">
-  <div class="header-inner">
-    <div class="logo" onclick="Router.go('home')">PRL<span>.</span></div>
-    <div class="nav-desktop" id="navDesktop"></div>
-    <div class="header-actions" id="navUser"></div>
+<!-- BANNER CONTAINER -->
+<div id="banner-container"></div>
+
+<!-- TOP NAVIGATION -->
+<nav class="top-nav" id="topNav">
+  <a href="#/home" class="nav-brand">PAWAN <span>RETAIL</span></a>
+  <div class="nav-links" id="navLinks">
+    <!-- Dynamically rendered by JS -->
   </div>
-</header>
+  <div class="nav-actions" id="navActions">
+    <!-- Dynamically rendered -->
+  </div>
+</nav>
 
-<main class="container" id="app">
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-inner" id="bottomNavInner">
+    <!-- Dynamically rendered -->
+  </div>
+</nav>
+
+<!-- MAIN APP CONTAINER -->
+<main id="app"></main>
+
+<!-- MODAL CONTAINER -->
+<div id="modalContainer"></div>
+
+<!-- SPINNER OVERLAY (hidden by default) -->
+<div id="spinnerOverlay" class="spinner-overlay hidden">
   <div class="spinner"></div>
-</main>
+</div>
 
-<nav class="bottom-nav" id="bottomNav"></nav>
+<script>
+  // ============================================================
+  // FIREBASE CONFIGURATION
+  // ============================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyAZy_JeQH7Ofvqru2DME1EsH59Yh5JtRjs",
+    authDomain: "pawan-retail-limited07.firebaseapp.com",
+    projectId: "pawan-retail-limited07",
+    storageBucket: "pawan-retail-limited07.firebasestorage.app",
+    messagingSenderId: "595261097611",
+    appId: "1:595261097611:web:88a136d144129b142b368e"
+  };
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
 
-<!-- PART 2 GOES HERE --><script>
-/* ================= FIREBASE INIT ================= */
-const firebaseConfig = {
-  apiKey: "AIzaSyAZy_JeQH7Ofvqru2DME1EsH59Yh5JtRjs",
-  authDomain: "pawan-retail-limited07.firebaseapp.com",
-  projectId: "pawan-retail-limited07",
-  storageBucket: "pawan-retail-limited07.firebasestorage.app",
-  messagingSenderId: "595261097611",
-  appId: "1:595261097611:web:88a136d144129b142b368e"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-const FV = firebase.firestore.FieldValue;
+  // ============================================================
+  // GLOBAL STATE
+  // ============================================================
+  const U = {
+    auth: auth,
+    db: db,
+    currentUser: null,       // firebase user object
+    userProfile: null,       // firestore user document data
+    adminMode: false,
+    duplicateCheckInterval: null,
+    // Utility: escape HTML
+    esc: function(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        if (m === '"') return '&quot;';
+        if (m === "'") return '&#39;';
+        return m;
+      });
+    },
+    // Generate random code
+    generateUserCode: function() {
+      return Math.floor(100000 + Math.random() * 900000).toString();
+    },
+    generateReferralCode: function() {
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const numbers = '0123456789';
+      let code = '';
+      for (let i = 0; i < 3; i++) code += letters.charAt(Math.floor(Math.random() * letters.length));
+      for (let i = 0; i < 4; i++) code += numbers.charAt(Math.floor(Math.random() * numbers.length));
+      return code;
+    },
+    // Format date
+    formatDate: function(timestamp) {
+      if (!timestamp) return '—';
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    },
+    formatDateTime: function(timestamp) {
+      if (!timestamp) return '—';
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    },
+    // Show banner
+    showBanner: function(message, type) {
+      const container = document.getElementById('banner-container');
+      const banner = document.createElement('div');
+      banner.className = `banner ${type || 'info'}`;
+      banner.textContent = message;
+      container.appendChild(banner);
+      requestAnimationFrame(() => banner.classList.add('show'));
+      setTimeout(() => {
+        banner.classList.remove('show');
+        setTimeout(() => banner.remove(), 500);
+      }, 4000);
+    },
+    // Show spinner
+    showSpinner: function() {
+      document.getElementById('spinnerOverlay').classList.remove('hidden');
+    },
+    hideSpinner: function() {
+      document.getElementById('spinnerOverlay').classList.add('hidden');
+    },
+    // Navigate
+    navigate: function(hash) {
+      window.location.hash = hash;
+    },
+    // Get current hash route
+    getRoute: function() {
+      return window.location.hash.replace('#', '') || '/home';
+    }
+  };
 
-const S = { user: null, profile: null, isAdmin: false, timerInterval: null };
-const U = {
-  esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
-  money: n => '₹' + Number(n || 0).toLocaleString('en-IN'),
-  ini: n => (n || 'U').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
-  isMob: m => /^\d{10}$/.test(m)
-};
+  // ============================================================
+  // AUTHENTICATION & USER PROFILE
+  // ============================================================
 
-function feedback(text, type = 'success') {
-  const old = document.querySelector('.feedback-banner');
-  if (old) old.remove();
-  const b = document.createElement('div');
-  b.className = `feedback-banner fb-${type}`;
-  b.textContent = text;
-  document.body.appendChild(b);
-  setTimeout(() => { b.style.opacity = '0'; setTimeout(() => b.remove(), 300); }, 3000);
-}
-
-/* ================= ROUTING ================= */
-const Router = {
-  go: key => location.hash = '#/' + key,
-  async render() {
-    const hash = location.hash.replace('#/', '').split('/');
-    const page = hash[0] || 'home';
-    const param = hash[1];
-    const app = document.getElementById('app');
-    
-    if (!S.profile && !['login', 'register', 'home', 'shop'].includes(page)) return this.go('login');
-    if (S.profile && ['login', 'register'].includes(page)) return this.go(S.isAdmin ? 'admin-dashboard' : 'home');
-
-    app.innerHTML = '<div class="spinner"></div>';
-    UI.updateNav();
-
+  // Auth state observer
+  auth.onAuthStateChanged(async function(user) {
+    U.showSpinner();
     try {
-      if (page === 'home') await Pages.home();
-      else if (page === 'login') Pages.login();
-      else if (page === 'register') Pages.register();
-      else if (page === 'shop') await Pages.shop();
-      else if (page === 'product') await Pages.productDetail(param);
-      else if (page === 'orders') await Pages.orders();
-      else if (page === 'order-detail') await Pages.orderDetail(param);
-      else if (page === 'profile') Pages.profile();
-      else if (page === 'profile-edit') Pages.profileEdit();
-      else if (page === 'referral') await Pages.referral();
-      else if (page === 'admin-dashboard') await Pages.adminDashboard();
-      else if (page === 'admin-users') await Pages.adminUsers();
-      else if (page === 'admin-user-edit') await Pages.adminUserEdit(param);
-      else if (page === 'admin-products') await Pages.adminProducts();
-      else if (page === 'admin-orders') await Pages.adminOrders();
-    } catch (e) {
-      app.innerHTML = `<div style="color:red;text-align:center;padding:20px;">Error: ${e.message}</div>`;
-    }
-  }
-};
-window.Router = Router;
-window.addEventListener('hashchange', () => Router.render());
-
-/* ================= UI LOGIC ================= */
-const UI = {
-  updateNav() {
-    const navD = document.getElementById('navDesktop');
-    const navU = document.getElementById('navUser');
-    const navB = document.getElementById('bottomNav');
-    
-    if (!S.profile) {
-      navD.innerHTML = '';
-      navU.innerHTML = `<button class="btn btn-sm btn-outline" onclick="Router.go('login')">Sign In</button>`;
-      navB.innerHTML = `
-        <button onclick="Router.go('home')" class="${location.hash.includes('home')?'active':''}"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Home</button>
-        <button onclick="Router.go('shop')" class="${location.hash.includes('shop')?'active':''}"><svg viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>Shop</button>
-      `;
-      return;
-    }
-
-    navU.innerHTML = `
-      <div class="avatar" onclick="Router.go('${S.isAdmin?'admin-dashboard':'profile'}')">${U.ini(S.profile.name)}</div>
-      <button class="btn-logout" onclick="Auth.logout()">Logout</button>
-    `;
-
-    const links = S.isAdmin 
-      ? [['admin-dashboard','Dashboard'],['admin-users','Users'],['admin-products','Products'],['admin-orders','Orders']]
-      : [['home','Home'],['shop','Shop'],['orders','Orders'],['referral','Referral'],['profile','Profile']];
-    
-    navD.innerHTML = links.map(l => `<button onclick="Router.go('${l[0]}')" class="${location.hash.includes(l[0])?'active':''}">${l[1]}</button>`).join('');
-    
-    const icons = {
-      'home': '<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>',
-      'shop': '<path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>',
-      'orders': '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>',
-      'referral': '<path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>',
-      'profile': '<path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>',
-      'admin-dashboard': '<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>',
-      'admin-users': '<path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>',
-      'admin-products': '<path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
-      'admin-orders': '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>'
-    };
-
-    navB.innerHTML = links.map(l => `
-      <button onclick="Router.go('${l[0]}')" class="${location.hash.includes(l[0])?'active':''}">
-        <svg viewBox="0 0 24 24">${icons[l[0]] || icons['home']}</svg>
-        ${l[1]}
-      </button>
-    `).join('');
-  }
-};
-
-/* ================= AUTH & TIMER ================= */
-const Auth = {
-  init() {
-    auth.onAuthStateChanged(async user => {
-      S.user = user;
       if (user) {
-        const snap = await db.collection('users').doc(user.uid).get();
-        if (snap.exists) {
-          S.profile = { id: snap.id, ...snap.data() };
-          S.isAdmin = S.profile.role === 'admin';
-          
-          if (S.profile.mobile && !S.isAdmin) {
-            const q = await db.collection('users').where('mobile', '==', S.profile.mobile).get();
-            if (q.size > 1) setTimeout(() => this.showDuplicatePopup(), 1000);
+        U.currentUser = user;
+        // Fetch user profile from Firestore
+        const userDoc = await db.collection('users').doc(user.uid).get();
+        if (userDoc.exists) {
+          U.userProfile = { uid: user.uid, ...userDoc.data() };
+          // Check for duplicate mobile
+          await checkDuplicateMobile();
+          // Check suspension status
+          if (U.userProfile.status === 'suspended' || U.userProfile.status === 'blocked') {
+            // Check if suspension expired
+            if (U.userProfile.status === 'suspended' && U.userProfile.suspendedUntil) {
+              const suspendedUntil = U.userProfile.suspendedUntil.toDate ? U.userProfile.suspendedUntil.toDate() : new Date(U.userProfile.suspendedUntil);
+              if (new Date() > suspendedUntil) {
+                // Lift suspension
+                await db.collection('users').doc(user.uid).update({ status: 'active', suspendedUntil: null });
+                U.userProfile.status = 'active';
+              } else {
+                // Still suspended, force logout
+                U.showBanner('Account suspended. Please contact support.', 'error');
+                await auth.signOut();
+                return;
+              }
+            } else if (U.userProfile.status === 'blocked') {
+              U.showBanner('Account blocked. Please contact support.', 'error');
+              await auth.signOut();
+              return;
+            }
           }
+        } else {
+          // No profile found - create one (shouldn't happen normally)
+          U.userProfile = null;
+          U.showBanner('Profile not found. Please register.', 'error');
+          await auth.signOut();
+          return;
         }
       } else {
-        S.profile = null; S.isAdmin = false;
-        if (S.timerInterval) clearInterval(S.timerInterval);
+        U.currentUser = null;
+        U.userProfile = null;
+        // Clear duplicate check interval
+        if (U.duplicateCheckInterval) {
+          clearInterval(U.duplicateCheckInterval);
+          U.duplicateCheckInterval = null;
+        }
       }
-      if (!location.hash || location.hash === '#/login') {
-        location.hash = '#/' + (S.profile ? (S.isAdmin ? 'admin-dashboard' : 'home') : 'home');
-      }
+    } catch (err) {
+      console.error('Auth state error:', err);
+      U.showBanner('Authentication error: ' + err.message, 'error');
+    } finally {
+      U.hideSpinner();
       Router.render();
-    });
-  },
-  showDuplicatePopup() {
-    if (document.getElementById('dupPopup')) return;
-    const p = document.createElement('div');
-    p.id = 'dupPopup';
-    p.className = 'modal-overlay';
-    p.innerHTML = `
-      <div class="modal-box">
-        <h2 style="color:var(--danger);margin-bottom:12px;">Duplicate Mobile Found</h2>
-        <p style="color:var(--text-dim);font-size:14px;margin-bottom:20px;">This mobile number is linked to multiple accounts. Change it immediately or your account will be suspended.</p>
-        <div style="font-family:monospace;font-size:24px;font-weight:700;color:var(--accent);margin-bottom:20px" id="timerDisplay">05:00</div>
-        <button class="btn btn-primary btn-block" onclick="Router.go('profile-edit');document.getElementById('dupPopup').remove()">Change Mobile Now</button>
-      </div>`;
-    document.body.appendChild(p);
+    }
+  });
 
-    let timeLeft = 300;
-    if (S.timerInterval) clearInterval(S.timerInterval);
-    S.timerInterval = setInterval(async () => {
-      timeLeft--;
-      const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
-      const s = (timeLeft % 60).toString().padStart(2, '0');
-      const disp = document.getElementById('timerDisplay');
-      if(disp) disp.textContent = `${m}:${s}`;
-      if(timeLeft <= 0) {
-        clearInterval(S.timerInterval);
-        await this.autoSuspend();
+  // Check for duplicate mobile
+  async function checkDuplicateMobile() {
+    if (!U.userProfile || !U.userProfile.mobile) return;
+    
+    try {
+      const snapshot = await db.collection('users').where('mobile', '==', U.userProfile.mobile).get();
+      // Filter out current user
+      const duplicates = snapshot.docs.filter(doc => doc.id !== U.currentUser.uid);
+      
+      if (duplicates.length > 0) {
+        // Duplicate found - show countdown popup
+        showDuplicateMobilePopup();
+      }
+    } catch (err) {
+      console.error('Duplicate check error:', err);
+    }
+  }
+
+  function showDuplicateMobilePopup() {
+    // Clear existing interval
+    if (U.duplicateCheckInterval) {
+      clearInterval(U.duplicateCheckInterval);
+    }
+    
+    const modalContainer = document.getElementById('modalContainer');
+    modalContainer.innerHTML = `
+      <div class="modal-backdrop" id="duplicateModal">
+        <div class="modal">
+          <h2>⚠️ Duplicate Mobile Found</h2>
+          <p class="text-gray">Your mobile number matches another account. Change it within 5 minutes or your account will be suspended for 24 hours.</p>
+          <div class="timer-display" id="duplicateTimer">05:00</div>
+          <button class="btn btn-gold w-full" id="goToProfileEdit">Change Mobile Number Now</button>
+        </div>
+      </div>
+    `;
+    
+    // Start countdown
+    let secondsLeft = 300; // 5 minutes
+    const timerEl = document.getElementById('duplicateTimer');
+    
+    U.duplicateCheckInterval = setInterval(async function() {
+      secondsLeft--;
+      const mins = Math.floor(secondsLeft / 60);
+      const secs = secondsLeft % 60;
+      timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      
+      if (secondsLeft <= 0) {
+        clearInterval(U.duplicateCheckInterval);
+        U.duplicateCheckInterval = null;
+        // Suspend user
+        try {
+          const suspendedUntil = new Date();
+          suspendedUntil.setHours(suspendedUntil.getHours() + 24);
+          await db.collection('users').doc(U.currentUser.uid).update({
+            status: 'suspended',
+            suspendedUntil: firebase.firestore.Timestamp.fromDate(suspendedUntil)
+          });
+          U.showBanner('Account suspended for 24 hours due to duplicate mobile.', 'error');
+          await auth.signOut();
+          modalContainer.innerHTML = '';
+        } catch (err) {
+          console.error('Suspend error:', err);
+        }
       }
     }, 1000);
-  },
-  async autoSuspend() {
-    try {
-      const suspendUntil = new Date(Date.now() + 24 * 60 * 60 * 1000);
-      await db.collection('users').doc(S.user.uid).update({ status: 'suspended', suspendUntil: suspendUntil });
-      const p = document.getElementById('dupPopup');
-      if(p) p.remove();
-      await auth.signOut();
-      feedback('Account suspended for 24 hours.', 'error');
-      Router.render();
-    } catch(e) { console.error(e); }
-  },
-  logout() { 
-    if (S.timerInterval) clearInterval(S.timerInterval); 
-    auth.signOut().then(() => { feedback('Logged out', 'success'); Router.go('home'); }); 
-  }
-};
-Auth.init();
-</script>
-<!-- PART 3 GOES HERE --><script>
-const Pages = {
-  login() {
-    document.getElementById('app').innerHTML = `
-      <div class="auth-card page active">
-        <h2 class="section-title" style="text-align:center">Welcome Back</h2>
-        <div class="form-group"><label class="form-label">Email</label><input type="email" id="lEmail" class="form-input"></div>
-        <div class="form-group"><label class="form-label">Password</label><input type="password" id="lPass" class="form-input"></div>
-        <button class="btn btn-primary btn-block" onclick="doLogin(this)">Sign In</button>
-        <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-dim)">New here? <a href="#/register" style="color:var(--accent)">Register</a></p>
-      </div>`;
-  },
-  register() {
-    document.getElementById('app').innerHTML = `
-      <div class="auth-card page active">
-        <h2 class="section-title" style="text-align:center">Create Account</h2>
-        <div class="form-group"><label class="form-label">Full Name</label><input id="rName" class="form-input"></div>
-        <div class="form-group"><label class="form-label">Email</label><input type="email" id="rEmail" class="form-input"></div>
-        <div class="form-group"><label class="form-label">Mobile</label><input type="tel" id="rMobile" maxlength="10" class="form-input"></div>
-        <div class="form-group"><label class="form-label">Referral Code (Optional)</label><input id="rReferral" class="form-input" style="text-transform:uppercase"></div>
-        <div class="form-group"><label class="form-label">Password</label><input type="password" id="rPass" class="form-input"></div>
-        <button class="btn btn-primary btn-block" onclick="doRegister(this)">Register</button>
-      </div>`;
-  },
-
-  async home() {
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <div class="hero">
-          <h1>Elevate Your Style.</h1>
-          <p class="text-dim">Discover our exclusive collection of premium essentials.</p>
-          <button class="btn btn-primary" onclick="Router.go('shop')">Shop Now</button>
-        </div>
-        <h2 class="section-title">New Arrivals</h2>
-        <div class="product-grid" id="homeGrid"></div>
-      </div>`;
-    const snap = await db.collection('products').limit(8).get();
-    const grid = document.getElementById('homeGrid');
-    if (snap.empty) { grid.innerHTML = '<p class="text-dim">No products.</p>'; return; }
-    grid.innerHTML = snap.docs.map(d => {
-      const p = d.data(); const img = (p.images && p.images[0]) || '';
-      return `<div class="product-card" onclick="Router.go('product/${d.id}')">
-        <img src="${U.esc(img)}" class="product-image">
-        <div class="product-info"><h3 class="product-name">${U.esc(p.name)}</h3><div class="product-price">${U.money(p.price)}</div></div>
-      </div>`;
-    }).join('');
-  },
-
-  async shop() {
-    document.getElementById('app').innerHTML = `<div class="page active"><h2 class="section-title">All Products</h2><div class="product-grid" id="shopGrid"></div></div>`;
-    const snap = await db.collection('products').get();
-    const grid = document.getElementById('shopGrid');
-    if (snap.empty) { grid.innerHTML = '<p class="text-dim">No products.</p>'; return; }
-    grid.innerHTML = snap.docs.map(d => {
-      const p = d.data(); const img = (p.images && p.images[0]) || '';
-      return `<div class="product-card" onclick="Router.go('product/${d.id}')">
-        <img src="${U.esc(img)}" class="product-image">
-        <div class="product-info"><h3 class="product-name">${U.esc(p.name)}</h3><div class="product-price">${U.money(p.price)}</div></div>
-      </div>`;
-    }).join('');
-  },
-
-  async productDetail(id) {
-    const snap = await db.collection('products').doc(id).get();
-    if (!snap.exists) { feedback('Product not found', 'error'); return Router.go('shop'); }
-    const p = snap.data();
-    const imgs = p.images || [];
     
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <button class="btn btn-outline btn-sm" onclick="Router.go('shop')" style="margin-bottom:24px">← Back</button>
-        <div class="product-detail-grid">
-          <div class="gallery">
-            <img src="${U.esc(imgs[0]||'')}" class="gallery-main" id="mainImg">
-            <div class="gallery-thumbs">
-              ${imgs.map((src, i) => `<img src="${U.esc(src)}" class="gallery-thumb ${i===0?'active':''}" onclick="document.getElementById('mainImg').src=this.src; document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active')">`).join('')}
+    // Go to profile edit button
+    document.getElementById('goToProfileEdit').onclick = function() {
+      modalContainer.innerHTML = '';
+      if (U.duplicateCheckInterval) {
+        clearInterval(U.duplicateCheckInterval);
+        U.duplicateCheckInterval = null;
+      }
+      U.navigate('/profile-edit');
+    };
+  }
+
+  // ============================================================
+  // REGISTRATION
+  // ============================================================
+  async function registerUser(name, email, mobile, password, referralCode) {
+    U.showSpinner();
+    try {
+      // Check if mobile exists
+      const mobileCheck = await db.collection('users').where('mobile', '==', mobile).get();
+      if (!mobileCheck.empty) {
+        throw new Error('Mobile number already registered. Please use a different number.');
+      }
+      
+      // Check referral code if provided
+      let referredBy = null;
+      if (referralCode && referralCode.trim() !== '') {
+        const referrerCheck = await db.collection('users').where('referralCode', '==', referralCode.trim().toUpperCase()).get();
+        if (!referrerCheck.empty) {
+          referredBy = referrerCheck.docs[0].id;
+        }
+      }
+      
+      // Create auth user
+      const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+      const uid = userCredential.user.uid;
+      
+      // Generate codes
+      const userCode = U.generateUserCode();
+      const newReferralCode = U.generateReferralCode();
+      
+      // Create Firestore user document
+      await db.collection('users').doc(uid).set({
+        userCode: userCode,
+        name: name,
+        email: email,
+        mobile: mobile,
+        address: '',
+        referralCode: newReferralCode,
+        referredBy: referredBy,
+        score: 20,
+        role: 'user',
+        status: 'active',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      
+      // Auto-logout
+      await auth.signOut();
+      U.showBanner('Registration successful! Please login.', 'success');
+      U.navigate('/home');
+      // Render login form
+      Router.render();
+    } catch (err) {
+      console.error('Registration error:', err);
+      U.showBanner(err.message, 'error');
+    } finally {
+      U.hideSpinner();
+    }
+  }
+
+  // ============================================================
+  // LOGIN
+  // ============================================================
+  async function loginUser(email, password) {
+    U.showSpinner();
+    try {
+      await auth.signInWithEmailAndPassword(email, password);
+      U.showBanner('Welcome back!', 'success');
+    } catch (err) {
+      console.error('Login error:', err);
+      U.showBanner(err.message, 'error');
+    } finally {
+      U.hideSpinner();
+    }
+  }
+
+  // ============================================================
+  // LOGOUT
+  // ============================================================
+  async function logoutUser() {
+    U.showSpinner();
+    try {
+      await auth.signOut();
+      U.showBanner('Logged out successfully.', 'success');
+      U.navigate('/home');
+    } catch (err) {
+      U.showBanner(err.message, 'error');
+    } finally {
+      U.hideSpinner();
+    }
+  }
+
+  // ============================================================
+  // ROUTER
+  // ============================================================
+  const Router = {
+    render: function() {
+      const app = document.getElementById('app');
+      const route = U.getRoute();
+      const parts = route.split('/').filter(p => p);
+      
+      // Update navigation
+      this.updateNav();
+      
+      // Route matching
+      if (!U.currentUser) {
+        // Public routes
+        if (route === '/home' || route === '/') {
+          this.renderHome(app);
+        } else if (route === '/shop') {
+          this.renderShop(app);
+        } else if (route.startsWith('/product/')) {
+          const id = parts[1];
+          this.renderProduct(app, id);
+        } else if (route === '/login') {
+          this.renderLogin(app);
+        } else if (route === '/register') {
+          this.renderRegister(app);
+        } else {
+          // Default to home for unauthenticated
+          this.renderHome(app);
+        }
+      } else {
+        // Authenticated routes
+        if (route === '/home' || route === '/') {
+          this.renderHome(app);
+        } else if (route === '/shop') {
+          this.renderShop(app);
+        } else if (route.startsWith('/product/')) {
+          const id = parts[1];
+          this.renderProduct(app, id);
+        } else if (route === '/orders') {
+          this.renderOrders(app);
+        } else if (route.startsWith('/order-detail/')) {
+          const id = parts[1];
+          this.renderOrderDetail(app, id);
+        } else if (route === '/profile') {
+          this.renderProfile(app);
+        } else if (route === '/profile-edit') {
+          this.renderProfileEdit(app);
+        } else if (route === '/referral') {
+          this.renderReferral(app);
+        } else if (route === '/admin-dashboard') {
+          this.renderAdminDashboard(app);
+        } else if (route === '/admin-users') {
+          this.renderAdminUsers(app);
+        } else if (route.startsWith('/admin-user-edit/')) {
+          const id = parts[1];
+          this.renderAdminUserEdit(app, id);
+        } else if (route === '/admin-products') {
+          this.renderAdminProducts(app);
+        } else if (route === '/admin-orders') {
+          this.renderAdminOrders(app);
+        } else {
+          this.renderHome(app);
+        }
+      }
+    },
+
+    updateNav: function() {
+      const navLinks = document.getElementById('navLinks');
+      const navActions = document.getElementById('navActions');
+      const bottomNavInner = document.getElementById('bottomNavInner');
+      
+      const isAdmin = U.userProfile && U.userProfile.role === 'admin';
+      const isLoggedIn = !!U.currentUser;
+      
+      if (isLoggedIn) {
+        navLinks.innerHTML = `
+          <a href="#/home" class="${U.getRoute() === '/home' ? 'active' : ''}">Home</a>
+          <a href="#/shop" class="${U.getRoute() === '/shop' ? 'active' : ''}">Shop</a>
+          <a href="#/orders" class="${U.getRoute() === '/orders' ? 'active' : ''}">Orders</a>
+          <a href="#/referral" class="${U.getRoute() === '/referral' ? 'active' : ''}">Referral</a>
+          ${isAdmin ? `<a href="#/admin-dashboard" class="${U.getRoute().startsWith('/admin') ? 'active' : ''}">Admin</a>` : ''}
+        `;
+        navActions.innerHTML = `
+          <a href="#/profile" class="btn btn-outline btn-sm">${U.esc(U.userProfile.name || 'Profile')}</a>
+          <button class="btn btn-sm" onclick="logoutUser()">Logout</button>
+        `;
+        
+        bottomNavInner.innerHTML = `
+          <a href="#/home" class="${U.getRoute() === '/home' ? 'active' : ''}"><span class="icon">🏠</span>Home</a>
+          <a href="#/shop" class="${U.getRoute() === '/shop' ? 'active' : ''}"><span class="icon">🛍️</span>Shop</a>
+          <a href="#/orders" class="${U.getRoute() === '/orders' ? 'active' : ''}"><span class="icon">📦</span>Orders</a>
+          <a href="#/profile" class="${U.getRoute() === '/profile' ? 'active' : ''}"><span class="icon">👤</span>Profile</a>
+          ${isAdmin ? `<a href="#/admin-dashboard" class="${U.getRoute().startsWith('/admin') ? 'active' : ''}"><span class="icon">⚙️</span>Admin</a>` : ''}
+        `;
+      } else {
+        navLinks.innerHTML = `
+          <a href="#/home" class="${U.getRoute() === '/home' ? 'active' : ''}">Home</a>
+          <a href="#/shop" class="${U.getRoute() === '/shop' ? 'active' : ''}">Shop</a>
+        `;
+        navActions.innerHTML = `
+          <a href="#/login" class="btn btn-outline btn-sm">Login</a>
+          <a href="#/register" class="btn btn-gold btn-sm">Register</a>
+        `;
+        
+        bottomNavInner.innerHTML = `
+          <a href="#/home" class="${U.getRoute() === '/home' ? 'active' : ''}"><span class="icon">🏠</span>Home</a>
+          <a href="#/shop" class="${U.getRoute() === '/shop' ? 'active' : ''}"><span class="icon">🛍️</span>Shop</a>
+          <a href="#/login" class="${U.getRoute() === '/login' ? 'active' : ''}"><span class="icon">🔐</span>Login</a>
+          <a href="#/register" class="${U.getRoute() === '/register' ? 'active' : ''}"><span class="icon">📝</span>Register</a>
+        `;
+      }
+    },
+
+    // ----- PAGE RENDERERS -----
+
+    renderHome: function(app) {
+      app.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <div class="card flex flex-col items-center gap-4 p-6" style="background: linear-gradient(135deg, #F7F7F5 0%, #FFFFFF 100%);">
+            <h1 class="text-center" style="font-size: 2.4rem; letter-spacing: -0.04em;">Pawan Retail <span class="text-gold">Limited</span></h1>
+            <p class="text-gray text-center" style="max-width: 500px;">Curated luxury essentials, delivered with elegance.</p>
+            <div class="flex gap-3 mt-2">
+              <a href="#/shop" class="btn btn-gold">Explore Collection</a>
+              ${!U.currentUser ? '<a href="#/register" class="btn btn-outline">Join Now</a>' : ''}
             </div>
           </div>
-          <div class="info">
-            <h1 class="p-detail-title">${U.esc(p.name)}</h1>
-            <div class="p-detail-price">${U.money(p.price)}</div>
-            <p class="p-detail-desc">${U.esc(p.description || 'No description.')}</p>
-            <button class="btn btn-primary btn-block" onclick="feedback('Order Placed Successfully!', 'success')">Place Order</button>
+          
+          <div class="product-grid" id="featuredProducts">
+            <div class="text-center text-gray p-6">Loading featured products...</div>
           </div>
         </div>
-      </div>`;
-  },
+      `;
+      
+      // Load featured products
+      this.loadFeaturedProducts();
+    },
 
-  async orders() {
-    document.getElementById('app').innerHTML = `<div class="page active"><h2 class="section-title">My Orders</h2><div id="ordList"></div></div>`;
-    const snap = await db.collection('users').doc(S.user.uid).collection('orders').get();
-    const list = document.getElementById('ordList');
-    if (snap.empty) { list.innerHTML = '<p class="text-dim">No orders.</p>'; return; }
-    list.innerHTML = snap.docs.map(d => {
-      const o = d.data();
-      return `<div class="order-card" onclick="Router.go('order-detail/${d.id}')">
-        <div><div style="font-size:12px;color:var(--text-dim)">${U.esc(o.orderId)}</div><div style="font-weight:500">${U.esc(o.productName)}</div></div>
-        <div style="text-align:right"><div style="font-weight:600;color:var(--accent)">${U.money(o.amount)}</div><span class="order-status status-${o.status}">${U.esc(o.status)}</span></div>
-      </div>`;
-    }).join('');
-  },
+    loadFeaturedProducts: async function() {
+      try {
+        const snapshot = await db.collection('products').limit(4).get();
+        const container = document.getElementById('featuredProducts');
+        if (!container) return;
+        
+        if (snapshot.empty) {
+          container.innerHTML = '<div class="text-center text-gray p-6">No products yet. Check back soon.</div>';
+          return;
+        }
+        
+        let html = '';
+        snapshot.forEach(doc => {
+          const p = { id: doc.id, ...doc.data() };
+          html += `
+            <div class="card flex flex-col gap-2" style="padding: 16px;">
+              <img src="${U.esc(p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/300x300/F7F7F5/B38A45?text=Product')}" 
+                   alt="${U.esc(p.name)}" class="product-card-img" loading="lazy">
+              <h3 class="font-semibold">${U.esc(p.name)}</h3>
+              <p class="text-gold font-semibold">₹${p.price ? p.price.toLocaleString('en-IN') : '—'}</p>
+              <a href="#/product/${doc.id}" class="btn btn-outline btn-sm w-full mt-2">View</a>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      } catch (err) {
+        console.error('Featured products error:', err);
+      }
+    },
 
-  async orderDetail(id) {
-    const snap = await db.collection('users').doc(S.user.uid).collection('orders').doc(id).get();
-    if (!snap.exists) return Router.go('orders');
-    const o = snap.data();
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <button class="btn btn-outline btn-sm" onclick="Router.go('orders')" style="margin-bottom:24px">← Back</button>
-        <h2 class="section-title">Order Details</h2>
-        <div class="order-card" style="cursor:default;flex-direction:column;align-items:flex-start;">
-          <div class="info-row" style="width:100%"><span class="info-label">Order ID</span><span class="info-value">${U.esc(o.orderId)}</span></div>
-          <div class="info-row" style="width:100%"><span class="info-label">Product</span><span class="info-value">${U.esc(o.productName)}</span></div>
-          <div class="info-row" style="width:100%"><span class="info-label">Amount</span><span class="info-value">${U.money(o.amount)}</span></div>
-          <div class="info-row" style="width:100%"><span class="info-label">Payment</span><span class="info-value">${U.esc(o.payment || 'COD')}</span></div>
-          <div class="info-row" style="width:100%"><span class="info-label">Status</span><span class="order-status status-${o.status}">${U.esc(o.status)}</span></div>
-        </div>
-      </div>`;
-  },
-
-  profile() {
-    const u = S.profile;
-    const score = u.score || 20;
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <h2 class="section-title">My Profile</h2>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px;text-align:center;">
-          <div class="avatar" style="width:80px;height:80px;font-size:32px;margin:0 auto 16px;">${U.ini(u.name)}</div>
-          <h3 style="font-size:20px;margin-bottom:4px;">${U.esc(u.name)}</h3>
-          <p class="text-dim">${U.esc(u.email)}</p>
-          
-          <div class="score-display">
-            <span>${score}</span>
-            <small>Score</small>
+    renderShop: function(app) {
+      app.innerHTML = `
+        <div class="flex flex-col gap-4">
+          <h1>Shop</h1>
+          <div class="product-grid" id="shopProducts">
+            <div class="text-center text-gray p-6">Loading products...</div>
           </div>
+        </div>
+      `;
+      this.loadShopProducts();
+    },
 
-          <div class="info-row"><span class="info-label">Mobile</span><span class="info-value">${U.esc(u.mobile || 'Not set')}</span></div>
-          <div class="info-row"><span class="info-label">Referral Code</span><span class="info-value" style="color:var(--accent)">${U.esc(u.referralCode || '—')}</span></div>
+    loadShopProducts: async function() {
+      try {
+        const snapshot = await db.collection('products').get();
+        const container = document.getElementById('shopProducts');
+        if (!container) return;
+        
+        if (snapshot.empty) {
+          container.innerHTML = '<div class="text-center text-gray p-6">No products available.</div>';
+          return;
+        }
+        
+        let html = '';
+        snapshot.forEach(doc => {
+          const p = { id: doc.id, ...doc.data() };
+          html += `
+            <div class="card flex flex-col gap-2" style="padding: 16px;">
+              <img src="${U.esc(p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/300x300/F7F7F5/B38A45?text=Product')}" 
+                   alt="${U.esc(p.name)}" class="product-card-img" loading="lazy">
+              <h3 class="font-semibold">${U.esc(p.name)}</h3>
+              <p class="text-gold font-semibold">₹${p.price ? p.price.toLocaleString('en-IN') : '—'}</p>
+              <a href="#/product/${doc.id}" class="btn btn-outline btn-sm w-full mt-2">View Details</a>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      } catch (err) {
+        console.error('Shop products error:', err);
+        document.getElementById('shopProducts').innerHTML = '<div class="text-center text-gray p-6">Error loading products.</div>';
+      }
+    },
+
+    renderProduct: async function(app, id) {
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading product...</div>';
+      try {
+        const doc = await db.collection('products').doc(id).get();
+        if (!doc.exists) {
+          app.innerHTML = '<div class="text-center p-6 text-gray">Product not found.</div>';
+          return;
+        }
+        const p = { id: doc.id, ...doc.data() };
+        const images = p.images || ['https://via.placeholder.com/600x600/F7F7F5/B38A45?text=No+Image'];
+        
+        let imageGallery = '';
+        images.forEach((img, i) => {
+          imageGallery += `<img src="${U.esc(img)}" alt="${U.esc(p.name)} image ${i+1}" 
+            style="width:100%; border-radius:var(--radius-sm); object-fit:cover; aspect-ratio:1/1;" 
+            loading="${i === 0 ? 'eager' : 'lazy'}">`;
+        });
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-6">
+            <a href="#/shop" class="text-gold text-sm">← Back to Shop</a>
+            <div class="card" style="padding: 24px;">
+              <div class="flex flex-col gap-6" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                <div class="flex flex-col gap-2">${imageGallery}</div>
+                <div class="flex flex-col gap-4">
+                  <h1>${U.esc(p.name)}</h1>
+                  <p class="text-gold font-semibold" style="font-size: 1.8rem;">₹${p.price ? p.price.toLocaleString('en-IN') : '—'}</p>
+                  <p class="text-gray">${U.esc(p.description || 'No description available.')}</p>
+                  <div class="divider"></div>
+                  ${U.currentUser ? `
+                    <button class="btn btn-gold w-full" onclick="placeOrder('${doc.id}')">Place Order (COD)</button>
+                  ` : `
+                    <a href="#/login" class="btn btn-gold w-full">Login to Purchase</a>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Responsive: override grid on mobile
+        if (window.innerWidth < 768) {
+          const grid = app.querySelector('.card > div');
+          if (grid) grid.style.gridTemplateColumns = '1fr';
+        }
+      } catch (err) {
+        console.error('Product detail error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading product.</div>';
+      }
+    },
+
+    renderOrders: async function(app) {
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading orders...</div>';
+      try {
+        const snapshot = await db.collection('users').doc(U.currentUser.uid).collection('orders').orderBy('date', 'desc').get();
+        
+        if (snapshot.empty) {
+          app.innerHTML = `
+            <div class="flex flex-col gap-4">
+              <h1>My Orders</h1>
+              <div class="card text-center p-6">
+                <p class="text-gray">No orders yet.</p>
+                <a href="#/shop" class="btn btn-gold mt-4">Start Shopping</a>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        
+        let html = '<div class="flex flex-col gap-4"><h1>My Orders</h1>';
+        snapshot.forEach(doc => {
+          const o = doc.data();
+          html += `
+            <div class="card flex flex-col gap-2" style="padding: 16px;">
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">#${U.esc(o.orderId)}</span>
+                <span class="status-badge status-${o.status || 'placed'}">${U.esc(o.status || 'placed')}</span>
+              </div>
+              <p class="text-sm">${U.esc(o.productName)} × ${o.qty || 1}</p>
+              <p class="text-gold font-semibold">₹${o.amount ? o.amount.toLocaleString('en-IN') : '—'}</p>
+              <div class="flex justify-between items-center mt-2">
+                <span class="text-xs text-gray">${U.formatDateTime(o.date)}</span>
+                <a href="#/order-detail/${doc.id}" class="btn btn-outline btn-sm">View Details</a>
+              </div>
+            </div>
+          `;
+        });
+        html += '</div>';
+        app.innerHTML = html;
+      } catch (err) {
+        console.error('Orders error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading orders.</div>';
+      }
+    },
+
+    renderOrderDetail: async function(app, orderId) {
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading order details...</div>';
+      try {
+        const doc = await db.collection('users').doc(U.currentUser.uid).collection('orders').doc(orderId).get();
+        if (!doc.exists) {
+          app.innerHTML = '<div class="text-center p-6 text-gray">Order not found.</div>';
+          return;
+        }
+        const o = doc.data();
+        
+        // Check if review already left
+        const reviewCheck = await db.collection('users').doc(U.currentUser.uid).collection('orders').doc(orderId).collection('reviews').doc('review').get();
+        const hasReview = reviewCheck.exists;
+        
+        let reviewSection = '';
+        if (o.status === 'delivered' && !hasReview) {
+          reviewSection = `
+            <div class="divider"></div>
+            <h3>Leave a Review</h3>
+            <div class="rating-stars" id="ratingStars">
+              ${[1,2,3,4,5].map(i => `<span data-value="${i}" onclick="setRating(${i})">★</span>`).join('')}
+            </div>
+            <p class="text-gray text-sm mt-2" id="ratingLabel">Tap to rate</p>
+            <textarea id="reviewComment" placeholder="Share your experience..." rows="3" class="mt-2"></textarea>
+            <button class="btn btn-gold w-full mt-2" id="submitReviewBtn">Submit Review</button>
+          `;
+        } else if (hasReview) {
+          const reviewData = reviewCheck.data();
+          reviewSection = `
+            <div class="divider"></div>
+            <h3>Your Review</h3>
+            <div class="rating-stars">${[1,2,3,4,5].map(i => `<span class="${i <= (reviewData.rating || 0) ? 'active' : ''}">★</span>`).join('')}</div>
+            <p class="text-gray text-sm mt-2">${U.esc(reviewData.comment || 'No comment')}</p>
+          `;
+        }
+        
+        // Get product image
+        let productImage = 'https://via.placeholder.com/400x400/F7F7F5/B38A45?text=Product';
+        try {
+          const productDoc = await db.collection('products').where('name', '==', o.productName).limit(1).get();
+          if (!productDoc.empty) {
+            const p = productDoc.docs[0].data();
+            if (p.images && p.images[0]) productImage = p.images[0];
+          }
+        } catch (e) { /* ignore */ }
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-6">
+            <a href="#/orders" class="text-gold text-sm">← Back to Orders</a>
+            <div class="card" style="padding: 24px;">
+              <div class="flex flex-col gap-4">
+                <img src="${U.esc(productImage)}" alt="${U.esc(o.productName)}" style="width:100%; max-width:400px; border-radius:var(--radius-sm); aspect-ratio:1/1; object-fit:cover; margin:0 auto;">
+                <h2>${U.esc(o.productName)}</h2>
+                <div class="divider"></div>
+                <div class="flex flex-col gap-2 text-sm">
+                  <div class="flex justify-between"><span class="text-gray">Order ID</span><span class="font-medium">#${U.esc(o.orderId)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray">Date & Time</span><span>${U.formatDateTime(o.date)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray">Customer</span><span>${U.esc(U.userProfile.name)}</span></div>
+                  <div class="flex justify-between"><span class="text-gray">Address</span><span>${U.esc(U.userProfile.address || '—')}</span></div>
+                  <div class="flex justify-between"><span class="text-gray">Payment Mode</span><span>${U.esc(o.payment || 'COD')}</span></div>
+                  <div class="flex justify-between"><span class="text-gray">Quantity</span><span>${o.qty || 1}</span></div>
+                  <div class="flex justify-between font-semibold"><span class="text-gray">Total Amount</span><span class="text-gold">₹${o.amount ? o.amount.toLocaleString('en-IN') : '—'}</span></div>
+                  <div class="flex justify-between"><span class="text-gray">Status</span><span class="status-badge status-${o.status || 'placed'}">${U.esc(o.status || 'placed')}</span></div>
+                </div>
+                ${reviewSection}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Set up review submission
+        if (o.status === 'delivered' && !hasReview) {
+          setTimeout(() => {
+            const submitBtn = document.getElementById('submitReviewBtn');
+            if (submitBtn) {
+              submitBtn.onclick = async function() {
+                const rating = window._currentRating || 0;
+                const comment = document.getElementById('reviewComment').value.trim();
+                if (rating === 0) {
+                  U.showBanner('Please select a rating.', 'error');
+                  return;
+                }
+                try {
+                  await db.collection('users').doc(U.currentUser.uid).collection('orders').doc(orderId).collection('reviews').doc('review').set({
+                    rating: rating,
+                    comment: comment,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                  });
+                  U.showBanner('Review submitted!', 'success');
+                  Router.render();
+                } catch (err) {
+                  U.showBanner('Error submitting review: ' + err.message, 'error');
+                }
+              };
+            }
+          }, 100);
+        }
+      } catch (err) {
+        console.error('Order detail error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading order details.</div>';
+      }
+    },
+
+    renderProfile: function(app) {
+      if (!U.userProfile) {
+        app.innerHTML = '<div class="text-center p-6 text-gray">Loading profile...</div>';
+        return;
+      }
+      
+      const profile = U.userProfile;
+      const score = profile.score || 20;
+      
+      app.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <h1>My Profile</h1>
+          <div class="card flex flex-col items-center gap-4 p-6" style="text-align:center;">
+            <div class="score-badge">
+              <span class="score-value">${score}</span>
+              <span class="text-xs" style="opacity:0.9;">SCORE</span>
+            </div>
+            <h2>${U.esc(profile.name)}</h2>
+            <p class="text-gray">${U.esc(profile.email)}</p>
+            <div class="divider"></div>
+            <div class="flex flex-col gap-2 w-full text-sm" style="max-width:400px;">
+              <div class="flex justify-between"><span class="text-gray">Mobile</span><span>${U.esc(profile.mobile)}</span></div>
+              <div class="flex justify-between"><span class="text-gray">User Code</span><span class="font-medium">${U.esc(profile.userCode)}</span></div>
+              <div class="flex justify-between"><span class="text-gray">Referral Code</span><span class="font-medium text-gold">${U.esc(profile.referralCode)}</span></div>
+              <div class="flex justify-between"><span class="text-gray">Address</span><span>${U.esc(profile.address || 'Not set')}</span></div>
+              <div class="flex justify-between"><span class="text-gray">Role</span><span>${U.esc(profile.role || 'user')}</span></div>
+              <div class="flex justify-between"><span class="text-gray">Status</span><span class="status-badge status-${profile.status || 'active'}">${U.esc(profile.status || 'active')}</span></div>
+            </div>
+            <div class="flex gap-3 mt-2">
+              <a href="#/profile-edit" class="btn btn-gold">Edit Profile</a>
+              <a href="#/referral" class="btn btn-outline">Referrals</a>
+            </div>
+          </div>
+        </div>
+      `;
+    },
+
+    renderProfileEdit: function(app) {
+      if (!U.userProfile) {
+        app.innerHTML = '<div class="text-center p-6 text-gray">Loading...</div>';
+        return;
+      }
+      
+      const profile = U.userProfile;
+      
+      app.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <a href="#/profile" class="text-gold text-sm">← Back to Profile</a>
+          <h1>Edit Profile</h1>
+          <div class="card p-6">
+            <form id="profileEditForm" class="flex flex-col gap-4">
+              <div>
+                <label class="text-sm font-medium">Name</label>
+                <input type="text" id="editName" value="${U.esc(profile.name)}" required>
+              </div>
+              <div>
+                <label class="text-sm font-medium">Mobile</label>
+                <input type="text" id="editMobile" value="${U.esc(profile.mobile)}" required>
+              </div>
+              <div>
+                <label class="text-sm font-medium">Address</label>
+                <textarea id="editAddress" rows="3">${U.esc(profile.address || '')}</textarea>
+              </div>
+              <button type="submit" class="btn btn-gold w-full mt-2">Save Changes</button>
+            </form>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('profileEditForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('editName').value.trim();
+        const mobile = document.getElementById('editMobile').value.trim();
+        const address = document.getElementById('editAddress').value.trim();
+        
+        if (!name || !mobile) {
+          U.showBanner('Name and mobile are required.', 'error');
+          return;
+        }
+        
+        // Check for duplicate mobile (excluding current user)
+        if (mobile !== profile.mobile) {
+          try {
+            const mobileCheck = await db.collection('users').where('mobile', '==', mobile).get();
+            const duplicates = mobileCheck.docs.filter(doc => doc.id !== U.currentUser.uid);
+            if (duplicates.length > 0) {
+              U.showBanner('Mobile number already used by another account.', 'error');
+              return;
+            }
+          } catch (err) {
+            U.showBanner('Error checking mobile: ' + err.message, 'error');
+            return;
+          }
+        }
+        
+        U.showSpinner();
+        try {
+          await db.collection('users').doc(U.currentUser.uid).update({
+            name: name,
+            mobile: mobile,
+            address: address
+          });
+          U.userProfile.name = name;
+          U.userProfile.mobile = mobile;
+          U.userProfile.address = address;
           
-          <button class="btn btn-outline btn-block" style="margin-top:24px" onclick="Router.go('profile-edit')">Edit Profile</button>
+          // Clear duplicate check interval if any
+          if (U.duplicateCheckInterval) {
+            clearInterval(U.duplicateCheckInterval);
+            U.duplicateCheckInterval = null;
+            document.getElementById('modalContainer').innerHTML = '';
+          }
+          
+          U.showBanner('Profile updated successfully!', 'success');
+          U.navigate('/profile');
+        } catch (err) {
+          U.showBanner('Error updating profile: ' + err.message, 'error');
+        } finally {
+          U.hideSpinner();
+        }
+      };
+    },
+
+    renderReferral: async function(app) {
+      if (!U.userProfile) {
+        app.innerHTML = '<div class="text-center p-6 text-gray">Loading...</div>';
+        return;
+      }
+      
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading referrals...</div>';
+      
+      try {
+        // Get referrals (users who have referredBy = current uid)
+        const snapshot = await db.collection('users').where('referredBy', '==', U.currentUser.uid).get();
+        const referrals = [];
+        snapshot.forEach(doc => {
+          const u = doc.data();
+          referrals.push({ name: u.name || 'Anonymous' });
+        });
+        
+        let referralList = '';
+        if (referrals.length === 0) {
+          referralList = '<p class="text-gray text-sm">No referrals yet. Share your code to get started!</p>';
+        } else {
+          referralList = '<div class="flex flex-col gap-2">';
+          referrals.forEach(r => {
+            referralList += `<div class="flex justify-between p-2 border rounded-sm"><span>${U.esc(r.name)}</span><span class="text-gold">✓</span></div>`;
+          });
+          referralList += '</div>';
+        }
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-6">
+            <h1>Referrals</h1>
+            <div class="card p-6 text-center">
+              <p class="text-gray text-sm">Your Referral Code</p>
+              <p class="text-gold font-semibold" style="font-size:2rem; letter-spacing:0.1em;">${U.esc(U.userProfile.referralCode)}</p>
+              <button class="btn btn-gold mt-2" onclick="copyReferralCode()">Copy Code</button>
+            </div>
+            <div class="card p-6">
+              <div class="flex justify-between items-center mb-4">
+                <h3>Total Referrals</h3>
+                <span class="font-semibold text-gold" style="font-size:1.5rem;">${referrals.length}</span>
+              </div>
+              ${referralList}
+            </div>
+          </div>
+        `;
+        
+        window.copyReferralCode = function() {
+          navigator.clipboard.writeText(U.userProfile.referralCode).then(() => {
+            U.showBanner('Referral code copied!', 'success');
+          }).catch(() => {
+            U.showBanner('Failed to copy code.', 'error');
+          });
+        };
+      } catch (err) {
+        console.error('Referral error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading referrals.</div>';
+      }
+    },
+
+    renderLogin: function(app) {
+      app.innerHTML = `
+        <div class="flex flex-col items-center gap-6" style="max-width:400px; margin:0 auto; padding-top:40px;">
+          <h1>Welcome Back</h1>
+          <p class="text-gray text-sm">Sign in to your account</p>
+          <form id="loginForm" class="card p-6 w-full flex flex-col gap-4">
+            <div>
+              <label class="text-sm font-medium">Email</label>
+              <input type="email" id="loginEmail" required placeholder="you@example.com">
+            </div>
+            <div>
+              <label class="text-sm font-medium">Password</label>
+              <input type="password" id="loginPassword" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-gold w-full mt-2">Sign In</button>
+            <p class="text-center text-sm text-gray">Don't have an account? <a href="#/register" class="text-gold">Register</a></p>
+          </form>
         </div>
-      </div>`;
-  },
+      `;
+      
+      document.getElementById('loginForm').onsubmit = function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        loginUser(email, password);
+      };
+    },
 
-  profileEdit() {
-    const u = S.profile;
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <button class="btn btn-outline btn-sm" onclick="Router.go('profile')" style="margin-bottom:24px">← Back</button>
-        <h2 class="section-title">Edit Profile</h2>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px;">
-          <div class="form-group"><label class="form-label">Full Name</label><input id="peName" class="form-input" value="${U.esc(u.name)}"></div>
-          <div class="form-group"><label class="form-label">Mobile</label><input id="peMobile" class="form-input" maxlength="10" value="${U.esc(u.mobile || '')}"></div>
-          <div class="form-group"><label class="form-label">Address</label><textarea id="peAddr" class="form-input" rows="3">${U.esc(u.address || '')}</textarea></div>
-          <button class="btn btn-primary" onclick="saveProfile(this)">Save Changes</button>
+    renderRegister: function(app) {
+      app.innerHTML = `
+        <div class="flex flex-col items-center gap-6" style="max-width:420px; margin:0 auto; padding-top:20px;">
+          <h1>Create Account</h1>
+          <p class="text-gray text-sm">Join Pawan Retail Limited</p>
+          <form id="registerForm" class="card p-6 w-full flex flex-col gap-4">
+            <div>
+              <label class="text-sm font-medium">Full Name</label>
+              <input type="text" id="regName" required placeholder="Your name">
+            </div>
+            <div>
+              <label class="text-sm font-medium">Email</label>
+              <input type="email" id="regEmail" required placeholder="you@example.com">
+            </div>
+            <div>
+              <label class="text-sm font-medium">Mobile</label>
+              <input type="tel" id="regMobile" required placeholder="9876543210">
+            </div>
+            <div>
+              <label class="text-sm font-medium">Password</label>
+              <input type="password" id="regPassword" required placeholder="Min 6 characters" minlength="6">
+            </div>
+            <div>
+              <label class="text-sm font-medium">Referral Code (optional)</label>
+              <input type="text" id="regReferral" placeholder="e.g., ABC1234">
+            </div>
+            <button type="submit" class="btn btn-gold w-full mt-2">Register</button>
+            <p class="text-center text-sm text-gray">Already have an account? <a href="#/login" class="text-gold">Sign In</a></p>
+          </form>
         </div>
-      </div>`;
-  },
+      `;
+      
+      document.getElementById('registerForm').onsubmit = function(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const mobile = document.getElementById('regMobile').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const referral = document.getElementById('regReferral').value.trim();
+        
+        if (!name || !email || !mobile || !password) {
+          U.showBanner('All fields are required.', 'error');
+          return;
+        }
+        if (password.length < 6) {
+          U.showBanner('Password must be at least 6 characters.', 'error');
+          return;
+        }
+        registerUser(name, email, mobile, password, referral);
+      };
+    },
 
-  async referral() {
-    document.getElementById('app').innerHTML = `<div class="page active"><h2 class="section-title">Refer & Earn</h2><div id="refContent"></div></div>`;
-    const q = await db.collection('users').where('referredBy', '==', S.user.uid).get();
-    
-    let listHtml = q.empty ? '<p class="text-dim">No referrals yet.</p>' : 
-      q.docs.map(d => {
-        const u = d.data();
-        return `<div class="info-row"><span class="info-value">${U.esc(u.name)}</span><span class="order-status status-delivered" style="padding:4px 8px;font-size:10px;">Joined</span></div>`;
-      }).join('');
+    // ============================================================
+    // ADMIN PAGES
+    // ============================================================
 
-    document.getElementById('refContent').innerHTML = `
-      <div style="background:linear-gradient(135deg, #f0f0f0, #e0e0e0);padding:24px;border-radius:12px;text-align:center;margin-bottom:24px;">
-        <p style="color:var(--text-dim);font-size:13px;">Share this code with friends</p>
-        <div style="font-family:monospace;font-size:28px;font-weight:700;color:var(--accent);margin:12px 0;">${U.esc(S.profile.referralCode || '—')}</div>
-        <button class="btn btn-primary btn-sm" onclick="navigator.clipboard.writeText('${S.profile.referralCode}');feedback('Copied!','success')">Copy Code</button>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;">
-        <h3 style="margin-bottom:16px;">Total Referrals: ${q.size}</h3>
-        ${listHtml}
-      </div>`;
-  },
+    checkAdmin: function(app) {
+      if (!U.userProfile || U.userProfile.role !== 'admin') {
+        app.innerHTML = '<div class="text-center p-6 text-gray">Access denied. Admin only.</div>';
+        return false;
+      }
+      return true;
+    },
 
-  /* --- ADMIN --- */
-  async adminDashboard() {
-    document.getElementById('app').innerHTML = `<div class="page active"><h2 class="section-title">Admin Dashboard</h2><div id="stats" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px,1fr));gap:20px;"></div></div>`;
-    const [users, prods] = await Promise.all([db.collection('users').get(), db.collection('products').get()]);
-    let orders = 0;
-    for (const u of users.docs) { const os = await db.collection('users').doc(u.id).collection('orders').get(); orders += os.size; }
-    
-    document.getElementById('stats').innerHTML = `
-      <div class="order-card" style="cursor:default"><div><div class="info-label">Total Users</div><h2>${users.size}</h2></div></div>
-      <div class="order-card" style="cursor:default"><div><div class="info-label">Total Products</div><h2>${prods.size}</h2></div></div>
-      <div class="order-card" style="cursor:default"><div><div class="info-label">Total Orders</div><h2>${orders}</h2></div></div>
-    `;
-  },
+    renderAdminDashboard: async function(app) {
+      if (!this.checkAdmin(app)) return;
+      
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading dashboard...</div>';
+      
+      try {
+        const usersSnap = await db.collection('users').get();
+        const productsSnap = await db.collection('products').get();
+        
+        let totalOrders = 0;
+        // Count orders across all users
+        for (const userDoc of usersSnap.docs) {
+          const ordersSnap = await db.collection('users').doc(userDoc.id).collection('orders').get();
+          totalOrders += ordersSnap.size;
+        }
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-6">
+            <h1>Admin Dashboard</h1>
+            <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+              <div class="card p-6 text-center">
+                <p class="text-gray text-sm">Total Users</p>
+                <p class="font-semibold text-gold" style="font-size:2rem;">${usersSnap.size}</p>
+              </div>
+              <div class="card p-6 text-center">
+                <p class="text-gray text-sm">Total Products</p>
+                <p class="font-semibold text-gold" style="font-size:2rem;">${productsSnap.size}</p>
+              </div>
+              <div class="card p-6 text-center">
+                <p class="text-gray text-sm">Total Orders</p>
+                <p class="font-semibold text-gold" style="font-size:2rem;">${totalOrders}</p>
+              </div>
+            </div>
+            <div class="flex gap-3 flex-wrap">
+              <a href="#/admin-users" class="btn btn-outline">Manage Users</a>
+              <a href="#/admin-products" class="btn btn-outline">Manage Products</a>
+              <a href="#/admin-orders" class="btn btn-outline">Manage Orders</a>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error('Admin dashboard error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading dashboard.</div>';
+      }
+    },
 
-  async adminUsers() {
-    document.getElementById('app').innerHTML = `<div class="page active"><h2 class="section-title">Manage Users</h2><div class="table-wrap" id="usrTable"></div></div>`;
-    const snap = await db.collection('users').get();
-    window._users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    
-    document.getElementById('usrTable').innerHTML = `<table>
-      <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Action</th></tr></thead>
-      <tbody>${window._users.map(u => `<tr>
-        <td>${U.esc(u.name)}</td>
-        <td>${U.esc(u.email)}</td>
-        <td>${U.esc(u.mobile || '—')}</td>
-        <td><button class="btn btn-outline btn-sm" onclick="Router.go('admin-user-edit/${u.id}')">Manage</button></td>
-      </tr>`).join('')}</tbody>
-    </table>`;
-  },
+    renderAdminUsers: async function(app) {
+      if (!this.checkAdmin(app)) return;
+      
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading users...</div>';
+      
+      try {
+        const snapshot = await db.collection('users').get();
+        
+        let rows = '';
+        snapshot.forEach(doc => {
+          const u = doc.data();
+          const statusClass = u.status === 'suspended' ? 'status-suspended' : u.status === 'blocked' ? 'status-blocked' : 'status-active';
+          rows += `
+            <tr>
+              <td>${U.esc(u.name)}</td>
+              <td>${U.esc(u.email)}</td>
+              <td>${U.esc(u.mobile)}</td>
+              <td><span class="status-badge ${statusClass}">${U.esc(u.status || 'active')}</span></td>
+              <td><a href="#/admin-user-edit/${doc.id}" class="btn btn-outline btn-sm">Manage</a></td>
+            </tr>
+          `;
+        });
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-4">
+            <h1>Manage Users</h1>
+            <div class="card p-4">
+              <div class="table-responsive">
+                <table>
+                  <thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>${rows || '<tr><td colspan="5" class="text-center text-gray">No users found.</td></tr>'}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error('Admin users error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading users.</div>';
+      }
+    },
 
-  async adminUserEdit(uid) {
-    const snap = await db.collection('users').doc(uid).get();
-    if(!snap.exists) return Router.go('admin-users');
-    const u = snap.data();
-    
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <button class="btn btn-outline btn-sm" onclick="Router.go('admin-users')" style="margin-bottom:24px">← Back</button>
-        <h2 class="section-title">Edit User Data</h2>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px;">
-          <div class="form-group"><label class="form-label">Name</label><input id="auName" class="form-input" value="${U.esc(u.name)}"></div>
-          <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="${U.esc(u.email)}" disabled></div>
-          <div class="form-group"><label class="form-label">Mobile</label><input id="auMobile" class="form-input" maxlength="10" value="${U.esc(u.mobile || '')}"></div>
-          <div class="form-group"><label class="form-label">Score</label><input id="auScore" class="form-input" type="number" value="${u.score || 20}"></div>
-          <button class="btn btn-primary" onclick="saveAdminUser('${uid}')">Save Changes</button>
+    renderAdminUserEdit: async function(app, userId) {
+      if (!this.checkAdmin(app)) return;
+      
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading user...</div>';
+      
+      try {
+        const doc = await db.collection('users').doc(userId).get();
+        if (!doc.exists) {
+          app.innerHTML = '<div class="text-center p-6 text-gray">User not found.</div>';
+          return;
+        }
+        const u = doc.data();
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-6">
+            <a href="#/admin-users" class="text-gold text-sm">← Back to Users</a>
+            <h1>Edit User</h1>
+            <div class="card p-6">
+              <form id="adminUserForm" class="flex flex-col gap-4">
+                <div>
+                  <label class="text-sm font-medium">Name</label>
+                  <input type="text" id="adminUserName" value="${U.esc(u.name)}" required>
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Mobile</label>
+                  <input type="text" id="adminUserMobile" value="${U.esc(u.mobile)}" required>
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Score</label>
+                  <input type="number" id="adminUserScore" value="${u.score || 20}">
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Role</label>
+                  <select id="adminUserRole">
+                    <option value="user" ${u.role === 'user' ? 'selected' : ''}>User</option>
+                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-gold w-full mt-2">Save Changes</button>
+              </form>
+              <div class="divider"></div>
+              <div class="flex gap-3 flex-wrap">
+                <button class="btn btn-outline" onclick="adminBlockUser('${userId}')">Block User</button>
+                <button class="btn btn-outline" onclick="adminSuspendUser('${userId}')">Suspend (24h)</button>
+                <button class="btn btn-danger" onclick="adminDeleteUser('${userId}')">Delete User</button>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('adminUserForm').onsubmit = async function(e) {
+          e.preventDefault();
+          const name = document.getElementById('adminUserName').value.trim();
+          const mobile = document.getElementById('adminUserMobile').value.trim();
+          const score = parseInt(document.getElementById('adminUserScore').value) || 0;
+          const role = document.getElementById('adminUserRole').value;
+          
+          U.showSpinner();
+          try {
+            await db.collection('users').doc(userId).update({ name, mobile, score, role });
+            U.showBanner('User updated successfully!', 'success');
+            U.navigate('/admin-users');
+          } catch (err) {
+            U.showBanner('Error updating user: ' + err.message, 'error');
+          } finally {
+            U.hideSpinner();
+          }
+        };
+        
+        window.adminBlockUser = async function(uid) {
+          if (!confirm('Block this user?')) return;
+          try {
+            await db.collection('users').doc(uid).update({ status: 'blocked' });
+            U.showBanner('User blocked.', 'success');
+            U.navigate('/admin-users');
+          } catch (err) {
+            U.showBanner('Error blocking user: ' + err.message, 'error');
+          }
+        };
+        
+        window.adminSuspendUser = async function(uid) {
+          if (!confirm('Suspend this user for 24 hours?')) return;
+          try {
+            const suspendedUntil = new Date();
+            suspendedUntil.setHours(suspendedUntil.getHours() + 24);
+            await db.collection('users').doc(uid).update({
+              status: 'suspended',
+              suspendedUntil: firebase.firestore.Timestamp.fromDate(suspendedUntil)
+            });
+            U.showBanner('User suspended for 24 hours.', 'success');
+            U.navigate('/admin-users');
+          } catch (err) {
+            U.showBanner('Error suspending user: ' + err.message, 'error');
+          }
+        };
+        
+        window.adminDeleteUser = async function(uid) {
+          if (!confirm('Permanently delete this user? This cannot be undone.')) return;
+          try {
+            await db.collection('users').doc(uid).delete();
+            U.showBanner('User deleted.', 'success');
+            U.navigate('/admin-users');
+          } catch (err) {
+            U.showBanner('Error deleting user: ' + err.message, 'error');
+          }
+        };
+        
+      } catch (err) {
+        console.error('Admin user edit error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading user.</div>';
+      }
+    },
+
+    renderAdminProducts: async function(app) {
+      if (!this.checkAdmin(app)) return;
+      
+      app.innerHTML = `
+        <div class="flex flex-col gap-6">
+          <h1>Manage Products</h1>
+          <div class="card p-6">
+            <h3>Add Product</h3>
+            <form id="addProductForm" class="flex flex-col gap-4 mt-4">
+              <div>
+                <label class="text-sm font-medium">Product Code</label>
+                <input type="text" id="prodCode" required placeholder="e.g., P001">
+              </div>
+              <div>
+                <label class="text-sm font-medium">Name</label>
+                <input type="text" id="prodName" required>
+              </div>
+              <div>
+                <label class="text-sm font-medium">Price (₹)</label>
+                <input type="number" id="prodPrice" required min="0">
+              </div>
+              <div>
+                <label class="text-sm font-medium">Description</label>
+                <textarea id="prodDesc" rows="2"></textarea>
+              </div>
+              <div>
+                <label class="text-sm font-medium">Image URLs (comma-separated, min 1, max 5)</label>
+                <input type="text" id="prodImages" required placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg">
+              </div>
+              <button type="submit" class="btn btn-gold">Add Product</button>
+            </form>
+          </div>
+          <div class="card p-4">
+            <h3>Product List</h3>
+            <div id="productList" class="mt-4"><div class="text-center text-gray p-4">Loading...</div></div>
+          </div>
         </div>
-      </div>`;
-  },
+      `;
+      
+      this.loadAdminProductList();
+      
+      document.getElementById('addProductForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const code = document.getElementById('prodCode').value.trim();
+        const name = document.getElementById('prodName').value.trim();
+        const price = parseFloat(document.getElementById('prodPrice').value);
+        const description = document.getElementById('prodDesc').value.trim();
+        const imagesRaw = document.getElementById('prodImages').value.trim();
+        
+        if (!code || !name || isNaN(price) || !imagesRaw) {
+          U.showBanner('Please fill all required fields.', 'error');
+          return;
+        }
+        
+        const images = imagesRaw.split(',').map(s => s.trim()).filter(s => s.startsWith('http'));
+        if (images.length < 1 || images.length > 5) {
+          U.showBanner('Please provide between 1 and 5 valid HTTPS image URLs.', 'error');
+          return;
+        }
+        
+        U.showSpinner();
+        try {
+          await db.collection('products').add({
+            code: code,
+            name: name,
+            price: price,
+            description: description,
+            images: images,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          U.showBanner('Product added successfully!', 'success');
+          document.getElementById('addProductForm').reset();
+          Router.render();
+        } catch (err) {
+          U.showBanner('Error adding product: ' + err.message, 'error');
+        } finally {
+          U.hideSpinner();
+        }
+      };
+    },
 
-  async adminProducts() {
-    document.getElementById('app').innerHTML = `
-      <div class="page active">
-        <h2 class="section-title">Manage Products</h2>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:24px;margin-bottom:24px;">
-          <h3 style="margin-bottom:16px">Add Product</h3>
-          <div class="form-group"><input id="pCode" class="form-input" placeholder="Code"></div>
-          <div class="form-group"><input id="pName" class="form-input" placeholder="Name"></div>
-          <div class="form-group"><input type="number" id="pPrice" class="form-input" placeholder="Price"></div>
-          <div class="form-group"><input id="pImgs" class="form-input" placeholder="Image URLs (comma separated)"></div>
-          <button class="btn btn-primary btn-sm" onclick="saveProduct(this)">Save Product</button>
-        </div>
-        <div class="table-wrap" id="prodTable"></div>
-      </div>`;
-    const snap = await db.collection('products').get();
-    document.getElementById('prodTable').innerHTML = `<table>
-      <thead><tr><th>Name</th><th>Price</th><th>Action</th></tr></thead>
-      <tbody>${snap.docs.map(d => { const p = d.data(); return `<tr>
-        <td>${U.esc(p.name)}</td><td>${U.money(p.price)}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="if(confirm('Delete?'))db.collection('products').doc('${d.id}').delete().then(()=>Pages.adminProducts())">Delete</button></td>
-      </tr>`}).join('')}</tbody>
-    </table>`;
-  },
+    loadAdminProductList: async function() {
+      try {
+        const snapshot = await db.collection('products').get();
+        const container = document.getElementById('productList');
+        if (!container) return;
+        
+        if (snapshot.empty) {
+          container.innerHTML = '<p class="text-gray text-sm">No products yet.</p>';
+          return;
+        }
+        
+        let html = '<div class="flex flex-col gap-2">';
+        snapshot.forEach(doc => {
+          const p = doc.data();
+          html += `
+            <div class="flex justify-between items-center p-2 border rounded-sm">
+              <div>
+                <span class="font-medium">${U.esc(p.name)}</span>
+                <span class="text-gray text-sm ml-2">₹${p.price ? p.price.toLocaleString('en-IN') : '—'}</span>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteProduct('${doc.id}')">Delete</button>
+            </div>
+          `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+        
+        window.deleteProduct = async function(id) {
+          if (!confirm('Delete this product?')) return;
+          try {
+            await db.collection('products').doc(id).delete();
+            U.showBanner('Product deleted.', 'success');
+            Router.render();
+          } catch (err) {
+            U.showBanner('Error deleting product: ' + err.message, 'error');
+          }
+        };
+      } catch (err) {
+        console.error('Product list error:', err);
+        const container = document.getElementById('productList');
+        if (container) container.innerHTML = '<p class="text-gray text-sm">Error loading products.</p>';
+      }
+    },
 
-  async adminOrders() {
-    document.getElementById('app').innerHTML = `<div class="page active"><h2 class="section-title">All Orders</h2><div class="table-wrap" id="admOrdTable"></div></div>`;
-    const users = await db.collection('users').get();
-    let all = [];
-    for (const u of users.docs) { 
-      const os = await db.collection('users').doc(u.id).collection('orders').get(); 
-      os.forEach(o => all.push({ uid: u.id, oid: o.id, ...o.data() })); 
+    renderAdminOrders: async function(app) {
+      if (!this.checkAdmin(app)) return;
+      
+      app.innerHTML = '<div class="text-center p-6 text-gray">Loading orders...</div>';
+      
+      try {
+        const usersSnap = await db.collection('users').get();
+        
+        let allOrders = [];
+        for (const userDoc of usersSnap.docs) {
+          const userData = userDoc.data();
+          const ordersSnap = await db.collection('users').doc(userDoc.id).collection('orders').get();
+          ordersSnap.forEach(orderDoc => {
+            const o = orderDoc.data();
+            allOrders.push({
+              userId: userDoc.id,
+              userName: userData.name,
+              orderDocId: orderDoc.id,
+              ...o
+            });
+          });
+        }
+        
+        // Sort by date descending
+        allOrders.sort((a, b) => {
+          const dateA = a.date ? (a.date.toDate ? a.date.toDate() : new Date(a.date)) : new Date(0);
+          const dateB = b.date ? (b.date.toDate ? b.date.toDate() : new Date(b.date)) : new Date(0);
+          return dateB - dateA;
+        });
+        
+        let rows = '';
+        allOrders.forEach(o => {
+          rows += `
+            <tr>
+              <td>${U.esc(o.orderId)}</td>
+              <td>${U.esc(o.userName)}</td>
+              <td>₹${o.amount ? o.amount.toLocaleString('en-IN') : '—'}</td>
+              <td>
+                <select class="order-status-select" data-userid="${o.userId}" data-orderid="${o.orderDocId}" onchange="updateOrderStatus(this)">
+                  <option value="placed" ${o.status === 'placed' ? 'selected' : ''}>Placed</option>
+                  <option value="making" ${o.status === 'making' ? 'selected' : ''}>Making</option>
+                  <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        });
+        
+        // Get users list for manual order creation
+        let userOptions = '';
+        usersSnap.forEach(doc => {
+          const u = doc.data();
+          userOptions += `<option value="${doc.id}">${U.esc(u.name)} (${U.esc(u.email)})</option>`;
+        });
+        
+        // Get products list
+        const productsSnap = await db.collection('products').get();
+        let productOptions = '';
+        productsSnap.forEach(doc => {
+          const p = doc.data();
+          productOptions += `<option value="${doc.id}" data-name="${U.esc(p.name)}" data-price="${p.price || 0}">${U.esc(p.name)} - ₹${p.price || 0}</option>`;
+        });
+        
+        app.innerHTML = `
+          <div class="flex flex-col gap-6">
+            <h1>Manage Orders</h1>
+            
+            <div class="card p-6">
+              <h3>Manual Order Creation</h3>
+              <form id="manualOrderForm" class="flex flex-col gap-4 mt-4">
+                <div>
+                  <label class="text-sm font-medium">Select User</label>
+                  <select id="manualUserId" required>${userOptions}</select>
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Select Product</label>
+                  <select id="manualProductId" required>${productOptions}</select>
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Quantity</label>
+                  <input type="number" id="manualQty" value="1" min="1" required>
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Amount (₹)</label>
+                  <input type="number" id="manualAmount" required min="0">
+                </div>
+                <div>
+                  <label class="text-sm font-medium">Payment Mode</label>
+                  <select id="manualPayment">
+                    <option value="COD">COD</option>
+                    <option value="Online">Online</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-gold">Create Order</button>
+              </form>
+            </div>
+            
+            <div class="card p-4">
+              <h3>All Orders</h3>
+              <div class="table-responsive mt-4">
+                <table>
+                  <thead><tr><th>Order ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+                  <tbody>${rows || '<tr><td colspan="4" class="text-center text-gray">No orders yet.</td></tr>'}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        // Auto-fill amount based on product selection
+        document.getElementById('manualProductId').addEventListener('change', function() {
+          const selected = this.options[this.selectedIndex];
+          const price = parseFloat(selected.dataset.price) || 0;
+          const qty = parseInt(document.getElementById('manualQty').value) || 1;
+          document.getElementById('manualAmount').value = price * qty;
+        });
+        
+        document.getElementById('manualQty').addEventListener('input', function() {
+          const productSelect = document.getElementById('manualProductId');
+          const selected = productSelect.options[productSelect.selectedIndex];
+          const price = parseFloat(selected.dataset.price) || 0;
+          const qty = parseInt(this.value) || 1;
+          document.getElementById('manualAmount').value = price * qty;
+        });
+        
+        document.getElementById('manualOrderForm').onsubmit = async function(e) {
+          e.preventDefault();
+          const userId = document.getElementById('manualUserId').value;
+          const productId = document.getElementById('manualProductId').value;
+          const qty = parseInt(document.getElementById('manualQty').value) || 1;
+          const amount = parseFloat(document.getElementById('manualAmount').value);
+          const payment = document.getElementById('manualPayment').value;
+          
+          const productSelect = document.getElementById('manualProductId');
+          const selected = productSelect.options[productSelect.selectedIndex];
+          const productName = selected.dataset.name;
+          
+          U.showSpinner();
+          try {
+            const orderId = 'ORD' + Date.now() + Math.floor(Math.random() * 1000);
+            await db.collection('users').doc(userId).collection('orders').add({
+              orderId: orderId,
+              productName: productName,
+              qty: qty,
+              amount: amount,
+              payment: payment,
+              status: 'placed',
+              date: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            U.showBanner('Order created successfully!', 'success');
+            Router.render();
+          } catch (err) {
+            U.showBanner('Error creating order: ' + err.message, 'error');
+          } finally {
+            U.hideSpinner();
+          }
+        };
+        
+        window.updateOrderStatus = async function(selectEl) {
+          const userId = selectEl.dataset.userid;
+          const orderId = selectEl.dataset.orderid;
+          const newStatus = selectEl.value;
+          
+          try {
+            await db.collection('users').doc(userId).collection('orders').doc(orderId).update({ status: newStatus });
+            U.showBanner('Order status updated.', 'success');
+          } catch (err) {
+            U.showBanner('Error updating order: ' + err.message, 'error');
+          }
+        };
+        
+      } catch (err) {
+        console.error('Admin orders error:', err);
+        app.innerHTML = '<div class="text-center p-6 text-gray">Error loading orders.</div>';
+      }
+    }
+  };
+
+  // ============================================================
+  // GLOBAL FUNCTIONS (for onclick handlers)
+  // ============================================================
+  
+  window.placeOrder = async function(productId) {
+    if (!U.currentUser) {
+      U.showBanner('Please login to place an order.', 'error');
+      U.navigate('/login');
+      return;
     }
     
-    document.getElementById('admOrdTable').innerHTML = `<table>
-      <thead><tr><th>Order</th><th>User</th><th>Amount</th><th>Status</th></tr></thead>
-      <tbody>${all.map(o => `<tr>
-        <td>${U.esc(o.orderId)}</td><td>${U.esc(o.customerName || 'User')}</td><td>${U.money(o.amount)}</td>
-        <td><select onchange="db.collection('users').doc('${o.uid}').collection('orders').doc('${o.oid}').update({status:this.value})" style="padding:4px;border-radius:4px;border:1px solid var(--border)">
-          <option ${o.status==='placed'?'selected':''}>placed</option>
-          <option ${o.status==='making'?'selected':''}>making</option>
-          <option ${o.status==='delivered'?'selected':''}>delivered</option>
-        </select></td>
-      </tr>`).join('')}</tbody>
-    </table>`;
-  }
-};
-
-/* ================= GLOBAL ACTIONS ================= */
-window.doLogin = async function(btn) {
-  const email = document.getElementById('lEmail').value.trim();
-  const pass = document.getElementById('lPass').value;
-  if(!email || !pass) return feedback('Enter email and password', 'error');
-  
-  btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:2px;margin:0;"></div>'; btn.disabled = true;
-  try {
-    await auth.signInWithEmailAndPassword(email, pass);
-    feedback('Welcome back!', 'success');
-  } catch(e) {
-    feedback(e.message, 'error');
-    btn.innerHTML = 'Sign In'; btn.disabled = false;
-  }
-};
-
-window.doRegister = async function(btn) {
-  const name = document.getElementById('rName').value.trim();
-  const email = document.getElementById('rEmail').value.trim();
-  const mobile = document.getElementById('rMobile').value.trim();
-  const referral = document.getElementById('rReferral').value.trim().toUpperCase();
-  const pass = document.getElementById('rPass').value;
-  
-  if(!U.isMob(mobile)) return feedback('Mobile must be 10 digits', 'error');
-  
-  btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:2px;margin:0;"></div>'; btn.disabled = true;
-  try {
-    let refId = null;
-    if(referral) {
-      const rq = await db.collection('users').where('referralCode', '==', referral).get();
-      if(!rq.empty) refId = rq.docs[0].id;
+    U.showSpinner();
+    try {
+      const productDoc = await db.collection('products').doc(productId).get();
+      if (!productDoc.exists) {
+        throw new Error('Product not found.');
+      }
+      const product = productDoc.data();
+      
+      const orderId = 'ORD' + Date.now() + Math.floor(Math.random() * 1000);
+      await db.collection('users').doc(U.currentUser.uid).collection('orders').add({
+        orderId: orderId,
+        productName: product.name,
+        qty: 1,
+        amount: product.price,
+        payment: 'COD',
+        status: 'placed',
+        date: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      
+      U.showBanner('Order placed successfully!', 'success');
+      U.navigate('/orders');
+    } catch (err) {
+      U.showBanner('Error placing order: ' + err.message, 'error');
+    } finally {
+      U.hideSpinner();
     }
-    
-    const cred = await auth.createUserWithEmailAndPassword(email, pass);
-    const newRefCode = name.slice(0,3).toUpperCase() + Math.floor(1000+Math.random()*9000);
-    
-    await db.collection('users').doc(cred.user.uid).set({
-      userCode: String(Math.floor(100000+Math.random()*900000)),
-      name, email, mobile, referralCode: newRefCode, referredBy: refId, score: 20, role: 'user', status: 'active'
+  };
+  
+  window.setRating = function(value) {
+    window._currentRating = value;
+    const stars = document.querySelectorAll('#ratingStars span');
+    stars.forEach((star, i) => {
+      star.classList.toggle('active', i < value);
     });
-    
-    if(refId) await db.collection('users').doc(refId).update({ score: FV.increment(5) });
-    
-    await auth.signOut();
-    feedback('Account created! Please login.', 'success');
-    setTimeout(() => Router.go('login'), 1500);
-  } catch(e) {
-    feedback(e.message, 'error');
-    btn.innerHTML = 'Register'; btn.disabled = false;
+    const label = document.getElementById('ratingLabel');
+    if (label) {
+      const labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+      label.textContent = labels[value] || 'Tap to rate';
+    }
+  };
+
+  // ============================================================
+  // INITIALIZATION
+  // ============================================================
+  
+  // Handle hash changes
+  window.addEventListener('hashchange', function() {
+    Router.render();
+  });
+  
+  // Initial render (will be triggered by auth state observer)
+  // But also render immediately for public pages
+  if (!window.location.hash) {
+    window.location.hash = '#/home';
   }
-};
+  
+  // Register a default admin user if needed (for testing - remove in production)
+  // This is handled manually via Firebase console.
 
-window.saveProfile = async function(btn) {
-  const name = document.getElementById('peName').value.trim();
-  const mobile = document.getElementById('peMobile').value.trim();
-  const addr = document.getElementById('peAddr').value.trim();
-  if(!U.isMob(mobile)) return feedback('Mobile must be 10 digits', 'error');
-  
-  btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:2px;margin:0;"></div>'; btn.disabled = true;
-  try {
-    await db.collection('users').doc(S.user.uid).update({ name, mobile, address: addr });
-    S.profile.mobile = mobile; S.profile.name = name;
-    feedback('Profile updated', 'success');
-    Router.go('profile');
-  } catch(e) {
-    feedback(e.message, 'error');
-    btn.innerHTML = 'Save Changes'; btn.disabled = false;
-  }
-};
-
-window.saveAdminUser = async function(uid) {
-  const name = document.getElementById('auName').value.trim();
-  const mobile = document.getElementById('auMobile').value.trim();
-  const score = Number(document.getElementById('auScore').value);
-  
-  try {
-    await db.collection('users').doc(uid).update({ name, mobile, score });
-    feedback('User updated', 'success');
-    Router.go('admin-users');
-  } catch(e) { feedback(e.message, 'error'); }
-};
-
-window.saveProduct = async function(btn) {
-  const code = document.getElementById('pCode').value.trim().toUpperCase();
-  const name = document.getElementById('pName').value.trim();
-  const price = Number(document.getElementById('pPrice').value);
-  const imgs = document.getElementById('pImgs').value.split(',').map(s=>s.trim()).filter(Boolean);
-  
-  if(!code || !name || !price) return feedback('Code, Name, and Price are required', 'error');
-  if(imgs.length < 1) return feedback('At least 1 image required', 'error');
-  
-  btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:2px;margin:0;"></div>'; btn.disabled = true;
-  try {
-    await db.collection('products').doc(code).set({ name, price, images: imgs });
-    feedback('Product saved', 'success');
-    Pages.adminProducts();
-  } catch(e) { feedback(e.message, 'error'); btn.innerHTML = 'Save Product'; btn.disabled = false; }
-};
 </script>
 </body>
 </html>
