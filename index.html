@@ -1,307 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pawan Retail — Premium</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawan Retail — Luxury</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg-1:#0a0e27; --bg-2:#1a1f3a; --bg-3:#2d1b4e;
-  --accent:#ff6b35; --accent-2:#ffa552; --accent-3:#ff3d71;
-  --gold:#ffd700; --success:#22c55e; --danger:#ef4444; --info:#3b82f6;
-  --glass:rgba(255,255,255,0.06); --border:rgba(255,255,255,0.10); --border-bright:rgba(255,255,255,0.20);
-  --text:#f0f2ff; --text-dim:#9aa0c0; --text-mute:#6b7099;
-  --shadow:0 20px 60px rgba(0,0,0,0.5); --radius:20px;
+  --ink:#0a0a0f;--ink-2:#12121a;--ink-3:#1a1a24;
+  --cream:#f5f0e8;--gold:#c9a961;--gold-2:#e0c584;--gold-3:#8a6d3b;
+  --wine:#5c1a1b;--text:#e8e2d5;--text-dim:#a8a090;--text-mute:#6e6a5e;
+  --line:rgba(201,169,97,0.18);--line-bright:rgba(201,169,97,0.4);
+  --shadow:0 30px 80px rgba(0,0,0,0.6);
+  --fd:'Cormorant Garamond',serif;--fb:'Inter',sans-serif;--fm:'JetBrains Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{
-  font-family:'Outfit',system-ui,-apple-system,sans-serif;
-  background:var(--bg-1); color:var(--text);
-  min-height:100vh; overflow-x:hidden; position:relative; padding:24px 16px;
-}
-body::before{
-  content:''; position:fixed; inset:0; z-index:-2;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(255,107,53,0.20), transparent 45%),
-    radial-gradient(circle at 80% 20%, rgba(255,61,113,0.18), transparent 50%),
-    radial-gradient(circle at 50% 90%, rgba(45,27,78,0.9), transparent 60%),
-    linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
-}
-body::after{
-  content:''; position:fixed; inset:0; z-index:-1; opacity:0.4;
-  background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size:50px 50px; mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
-}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--ink);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative;font-weight:400;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse 80% 60% at 20% 0%,rgba(92,26,27,.28),transparent 60%),radial-gradient(ellipse 60% 50% at 90% 100%,rgba(201,169,97,.07),transparent 60%),linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 50%,var(--ink) 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:-2;opacity:.4;pointer-events:none;background-image:radial-gradient(circle at 1px 1px,rgba(201,169,97,.05) 1px,transparent 0);background-size:32px 32px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 75%)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.container{max-width:1000px;margin:0 auto}
-.card{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px;box-shadow:var(--shadow);animation:fadeUp .5s ease both;position:relative;overflow:hidden;transition:border-color .3s}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg, transparent, var(--border-bright), transparent)}
-.card:hover{border-color:var(--border-bright)}
-.brand{text-align:center;padding:20px 0 10px}
-.brand h1{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;background:linear-gradient(135deg, var(--accent), var(--accent-2), var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px;margin-bottom:6px;animation:float 4s ease-in-out infinite}
-.brand p{color:var(--text-dim);font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:500}
-h2{font-size:20px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-h3{font-size:15px;font-weight:600;margin-bottom:10px;color:var(--text-dim)}
-input,select,textarea,button{font-family:'Outfit';font-size:14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;width:100%;margin-bottom:12px;background:rgba(255,255,255,0.04);color:var(--text);transition:all .25s;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(255,107,53,.15)}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(201,169,97,.2)}50%{box-shadow:0 0 32px rgba(201,169,97,.4)}}
+.navbar{position:sticky;top:0;z-index:100;background:rgba(10,10,15,.88);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line);padding:14px 24px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-family:var(--fd);font-size:24px;font-weight:600;color:var(--gold-2);display:flex;align-items:center;gap:10px;cursor:pointer;transition:color .3s}
+.logo:hover{color:var(--gold)}
+.logo .mark{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.nav-links{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+.nav-links button{background:transparent;border:none;color:var(--text-dim);font-family:var(--fb);font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:9px 14px;cursor:pointer;border-radius:4px;transition:all .3s}
+.nav-links button:hover{color:var(--gold-2);background:rgba(201,169,97,.06)}
+.nav-links button.active{color:var(--gold);background:rgba(201,169,97,.1)}
+.nav-user{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-dim)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-3));display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:700;font-size:13px;border:2px solid rgba(201,169,97,.3)}
+.container{max-width:1200px;margin:0 auto;padding:40px 24px 80px}
+.page{display:none;animation:fadeUp .5s ease both}
+.page.active{display:block}
+h1.title{font-family:var(--fd);font-size:clamp(32px,4vw,48px);font-weight:600;color:var(--cream);margin-bottom:6px;letter-spacing:-.5px;line-height:1.1}
+h1.title .accent{color:var(--gold);font-style:italic}
+.subtitle{color:var(--text-mute);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:36px}
+h2{font-family:var(--fd);font-size:26px;font-weight:600;color:var(--cream);margin-bottom:14px}
+h3{font-family:var(--fb);font-size:13px;font-weight:600;color:var(--gold-2);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.panel{background:linear-gradient(180deg,rgba(26,26,36,.8),rgba(18,18,26,.6));border:1px solid var(--line);border-radius:4px;padding:28px;margin-bottom:20px;position:relative;transition:border-color .4s}
+.panel:hover{border-color:var(--line-bright)}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-mute);margin-bottom:8px;font-weight:500}
+input,select,textarea{font-family:var(--fb);font-size:14px;padding:13px 16px;border:1px solid var(--line);border-radius:2px;width:100%;background:rgba(0,0,0,.3);color:var(--text);transition:all .3s;outline:none;font-weight:300}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(0,0,0,.5);box-shadow:0 0 0 3px rgba(201,169,97,.1)}
 input::placeholder,textarea::placeholder{color:var(--text-mute)}
-textarea{resize:vertical;min-height:80px}
-select option{background:var(--bg-2);color:var(--text)}
-button{background:linear-gradient(135deg, var(--accent), var(--accent-3));color:#fff;border:none;cursor:pointer;font-weight:600;letter-spacing:0.3px;margin-bottom:10px;position:relative;overflow:hidden;transition:all .3s ease}
-button::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);transform:translateX(-100%);transition:transform .6s}
-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,107,53,.4)}
-button:hover:not(:disabled)::after{transform:translateX(100%)}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:rgba(255,255,255,0.08);border:1px solid var(--border)}
-button.secondary:hover:not(:disabled){background:rgba(255,255,255,0.14)}
-button.danger{background:linear-gradient(135deg, var(--danger), #b91c1c)}
-button.success{background:linear-gradient(135deg, var(--success), #15803d)}
-button.small{width:auto;padding:8px 14px;font-size:12px;margin:0 4px 4px 0}
-.google-btn{background:#fff;color:#1f1f1f;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
-.google-btn:hover:not(:disabled){background:#f5f5f5}
-.google-btn svg{width:20px;height:20px}
-.hidden{display:none!important}
-.err{color:#ff8a8a;font-size:13px;margin-bottom:12px;padding:10px 14px;background:rgba(239,68,68,.1);border-radius:10px;border-left:3px solid var(--danger)}
-.ok{color:#86efac;font-size:13px;margin-bottom:12px;padding:10px 14px;background:rgba(34,197,94,.1);border-radius:10px;border-left:3px solid var(--success)}
-.box-info{background:rgba(59,130,246,.1);border-left:3px solid var(--info);padding:12px 16px;border-radius:10px;margin-bottom:14px;font-size:13px;color:#93c5fd}
-.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.flex>*{flex:1;min-width:160px}
-.tabs{display:flex;gap:6px;margin-bottom:20px;background:rgba(0,0,0,.2);padding:6px;border-radius:14px}
-.tabs button{flex:1;background:transparent;color:var(--text-dim);margin:0;padding:10px;font-size:13px;border-radius:10px}
-.tabs button.active{background:linear-gradient(135deg, var(--accent), var(--accent-3));color:#fff}
-.tabs button:hover:not(.active){background:rgba(255,255,255,.05);transform:none;box-shadow:none}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-th{background:rgba(255,255,255,.03);font-weight:600;color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+textarea{resize:vertical;min-height:100px;line-height:1.6}
+select option{background:var(--ink-2);color:var(--text)}
+.btn{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:13px 26px;border:1px solid var(--gold);border-radius:2px;background:transparent;color:var(--gold-2);cursor:pointer;transition:all .3s}
+.btn:hover:not(:disabled){background:var(--gold);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:var(--gold);color:var(--ink)}
+.btn-primary:hover:not(:disabled){background:var(--gold-2);border-color:var(--gold-2)}
+.btn-block{width:100%}
+.btn-sm{padding:7px 14px;font-size:9px;letter-spacing:1.5px}
+.btn-danger{border-color:#a83b3b;color:#e08a8a}
+.btn-danger:hover:not(:disabled){background:#a83b3b;color:#fff;border-color:#a83b3b}
+.btn-success{border-color:#4a7a4a;color:#9cc99c}
+.btn-success:hover:not(:disabled){background:#4a7a4a;color:#fff;border-color:#4a7a4a}
+.btn-google{background:var(--cream);color:var(--ink);border:1px solid var(--cream);display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600}
+.btn-google:hover:not(:disabled){background:#fff;border-color:#fff}
+.btn-google svg{width:18px;height:18px}
+.auth-wrap{max-width:440px;margin:40px auto}
+.auth-tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:28px}
+.auth-tabs button{flex:1;background:transparent;border:none;color:var(--text-mute);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;padding:12px 6px;cursor:pointer;transition:color .3s;position:relative}
+.auth-tabs button.active{color:var(--gold)}
+.auth-tabs button.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--gold)}
+.auth-divider{display:flex;align-items:center;gap:16px;margin:20px 0;color:var(--text-mute);font-size:11px;letter-spacing:2px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--line)}
+.msg{padding:12px 16px;border-radius:2px;margin-bottom:16px;font-size:13px;border-left:2px solid;animation:fadeIn .3s}
+.msg-error{background:rgba(168,59,59,.08);border-color:#a83b3b;color:#e0a0a0}
+.msg-ok{background:rgba(74,122,74,.08);border-color:#4a7a4a;color:#a0c9a0}
+.msg-info{background:rgba(201,169,97,.08);border-color:var(--gold);color:var(--gold-2)}
+.profile-header{display:flex;align-items:center;gap:24px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-3));display:flex;align-items:center;justify-content:center;color:var(--ink);font-family:var(--fd);font-weight:700;font-size:32px;border:3px solid rgba(201,169,97,.3);flex-shrink:0}
+.profile-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);margin-top:6px}
+.score-badge{background:linear-gradient(135deg,var(--gold),var(--gold-3));color:var(--ink);padding:3px 10px;border-radius:20px;font-weight:700;font-size:11px;letter-spacing:.5px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.info-item{padding:18px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:2px}
+.info-item .label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px}
+.info-item .value{font-family:var(--fd);font-size:22px;color:var(--cream);font-weight:500}
+.order-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.order-card{background:linear-gradient(180deg,rgba(26,26,36,.9),rgba(18,18,26,.7));border:1px solid var(--line);border-radius:4px;padding:20px;cursor:pointer;transition:all .4s}
+.order-card:hover{border-color:var(--gold-3);transform:translateY(-2px);box-shadow:var(--shadow)}
+.order-card .thumb{width:100%;height:160px;object-fit:cover;border-radius:2px;margin-bottom:14px}
+.order-card h3{font-family:var(--fd);font-size:20px;color:var(--cream);text-transform:none;letter-spacing:0;margin-bottom:4px;font-weight:600}
+.order-card .oid{font-family:var(--fm);font-size:11px;color:var(--text-mute);margin-bottom:10px}
+.order-card .row{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);margin-top:12px}
+.order-card .amount{font-family:var(--fd);font-size:22px;color:var(--gold-2);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:2px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;border:1px solid}
+.status-placed{color:#a8a090;border-color:#5e584e;background:rgba(94,88,78,.15)}
+.status-making{color:#e0c584;border-color:var(--gold-3);background:rgba(201,169,97,.1)}
+.status-out{color:#93c5fd;border-color:#3b6ea5;background:rgba(59,110,165,.1)}
+.status-delivered{color:#9cc99c;border-color:#4a7a4a;background:rgba(74,122,74,.1)}
+.status-cancelled{color:#e08a8a;border-color:#a83b3b;background:rgba(168,59,59,.1)}
+.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px}
+@media(max-width:900px){.product-detail{grid-template-columns:1fr}}
+.product-gallery .main-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;border:1px solid var(--line);margin-bottom:10px}
+.product-gallery .thumbs{display:flex;gap:6px;overflow-x:auto}
+.product-gallery .thumbs img{width:64px;height:64px;object-fit:cover;border-radius:2px;cursor:pointer;border:1px solid var(--line);transition:border-color .3s;flex-shrink:0}
+.product-gallery .thumbs img:hover{border-color:var(--gold)}
+.product-info h1{font-family:var(--fd);font-size:38px;margin-bottom:6px;color:var(--cream);font-weight:600;line-height:1.1}
+.product-info .code{font-family:var(--fm);font-size:11px;color:var(--text-mute);margin-bottom:16px}
+.product-info .price{font-family:var(--fd);font-size:44px;color:var(--gold-2);font-weight:600;margin:16px 0}
+.product-info .desc{color:var(--text-dim);line-height:1.8;font-size:14px;margin-bottom:20px}
+.product-info video{width:100%;border-radius:2px;border:1px solid var(--line);margin-bottom:20px}
+.product-card{background:linear-gradient(180deg,rgba(26,26,36,.9),rgba(18,18,26,.7));border:1px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;transition:all .4s}
+.product-card:hover{border-color:var(--gold-3);transform:translateY(-3px);box-shadow:var(--shadow)}
+.product-card img{width:100%;height:220px;object-fit:cover}
+.product-card .body{padding:18px}
+.product-card h3{font-family:var(--fd);font-size:20px;color:var(--cream);text-transform:none;letter-spacing:0;margin-bottom:4px;font-weight:600}
+.product-card .price{color:var(--gold-2);font-weight:600;margin-top:8px;font-size:16px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.review-item{padding:20px 0;border-bottom:1px solid var(--line);animation:fadeIn .4s ease both}
+.review-item:last-child{border:none}
+.review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.review-author{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--cream);font-size:14px}
+.review-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold-3),var(--wine));display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--cream);font-weight:700}
+.stars{color:var(--gold);font-size:14px;letter-spacing:2px}
+.review-text{color:var(--text-dim);font-size:14px;line-height:1.7;font-style:italic}
+.stepper{display:flex;justify-content:space-between;margin:28px 0;position:relative;flex-wrap:wrap;gap:8px}
+.stepper::before{content:'';position:absolute;top:18px;left:10%;right:10%;height:1px;background:var(--line);z-index:0}
+.step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:70px}
+.step .dot{width:36px;height:36px;border-radius:50%;background:var(--ink-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-mute);transition:all .4s}
+.step.done .dot{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.step.current .dot{background:transparent;color:var(--gold);border-color:var(--gold);animation:glow 2s infinite}
+.step .lbl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-mute);text-align:center;font-weight:500}
+.step.done .lbl,.step.current .lbl{color:var(--gold-2)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:12px 14px;background:rgba(0,0,0,.3);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-mute);font-weight:600;border-bottom:1px solid var(--line)}
+td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);color:var(--text-dim)}
 tr:hover td{background:rgba(255,255,255,.02)}
-.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.b-admin{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:#fff}
-.b-user{background:rgba(255,255,255,.1);color:var(--text-dim)}
-.b-placed{background:rgba(156,163,175,.2);color:#d1d5db}
-.b-make{background:rgba(255,193,7,.2);color:#fde68a}
-.b-out{background:rgba(59,130,246,.2);color:#93c5fd}
-.b-del{background:rgba(34,197,94,.2);color:#86efac}
-.b-warn{background:rgba(239,68,68,.2);color:#fca5a5}
-.b-ok{background:rgba(34,197,94,.2);color:#86efac}
-.item-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;transition:all .3s}
-.item-card:hover{border-color:var(--border-bright);background:rgba(255,255,255,.05);transform:translateY(-2px)}
-.item-card img{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px}
-.thumb-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.thumb-row img{width:60px;height:60px;object-fit:cover;border-radius:8px}
-video{width:100%;max-height:220px;border-radius:10px;margin:8px 0;background:#000}
-.star{color:var(--gold);font-size:15px;letter-spacing:2px}
-.review{border-bottom:1px solid var(--border);padding:10px 0;font-size:13px}
-.review:last-child{border:none}
+.tabs{display:flex;gap:2px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.tabs button{background:transparent;border:none;color:var(--text-mute);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;padding:12px 20px;cursor:pointer;transition:color .3s;position:relative}
+.tabs button.active{color:var(--gold)}
+.tabs button.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--gold)}
+.flex{display:flex;gap:12px;flex-wrap:wrap}
+.flex>*{flex:1;min-width:140px}
+.flex-nowrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .muted{color:var(--text-mute);font-size:12px}
-.edit-form{background:rgba(255,107,53,.06);border:1px solid rgba(255,107,53,.2);padding:18px;border-radius:14px;margin-top:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:640px){body{padding:14px 10px}.card{padding:18px;border-radius:16px}.grid2{grid-template-columns:1fr}.brand h1{font-size:28px}h2{font-size:17px}}
-.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
-.user-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:20px;font-size:13px;margin-bottom:10px}
-.score-pill{background:linear-gradient(135deg,var(--gold),#f59e0b);color:#000;padding:2px 10px;border-radius:20px;font-weight:700;font-size:11px}
+.hidden{display:none!important}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:var(--gold);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+.back-btn{background:transparent;border:none;color:var(--text-mute);cursor:pointer;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 0;margin-bottom:20px;transition:color .3s;font-family:var(--fb)}
+.back-btn:hover{color:var(--gold)}
+.badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;border:1px solid}
+.badge-admin{color:var(--gold);border-color:var(--gold-3);background:rgba(201,169,97,.1)}
+.badge-user{color:var(--text-dim);border-color:#5e584e}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-3),transparent);margin:28px 0;opacity:.5}
+@media(max-width:768px){
+  .container{padding:24px 16px 60px}
+  .navbar{padding:12px 16px}
+  .nav-inner{gap:12px}
+  .nav-links{gap:0}
+  .nav-links button{padding:8px 10px;font-size:10px;letter-spacing:1px}
+  h1.title{font-size:32px}
+  .panel{padding:20px}
+  .profile-header{gap:16px}
+  .profile-avatar{width:64px;height:64px;font-size:24px}
+  .product-info h1{font-size:30px}
+  .product-info .price{font-size:34px}
+}
 </style>
 </head>
 <body>
-<div class="container">
-
-<div class="card brand">
-  <h1>Pawan Retail</h1>
-  <p>Premium Ordering Experience</p>
-</div>
-
-<div id="authSection">
-  <div class="tabs">
-    <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
-    <button id="tabRegister" onclick="showTab('register')">Register</button>
-    <button id="tabForgot" onclick="showTab('forgot')">Reset</button>
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="go('#/')"><span class="mark">✦</span> Pawan Retail</div>
+    <div class="nav-links" id="navLinks"></div>
+    <div class="nav-user" id="navUser"></div>
   </div>
+</nav>
 
-  <div id="loginForm" class="card">
-    <h2>Welcome Back 👋</h2>
-    <div id="loginErr" class="err hidden"></div>
-    <div id="loginOk" class="ok hidden"></div>
-    <button class="google-btn" onclick="googleLogin(this)">
-      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35.5 24 35.5c-6.4 0-11.6-5.2-11.6-11.6S17.6 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3 13.2 4.3 4.4 13.1 4.4 23.9s8.8 19.6 19.6 19.6c10.8 0 19.6-8.8 19.6-19.6 0-1.2-.1-2.3-.3-3.4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3c-7.6 0-14.1 4.4-17.7 10.4z"/><path fill="#4CAF50" d="M24 43.5c5 0 9.6-1.9 13-5l-6-5.1c-2 1.5-4.5 2.3-7 2.3-5.3 0-9.7-3.1-11.3-7.5l-6.5 5c3.6 6.1 10.1 10.3 17.8 10.3z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6 5.1c-.4.4 6.6-4.8 6.6-14.8 0-1.2-.1-2.3-.3-3.4z"/></svg>
-      Continue with Google
-    </button>
-    <div style="text-align:center;color:var(--text-mute);font-size:12px;margin:14px 0;position:relative;">
-      <span style="background:var(--bg-2);padding:0 12px;position:relative;z-index:1;">OR</span>
-      <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border);"></div>
-    </div>
-    <input type="email" id="loginEmail" placeholder="Email address" />
-    <input type="password" id="loginPass" placeholder="Password" />
-    <button onclick="handleLogin(this)">Login</button>
-  </div>
+<main class="container" id="app"></main>
 
-  <div id="registerForm" class="card hidden">
-    <h2>Create Account ✨</h2>
-    <div id="regErr" class="err hidden"></div>
-    <div id="regOk" class="ok hidden"></div>
-    <button class="google-btn" onclick="googleLogin(this)">
-      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35.5 24 35.5c-6.4 0-11.6-5.2-11.6-11.6S17.6 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3 13.2 4.3 4.4 13.1 4.4 23.9s8.8 19.6 19.6 19.6c10.8 0 19.6-8.8 19.6-19.6 0-1.2-.1-2.3-.3-3.4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3c-7.6 0-14.1 4.4-17.7 10.4z"/><path fill="#4CAF50" d="M24 43.5c5 0 9.6-1.9 13-5l-6-5.1c-2 1.5-4.5 2.3-7 2.3-5.3 0-9.7-3.1-11.3-7.5l-6.5 5c3.6 6.1 10.1 10.3 17.8 10.3z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6 5.1c-.4.4 6.6-4.8 6.6-14.8 0-1.2-.1-2.3-.3-3.4z"/></svg>
-      Sign up with Google
-    </button>
-    <div style="text-align:center;color:var(--text-mute);font-size:12px;margin:14px 0;position:relative;">
-      <span style="background:var(--bg-2);padding:0 12px;position:relative;z-index:1;">OR</span>
-      <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border);"></div>
-    </div>
-    <input type="text" id="regName" placeholder="Full name" />
-    <input type="email" id="regEmail" placeholder="Email address" />
-    <input type="tel" id="regMobile" placeholder="Mobile (10 digits)" maxlength="10" />
-    <input type="text" id="regReferral" placeholder="Referral code (optional)" />
-    <input type="password" id="regPass" placeholder="Password (min 6 characters)" />
-    <button onclick="handleRegister(this)">Create Account</button>
-  </div>
-
-  <div id="forgotForm" class="card hidden">
-    <h2>Reset Password 🔐</h2>
-    <div id="forgotErr" class="err hidden"></div>
-    <div id="forgotOk" class="ok hidden"></div>
-    <input type="email" id="forgotEmail" placeholder="Registered email" />
-    <button onclick="handleForgot(this)">Send Reset Link</button>
-  </div>
-</div>
-
-<div id="dashSection" class="hidden">
-  <div class="card">
-    <div class="flex" style="align-items:center;">
-      <div style="flex:2;min-width:220px;">
-        <h2 id="welcome" style="margin-bottom:6px;">Welcome</h2>
-        <div id="whoAmI" class="muted"></div>
-      </div>
-      <button class="secondary" style="max-width:140px;margin:0;" onclick="handleLogout()">Logout</button>
-    </div>
-  </div>
-
-  <div id="userPanel" class="hidden">
-    <div class="card"><h2>👤 My Profile</h2><div id="profileBox"></div>
-      <div class="flex" style="margin-top:12px;">
-        <button class="secondary small" onclick="openProfileEdit()">Edit Profile</button>
-        <button class="secondary small" onclick="openChangePassword()">Change Password</button>
-      </div>
-      <div id="profileEditForm" class="edit-form hidden">
-        <h3>Edit My Profile</h3>
-        <input type="text" id="peName" placeholder="Name" />
-        <input type="tel" id="peMobile" placeholder="Mobile (10 digits)" maxlength="10" />
-        <input type="text" id="peAddress" placeholder="Address" />
-        <div class="flex">
-          <button class="success" onclick="saveProfileEdit(this)">Save</button>
-          <button class="secondary" onclick="closeProfileEdit()">Cancel</button>
-        </div>
-      </div>
-      <div id="pwForm" class="edit-form hidden">
-        <h3>Change Password</h3>
-        <input type="password" id="pwOld" placeholder="Current password" />
-        <input type="password" id="pwNew" placeholder="New password" />
-        <div class="flex">
-          <button class="success" onclick="savePassword(this)">Update</button>
-          <button class="secondary" onclick="closePw()">Cancel</button>
-        </div>
-      </div>
-    </div>
-    <div class="card"><h2>🎁 Referral & Earn</h2><div id="referralBox"></div></div>
-    <div class="card"><h2>🧾 My Orders</h2><div id="myOrdersBox"></div></div>
-    <div class="card"><h2>🛍️ Products</h2><div id="productsUserBox"></div></div>
-  </div>
-
-  <div id="adminPanel" class="hidden">
-    <div class="card">
-      <div class="tabs">
-        <button id="admTabUsers" class="active" onclick="admTab('users')">Users</button>
-        <button id="admTabProducts" onclick="admTab('products')">Products</button>
-        <button id="admTabOrders" onclick="admTab('orders')">Orders</button>
-      </div>
-      <div id="admUsers">
-        <h2>👑 All Users</h2>
-        <div class="box-info">Every edit requires a reason. History is stored permanently.</div>
-        <div id="admUserErr" class="err hidden"></div>
-        <div id="admUserOk" class="ok hidden"></div>
-        <div style="overflow-x:auto;"><table><thead><tr><th>Code</th><th>Name</th><th>Email</th><th>Mobile</th><th>Score</th><th>Role</th><th>Actions</th></tr></thead><tbody id="usersTbody"></tbody></table></div>
-        <div id="editUserForm" class="edit-form hidden">
-          <h3>✏️ Edit User: <span id="editUserName"></span></h3>
-          <input type="hidden" id="editUserId" />
-          <div class="grid2"><input type="text" id="editName" placeholder="Name" /><input type="tel" id="editMobile" placeholder="Mobile" maxlength="10" /></div>
-          <div class="grid2"><input type="number" id="editScore" placeholder="Score" /><select id="editRole"><option value="user">User</option><option value="admin">Admin</option></select></div>
-          <input type="text" id="editReason" placeholder="Reason (REQUIRED)" />
-          <div class="flex">
-            <button class="success" onclick="saveUserEdit(this)">Save</button>
-            <button class="secondary" onclick="cancelUserEdit()">Cancel</button>
-          </div>
-          <div id="historyBox" style="margin-top:12px;"></div>
-        </div>
-      </div>
-      <div id="admProducts" class="hidden">
-        <h2>📦 Products</h2>
-        <div class="box-info">Minimum 5 image links required. Video optional.</div>
-        <div id="admProdErr" class="err hidden"></div>
-        <div id="admProdOk" class="ok hidden"></div>
-        <div class="edit-form">
-          <h3>Add / Update Product</h3>
-          <input type="text" id="pCode" placeholder="Unique Product Code (PRD-1001)" />
-          <input type="text" id="pName" placeholder="Product Name" />
-          <input type="number" id="pPrice" placeholder="Price (₹)" />
-          <textarea id="pDesc" placeholder="Description"></textarea>
-          <input type="text" id="pImg1" placeholder="Image Link 1 (required)" />
-          <input type="text" id="pImg2" placeholder="Image Link 2 (required)" />
-          <input type="text" id="pImg3" placeholder="Image Link 3 (required)" />
-          <input type="text" id="pImg4" placeholder="Image Link 4 (required)" />
-          <input type="text" id="pImg5" placeholder="Image Link 5 (required)" />
-          <input type="text" id="pVideo" placeholder="Video link (optional)" />
-          <div class="flex">
-            <button class="success" onclick="saveProduct(this)">Save</button>
-            <button class="secondary" onclick="clearProductForm()">Clear</button>
-          </div>
-        </div>
-        <div id="productsAdminBox" style="margin-top:14px;"></div>
-      </div>
-      <div id="admOrders" class="hidden">
-        <h2>🧾 Orders</h2>
-        <div class="box-info">Find user by code / mobile / email. WhatsApp opens automatically.</div>
-        <div id="admOrderErr" class="err hidden"></div>
-        <div id="admOrderOk" class="ok hidden"></div>
-        <div class="edit-form">
-          <h3>Place Order</h3>
-          <input type="text" id="oUserKey" placeholder="User Code / Mobile / Email" />
-          <button class="secondary small" onclick="lookupUser(this)">Find User</button>
-          <div id="oFoundUser" class="muted" style="margin:8px 0;"></div>
-          <input type="text" id="oProductCode" placeholder="Product Code" />
-          <input type="number" id="oQty" placeholder="Quantity" value="1" />
-          <input type="number" id="oAmount" placeholder="Amount (₹)" />
-          <select id="oPay"><option value="COD">Cash on Delivery</option><option value="Online">Online</option></select>
-          <input type="text" id="oDate" placeholder="Date" />
-          <div class="flex">
-            <button class="success" onclick="placeOrder(this)">Create Order + WhatsApp</button>
-            <button class="secondary" onclick="previewWhatsApp()">Preview</button>
-          </div>
-          <textarea id="waPreview" placeholder="WhatsApp preview" readonly style="min-height:120px;font-family:monospace;font-size:12px;"></textarea>
-        </div>
-        <div id="ordersAdminBox" style="margin-top:14px;"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-</div>
-<!-- ============ PART 2 CONTINUES BELOW ============ --><script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  signOut, sendPasswordResetEmail, onAuthStateChanged,
-  updatePassword, reauthenticateWithCredential, EmailAuthProvider,
-  GoogleAuthProvider, signInWithPopup
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
-  collection, addDoc, getDocs, query, where, serverTimestamp, limit
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyAZy_JeQH7Ofvqru2DME1EsH59Yh5JtRjs",
   authDomain: "pawan-retail-limited07.firebaseapp.com",
@@ -310,649 +193,889 @@ const firebaseConfig = {
   messagingSenderId: "595261097611",
   appId: "1:595261097611:web:88a136d144129b142b368e"
 };
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const $app = document.getElementById('app');
 
-let currentUserDoc = null, currentUserRef = null, currentUserData = null, foundUserIdForOrder = null;
+let U = null, UD = null;
 
-const $ = id => document.getElementById(id);
-const show = id => $(id).classList.remove("hidden");
-const hide = id => $(id).classList.add("hidden");
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const setBtn = (btn, text, loading=false) => {
-  if(!btn) return;
-  if(loading){ btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>${text}`; }
-  else { btn.disabled = false; btn.textContent = text; }
-};
+const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const go = (hash) => { location.hash = hash; };
+const setErr = (id, t) => { const e = document.getElementById(id); if(e){ e.textContent = t; e.classList.remove('hidden'); } };
+const clearMsg = (...ids) => ids.forEach(id => { const e = document.getElementById(id); if(e){ e.textContent=''; e.classList.add('hidden'); } });
 
-function showTab(which){
-  ["login","register","forgot"].forEach(t => {
-    $("tab" + t[0].toUpperCase() + t.slice(1)).classList.remove("active");
-    hide(t + "Form");
+function initials(name){ return (name || 'U').split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase(); }
+
+/* ---------- AUTH GUARD ---------- */
+auth.onAuthStateChanged(async (user) => {
+  if (user) {
+    U = user;
+    const snap = await db.collection('users').doc(user.uid).get();
+    UD = snap.exists ? snap.data() : null;
+    if (!UD) { await auth.signOut(); U = null; UD = null; }
+  } else {
+    U = null; UD = null;
+  }
+  renderNav();
+  route();
+});
+
+/* ---------- NAVBAR ---------- */
+function renderNav(){
+  const nl = document.getElementById('navLinks');
+  const nu = document.getElementById('navUser');
+  nl.innerHTML = ''; nu.innerHTML = '';
+  if (!U || !UD){
+    nl.innerHTML = `<button onclick="go('#/login')">Login</button>
+                    <button onclick="go('#/register')">Register</button>`;
+    return;
+  }
+  const isAdmin = UD.role === 'admin';
+  const items = isAdmin
+    ? [['#/admin/users','Users'],['#/admin/products','Products'],['#/admin/orders','Orders']]
+    : [['#/products','Products'],['#/orders','Orders'],['#/profile','Profile'],['#/referral','Referral']];
+  items.forEach(([h,t]) => {
+    const b = el(`<button>${t}</button>`);
+    b.onclick = () => go(h);
+    b.dataset.hash = h;
+    nl.appendChild(b);
   });
-  const map = { login:"tabLogin", register:"tabRegister", forgot:"tabForgot" };
-  $(map[which]).classList.add("active");
-  show(which + "Form");
-}
-function msgErr(id, text){ const e = $(id); e.textContent = text; show(id); }
-function msgOk(id, text){ const e = $(id); e.textContent = text; show(id); }
-function clearAuthMsgs(){
-  ["loginErr","loginOk","regErr","regOk","forgotErr","forgotOk"].forEach(id=>{
-    const e = $(id); if(e){ e.textContent=""; hide(id); }
+  nu.innerHTML = `
+    <span class="muted">${esc(UD.userCode || '')}</span>
+    <div class="avatar">${initials(UD.name)}</div>
+    <button class="btn btn-sm" onclick="logout()">Logout</button>`;
+  // active state
+  document.querySelectorAll('.nav-links button').forEach(b => {
+    b.classList.toggle('active', location.hash === b.dataset.hash);
   });
 }
 
-async function googleLogin(btn){
-  clearAuthMsgs();
-  setBtn(btn, "Opening Google...", true);
+async function logout(){ await auth.signOut(); go('#/login'); }
+window.logout = logout;
+window.go = go;
+
+/* ---------- ROUTER ---------- */
+function route(){
+  if (!location.hash) location.hash = U ? (UD?.role==='admin' ? '#/admin/users' : '#/products') : '#/login';
+  const hash = location.hash;
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', hash === b.dataset.hash));
+
+  if (!U && !['#/login','#/register','#/forgot'].includes(hash)) return go('#/login');
+  if (U && ['#/login','#/register','#/forgot'].includes(hash)) {
+    return go(UD?.role === 'admin' ? '#/admin/users' : '#/products');
+  }
+
+  const parts = hash.replace('#','').split('/').filter(Boolean);
+  const [a,b] = parts;
+
+  if (a === 'login')     return pageLogin();
+  if (a === 'register')  return pageRegister();
+  if (a === 'forgot')    return pageForgot();
+  if (a === 'products' && !b) return pageProducts();
+  if (a === 'products' && b)  return pageProductDetail(b);
+  if (a === 'orders' && !b)   return pageOrders();
+  if (a === 'orders' && b)    return pageOrderDetail(b);
+  if (a === 'profile' && !b)  return pageProfile();
+  if (a === 'profile' && b === 'edit') return pageProfileEdit();
+  if (a === 'referral')       return pageReferral();
+  if (a === 'admin') {
+    if (UD?.role !== 'admin') return go('#/products');
+    if (b === 'users')    return pageAdminUsers();
+    if (b === 'products') return pageAdminProducts();
+    if (b === 'orders')   return pageAdminOrders();
+  }
+  go('#/');
+}
+window.addEventListener('hashchange', route);
+
+/* ================= AUTH PAGES ================= */
+function pageLogin(){
+  $app.innerHTML = `
+  <div class="auth-wrap">
+    <div class="panel">
+      <div class="auth-tabs">
+        <button class="active" onclick="go('#/login')">Login</button>
+        <button onclick="go('#/register')">Register</button>
+        <button onclick="go('#/forgot')">Reset</button>
+      </div>
+      <h1 class="title" style="font-size:36px;">Welcome <span class="accent">back</span>.</h1>
+      <p class="subtitle">Sign in to continue</p>
+      <div id="loginErr" class="msg msg-error hidden"></div>
+      <button class="btn btn-google btn-block" onclick="googleLogin(this)">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35.5 24 35.5c-6.4 0-11.6-5.2-11.6-11.6S17.6 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3 13.2 4.3 4.4 13.1 4.4 23.9s8.8 19.6 19.6 19.6c10.8 0 19.6-8.8 19.6-19.6 0-1.2-.1-2.3-.3-3.4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3c-7.6 0-14.1 4.4-17.7 10.4z"/><path fill="#4CAF50" d="M24 43.5c5 0 9.6-1.9 13-5l-6-5.1c-2 1.5-4.5 2.3-7 2.3-5.3 0-9.7-3.1-11.3-7.5l-6.5 5c3.6 6.1 10.1 10.3 17.8 10.3z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6 5.1c-.4.4 6.6-4.8 6.6-14.8 0-1.2-.1-2.3-.3-3.4z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider">OR</div>
+      <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+      <button class="btn btn-primary btn-block" onclick="doLogin(this)">Sign In</button>
+    </div>
+  </div>`;
+}
+window.googleLogin = async function(btn){
+  clearMsg('loginErr');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Opening Google...';
   try {
-    const provider = new GoogleAuthProvider();
-    const result = await signInWithPopup(auth, provider);
+    const provider = new firebase.auth.GoogleAuthProvider();
+    const result = await auth.signInWithPopup(provider);
     const user = result.user;
-    const userRef = doc(db, "users", user.uid);
-    const snap = await getDoc(userRef);
-    if (!snap.exists()){
-      const metaRef = doc(db, "meta", "counters");
-      const mSnap = await getDoc(metaRef);
+    const userRef = db.collection('users').doc(user.uid);
+    const snap = await userRef.get();
+    if (!snap.exists) {
+      const metaRef = db.collection('meta').doc('counters');
+      const mSnap = await metaRef.get();
       let nextUser = 100001;
-      if (mSnap.exists()) nextUser = (mSnap.data().lastUserCode || 100000) + 1;
-      await setDoc(metaRef, { lastUserCode: nextUser }, { merge: true });
+      if (mSnap.exists) nextUser = (mSnap.data().lastUserCode || 100000) + 1;
+      await metaRef.set({ lastUserCode: nextUser }, { merge: true });
       const userCode = String(nextUser);
-      const baseName = (user.displayName || "User").slice(0,3).toUpperCase().replace(/[^A-Z]/g,"") || "USR";
+      const baseName = (user.displayName || 'User').slice(0,3).toUpperCase().replace(/[^A-Z]/g,'') || 'USR';
       const referralCode = baseName + userCode;
-      const usersCol = collection(db, "users");
-      const firstCheck = await getDocs(query(usersCol, limit(1)));
-      const role = firstCheck.empty ? "admin" : "user";
-      await setDoc(userRef, {
-        userCode, name: user.displayName || "User",
-        email: user.email, mobile: "", address: "",
+      const firstCheck = await db.collection('users').limit(1).get();
+      const role = firstCheck.empty ? 'admin' : 'user';
+      await userRef.set({
+        userCode, name: user.displayName || 'User',
+        email: user.email, mobile: '', address: '',
         profileComplete: false, score: 20, penaltyBalance: 0,
         referralCode, referredBy: null, role,
-        createdAt: serverTimestamp(), provider: "google"
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        provider: 'google'
       });
     }
-  } catch(e){ msgErr("loginErr", e.message); }
-  finally { setBtn(btn, btn.textContent.includes("up") ? "Sign up with Google" : "Continue with Google", false); }
-}
+  } catch(e){ setErr('loginErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Continue with Google';
+};
 
-async function handleRegister(btn){
-  clearAuthMsgs();
-  const name = $("regName").value.trim();
-  const email = $("regEmail").value.trim().toLowerCase();
-  const mobile = $("regMobile").value.trim();
-  const referral = $("regReferral").value.trim().toUpperCase();
-  const pass = $("regPass").value;
-  if(!name) return msgErr("regErr","Name required");
-  if(!email) return msgErr("regErr","Email required");
-  if(!/^\d{10}$/.test(mobile)) return msgErr("regErr","Mobile must be 10 digits");
-  if(pass.length < 6) return msgErr("regErr","Password min 6 chars");
-  setBtn(btn, "Creating...", true);
+window.doLogin = async function(btn){
+  clearMsg('loginErr');
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) return setErr('loginErr','Email and password required');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Signing in...';
   try {
-    const qm = query(collection(db,"users"), where("mobile","==",mobile));
-    const sm = await getDocs(qm);
-    if(!sm.empty) throw new Error("This mobile is already registered.");
-    let referrerUid = null;
-    if(referral){
-      const qr = query(collection(db,"users"), where("referralCode","==",referral));
-      const sr = await getDocs(qr);
-      if(sr.empty) throw new Error("Invalid referral code.");
-      referrerUid = sr.docs[0].id;
+    await auth.signInWithEmailAndPassword(email, pass);
+    go(UD?.role === 'admin' ? '#/admin/users' : '#/products');
+  } catch(e){ setErr('loginErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Sign In';
+};
+
+function pageRegister(){
+  $app.innerHTML = `
+  <div class="auth-wrap">
+    <div class="panel">
+      <div class="auth-tabs">
+        <button onclick="go('#/login')">Login</button>
+        <button class="active" onclick="go('#/register')">Register</button>
+        <button onclick="go('#/forgot')">Reset</button>
+      </div>
+      <h1 class="title" style="font-size:36px;">Create <span class="accent">account</span>.</h1>
+      <p class="subtitle">Join the experience</p>
+      <div id="regErr" class="msg msg-error hidden"></div>
+      <div id="regOk" class="msg msg-ok hidden"></div>
+      <button class="btn btn-google btn-block" onclick="googleLogin(this)">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35.5 24 35.5c-6.4 0-11.6-5.2-11.6-11.6S17.6 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3 13.2 4.3 4.4 13.1 4.4 23.9s8.8 19.6 19.6 19.6c10.8 0 19.6-8.8 19.6-19.6 0-1.2-.1-2.3-.3-3.4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12.3 24 12.3c2.9 0 5.6 1.1 7.6 2.9l5.7-5.7C33.7 6.1 29.1 4.3 24 4.3c-7.6 0-14.1 4.4-17.7 10.4z"/><path fill="#4CAF50" d="M24 43.5c5 0 9.6-1.9 13-5l-6-5.1c-2 1.5-4.5 2.3-7 2.3-5.3 0-9.7-3.1-11.3-7.5l-6.5 5c3.6 6.1 10.1 10.3 17.8 10.3z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6 5.1c-.4.4 6.6-4.8 6.6-14.8 0-1.2-.1-2.3-.3-3.4z"/></svg>
+        Sign up with Google
+      </button>
+      <div class="auth-divider">OR</div>
+      <div class="field"><label>Full Name</label><input id="regName" placeholder="Your full name"></div>
+      <div class="field"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com"></div>
+      <div class="field"><label>Mobile</label><input type="tel" id="regMobile" maxlength="10" placeholder="10-digit number"></div>
+      <div class="field"><label>Referral Code (optional)</label><input id="regReferral" placeholder="e.g. RAH100245" style="text-transform:uppercase"></div>
+      <div class="field"><label>Password</label><input type="password" id="regPass" placeholder="Min 6 characters"></div>
+      <button class="btn btn-primary btn-block" onclick="doRegister(this)">Create Account</button>
+    </div>
+  </div>`;
+}
+window.doRegister = async function(btn){
+  clearMsg('regErr','regOk');
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const mobile = document.getElementById('regMobile').value.trim();
+  const ref = document.getElementById('regReferral').value.trim().toUpperCase();
+  const pass = document.getElementById('regPass').value;
+  if (!name) return setErr('regErr','Name required');
+  if (!email) return setErr('regErr','Email required');
+  if (!/^\d{10}$/.test(mobile)) return setErr('regErr','Mobile must be 10 digits');
+  if (pass.length < 6) return setErr('regErr','Password min 6 chars');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Creating...';
+  try {
+    const mq = await db.collection('users').where('mobile','==',mobile).get();
+    if (!mq.empty) throw new Error('This mobile is already registered');
+    let refUid = null;
+    if (ref) {
+      const rq = await db.collection('users').where('referralCode','==',ref).get();
+      if (rq.empty) throw new Error('Invalid referral code');
+      refUid = rq.docs[0].id;
     }
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    const cred = await auth.createUserWithEmailAndPassword(email, pass);
     const uid = cred.user.uid;
-    const metaRef = doc(db,"meta","counters");
-    const mSnap = await getDoc(metaRef);
+    const metaRef = db.collection('meta').doc('counters');
+    const mSnap = await metaRef.get();
     let nextUser = 100001;
-    if(mSnap.exists()) nextUser = (mSnap.data().lastUserCode || 100000) + 1;
-    await setDoc(metaRef, { lastUserCode: nextUser }, { merge: true });
+    if (mSnap.exists) nextUser = (mSnap.data().lastUserCode || 100000) + 1;
+    await metaRef.set({ lastUserCode: nextUser }, { merge: true });
     const userCode = String(nextUser);
-    const baseName = name.slice(0,3).toUpperCase().replace(/[^A-Z]/g,"") || "USR";
-    const referralCode = baseName + userCode;
-    const usersCol = collection(db,"users");
-    const firstCheck = await getDocs(query(usersCol, limit(1)));
-    const role = firstCheck.empty ? "admin" : "user";
-    await setDoc(doc(db,"users",uid), {
-      userCode, name, email, mobile, address: "",
+    const base = name.slice(0,3).toUpperCase().replace(/[^A-Z]/g,'') || 'USR';
+    const referralCode = base + userCode;
+    const first = await db.collection('users').limit(1).get();
+    const role = first.empty ? 'admin' : 'user';
+    await db.collection('users').doc(uid).set({
+      userCode, name, email, mobile, address: '',
       profileComplete: false, score: 20, penaltyBalance: 0,
-      referralCode, referredBy: referrerUid, role,
-      createdAt: serverTimestamp(), provider: "email"
+      referralCode, referredBy: refUid, role,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      provider: 'email'
     });
-    if(referrerUid){
-      const deadline = new Date(Date.now() + 24*60*60*1000);
-      await setDoc(doc(db,"users",referrerUid,"referrals",uid), {
-        referredUserName: name.split(" ")[0],
-        referredUserCode: userCode,
-        joinedAt: serverTimestamp(),
+    if (refUid) {
+      const deadline = new Date(Date.now() + 24*3600*1000);
+      await db.collection('users').doc(refUid).collection('referrals').doc(uid).set({
+        referredUserName: name.split(' ')[0], referredUserCode: userCode,
+        joinedAt: firebase.firestore.FieldValue.serverTimestamp(),
         claimDeadline: deadline, claimed: false, expired: false
       });
     }
-    msgOk("regOk", `Account created! Code: ${userCode}`);
-  } catch(e){
-    let m = e.message;
-    if(e.code === "auth/email-already-in-use") m = "This email is already registered.";
-    msgErr("regErr", m);
-  } finally { setBtn(btn, "Create Account", false); }
-}
+    const okEl = document.getElementById('regOk');
+    okEl.textContent = 'Account created! Your code: ' + userCode;
+    okEl.classList.remove('hidden');
+  } catch(e){ setErr('regErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Create Account';
+};
 
-async function handleLogin(btn){
-  clearAuthMsgs();
-  const email = $("loginEmail").value.trim().toLowerCase();
-  const pass = $("loginPass").value;
-  if(!email || !pass) return msgErr("loginErr","Email and password required");
-  setBtn(btn, "Logging in...", true);
-  try { await signInWithEmailAndPassword(auth, email, pass); }
-  catch(e){ msgErr("loginErr", e.message); }
-  finally { setBtn(btn, "Login", false); }
-}
-
-async function handleForgot(btn){
-  clearAuthMsgs();
-  const email = $("forgotEmail").value.trim().toLowerCase();
-  if(!email) return msgErr("forgotErr","Email required");
-  setBtn(btn, "Sending...", true);
-  try { await sendPasswordResetEmail(auth, email); msgOk("forgotOk","Reset email sent."); }
-  catch(e){ msgErr("forgotErr", e.message); }
-  finally { setBtn(btn, "Send Reset Link", false); }
-}
-
-async function handleLogout(){ await signOut(auth); location.reload(); }
-
-onAuthStateChanged(auth, async (user) => {
-  clearAuthMsgs();
-  if(!user){ show("authSection"); hide("dashSection"); return; }
-  currentUserDoc = user;
-  currentUserRef = doc(db, "users", user.uid);
-  const snap = await getDoc(currentUserRef);
-  if(!snap.exists()){ await signOut(auth); return; }
-  currentUserData = snap.data();
-  hide("authSection"); show("dashSection");
-  $("welcome").textContent = "Welcome, " + currentUserData.name;
-  $("whoAmI").innerHTML = `Code <b>${esc(currentUserData.userCode)}</b> · ${esc(currentUserData.email)} · <span class="score-pill">Score ${currentUserData.score}</span>`;
-  if(currentUserData.role === "admin"){
-    show("adminPanel"); hide("userPanel");
-    await loadAdminUsers(); await loadAdminProducts(); await loadAdminOrders();
-  } else {
-    show("userPanel"); hide("adminPanel");
-    await loadUserPanel();
-  }
-});
-
-function statusCls(s){ return {"placed":"placed","making":"make","out_for_delivery":"out","delivered":"del","cancelled":"warn"}[s] || "user"; }
-
-async function loadUserPanel(){
-  const u = currentUserData;
-  $("profileBox").innerHTML = `
-    <div class="flex" style="margin-bottom:10px;">
-      <div class="user-chip">🆔 ${esc(u.userCode)}</div>
-      <div class="user-chip">⭐ <span class="score-pill">${u.score}</span></div>
-      <div class="user-chip">💰 Penalty: ₹${u.penaltyBalance || 0}</div>
+function pageForgot(){
+  $app.innerHTML = `
+  <div class="auth-wrap">
+    <div class="panel">
+      <div class="auth-tabs">
+        <button onclick="go('#/login')">Login</button>
+        <button onclick="go('#/register')">Register</button>
+        <button class="active" onclick="go('#/forgot')">Reset</button>
+      </div>
+      <h1 class="title" style="font-size:36px;">Reset <span class="accent">password</span>.</h1>
+      <p class="subtitle">We'll email you a reset link</p>
+      <div id="fgErr" class="msg msg-error hidden"></div>
+      <div id="fgOk" class="msg msg-ok hidden"></div>
+      <div class="field"><label>Email</label><input type="email" id="fgEmail" placeholder="you@example.com"></div>
+      <button class="btn btn-primary btn-block" onclick="doForgot(this)">Send Reset Link</button>
     </div>
-    <table>
-      <tr><th>Name</th><td>${esc(u.name)}</td></tr>
-      <tr><th>Email</th><td>${esc(u.email)}</td></tr>
-      <tr><th>Mobile</th><td>${esc(u.mobile || "-")}</td></tr>
-      <tr><th>Address</th><td>${esc(u.address || "-")}</td></tr>
-      <tr><th>Referral Code</th><td><b>${esc(u.referralCode)}</b></td></tr>
-    </table>`;
+  </div>`;
+}
+window.doForgot = async function(btn){
+  clearMsg('fgErr','fgOk');
+  const email = document.getElementById('fgEmail').value.trim().toLowerCase();
+  if (!email) return setErr('fgErr','Email required');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Sending...';
+  try {
+    await auth.sendPasswordResetEmail(email);
+    const ok = document.getElementById('fgOk');
+    ok.textContent = 'Reset email sent. Check your inbox.';
+    ok.classList.remove('hidden');
+  } catch(e){ setErr('fgErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Send Reset Link';
+};
 
-  const refsSnap = await getDocs(collection(db, "users", currentUserDoc.uid, "referrals"));
-  let rh = `<p class="muted" style="margin-bottom:10px;">Share your code: <b style="color:var(--accent-2);">${esc(u.referralCode)}</b></p>`;
-  if(refsSnap.empty) rh += `<p class="muted">No referrals yet.</p>`;
-  else {
-    rh += `<table><thead><tr><th>User</th><th>Code</th><th>Status</th><th>Action</th></tr></thead><tbody>`;
-    refsSnap.forEach(d=>{
-      const r = d.data();
-      const dl = r.claimDeadline?.toDate ? r.claimDeadline.toDate() : new Date(r.claimDeadline);
-      const expired = r.claimed || Date.now() > dl.getTime();
-      rh += `<tr><td>${esc(r.referredUserName)}</td><td>${esc(r.referredUserCode)}</td>
-        <td>${r.claimed ? '<span class="badge b-ok">Claimed</span>' : (expired ? '<span class="badge b-warn">Expired</span>' : '<span class="badge b-make">Live</span>')}</td>
-        <td>${(!r.claimed && !expired) ? `<button class="small success" onclick="claimReferral('${d.id}',this)">+5 Score</button>` : "—"}</td></tr>`;
-    });
-    rh += `</tbody></table>`;
-  }
-  $("referralBox").innerHTML = rh;
-
-  const ordersSnap = await getDocs(collection(db, "users", currentUserDoc.uid, "orders"));
-  if(ordersSnap.empty) $("myOrdersBox").innerHTML = `<p class="muted">No orders yet.</p>`;
-  else {
-    let h = "";
-    ordersSnap.forEach(d=>{
-      const o = d.data();
-      h += `<div class="item-card">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <div><b>${esc(o.productName)}</b> <span class="muted">(${esc(o.productCode)})</span><br/>
-          <span class="muted">${esc(o.orderId)} · ₹${o.amount} · ${esc(o.paymentMode)} · ${esc(o.date)}</span></div>
-          <span class="badge b-${statusCls(o.status)}">${esc(o.status)}</span>
+/* ================= PROFILE ================= */
+function pageProfile(){
+  if (UD.role === 'admin') return go('#/admin/users');
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">My <span class="accent">profile</span></h1>
+    <p class="subtitle">Account details</p>
+    <div class="panel">
+      <div class="profile-header">
+        <div class="profile-avatar">${initials(UD.name)}</div>
+        <div>
+          <h2>${esc(UD.name)}</h2>
+          <div class="profile-meta">
+            <span>🆔 ${esc(UD.userCode)}</span>
+            <span>⭐ <span class="score-badge">Score ${UD.score}</span></span>
+            <span>💰 Penalty: ${money(UD.penaltyBalance)}</span>
+          </div>
         </div>
-        <div style="margin-top:10px;">
-          ${o.status==="delivered" && !o.reviewed ? `<button class="small success" onclick="openReview('${d.id}')">⭐ Review</button>` : ""}
-          ${o.reviewed ? `<span class="muted">✅ Reviewed</span>` : ""}
-          ${(o.status!=="delivered" && o.status!=="cancelled") ? `<button class="small danger" onclick="cancelOrder('${d.id}',${o.amount},this)">Cancel</button>` : ""}
-        </div>
-        <div id="rev-${d.id}" class="hidden edit-form">
-          <select id="rr-${d.id}"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
-          <textarea id="rt-${d.id}" placeholder="Your review"></textarea>
-          <button class="success small" onclick="submitReview('${d.id}','${esc(o.productCode)}',this)">Submit</button>
-        </div>
-      </div>`;
-    });
-    $("myOrdersBox").innerHTML = h;
-  }
-
-  const pSnap = await getDocs(collection(db, "products"));
-  if(pSnap.empty) $("productsUserBox").innerHTML = `<p class="muted">No products yet.</p>`;
-  else {
-    let h = "";
-    pSnap.forEach(d=>{
-      const p = d.data();
-      h += `<div class="item-card">
-        <img src="${esc(p.images?.[0] || '')}" onerror="this.style.display='none'"/>
-        <b>${esc(p.name)}</b> <span class="muted">(${esc(d.id)})</span> — <b>₹${p.price}</b>
-        <p class="muted" style="margin:6px 0;">${esc(p.description || "")}</p>
-        <div class="thumb-row">${(p.images||[]).slice(1).map(s=>`<img src="${esc(s)}" onerror="this.style.display='none'"/>`).join("")}</div>
-        ${p.videoUrl ? `<video controls><source src="${esc(p.videoUrl)}"></video>` : ""}
-        <div id="pl-${esc(d.id)}"></div>
-        <button class="small secondary" onclick="loadReviews('${esc(d.id)}')">View Reviews</button>
-      </div>`;
-    });
-    $("productsUserBox").innerHTML = h;
-  }
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="label">Email</div><div class="value" style="font-size:16px;font-family:var(--fb);word-break:break-all">${esc(UD.email)}</div></div>
+        <div class="info-item"><div class="label">Mobile</div><div class="value" style="font-size:16px;font-family:var(--fb)">${esc(UD.mobile || '—')}</div></div>
+        <div class="info-item"><div class="label">Address</div><div class="value" style="font-size:14px;font-family:var(--fb)">${esc(UD.address || '—')}</div></div>
+        <div class="info-item"><div class="label">Referral Code</div><div class="value" style="font-size:18px">${esc(UD.referralCode)}</div></div>
+      </div>
+      <div class="divider"></div>
+      <button class="btn" onclick="go('#/profile/edit')">Edit Profile</button>
+    </div>
+  </div>`;
 }
 
-async function claimReferral(refId, btn){
-  setBtn(btn, "Claiming...", true);
-  try{
-    const rRef = doc(db, "users", currentUserDoc.uid, "referrals", refId);
-    const rs = await getDoc(rRef);
+function pageProfileEdit(){
+  if (UD.role === 'admin') return go('#/admin/users');
+  $app.innerHTML = `
+  <div class="page active">
+    <button class="back-btn" onclick="go('#/profile')">← Back to Profile</button>
+    <h1 class="title">Edit <span class="accent">profile</span></h1>
+    <p class="subtitle">Update your information</p>
+    <div class="panel">
+      <div id="peErr" class="msg msg-error hidden"></div>
+      <div id="peOk" class="msg msg-ok hidden"></div>
+      <div class="field"><label>Name</label><input id="peName" value="${esc(UD.name)}"></div>
+      <div class="field"><label>Mobile</label><input id="peMobile" maxlength="10" value="${esc(UD.mobile || '')}"></div>
+      <div class="field"><label>Address</label><textarea id="peAddress">${esc(UD.address || '')}</textarea></div>
+      <button class="btn btn-primary" onclick="saveProfile(this)">Save Changes</button>
+    </div>
+  </div>`;
+}
+window.saveProfile = async function(btn){
+  clearMsg('peErr','peOk');
+  const name = document.getElementById('peName').value.trim();
+  const mobile = document.getElementById('peMobile').value.trim();
+  const address = document.getElementById('peAddress').value.trim();
+  if (!name) return setErr('peErr','Name required');
+  if (!/^\d{10}$/.test(mobile)) return setErr('peErr','Mobile must be 10 digits');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Saving...';
+  try {
+    if (mobile !== UD.mobile) {
+      const mq = await db.collection('users').where('mobile','==',mobile).get();
+      if (!mq.empty) throw new Error('Mobile already used');
+    }
+    await db.collection('users').doc(U.uid).update({ name, mobile, address, profileComplete: !!(name && mobile && address) });
+    const ok = document.getElementById('peOk');
+    ok.textContent = 'Profile updated!'; ok.classList.remove('hidden');
+    UD = (await db.collection('users').doc(U.uid).get()).data();
+    setTimeout(() => go('#/profile'), 800);
+  } catch(e){ setErr('peErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Save Changes';
+};
+
+/* ================= PRODUCTS ================= */
+async function pageProducts(){
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">Our <span class="accent">collection</span></h1>
+    <p class="subtitle">Curated for you</p>
+    <div id="prodGrid" class="product-grid"><p class="muted">Loading...</p></div>
+  </div>`;
+  const snap = await db.collection('products').get();
+  const grid = document.getElementById('prodGrid');
+  if (snap.empty) { grid.innerHTML = '<p class="muted">No products yet.</p>'; return; }
+  grid.innerHTML = snap.docs.map(d => {
+    const p = d.data();
+    return `<div class="product-card" onclick="go('#/products/${esc(d.id)}')">
+      <img src="${esc(p.images?.[0] || '')}" onerror="this.style.display='none'">
+      <div class="body">
+        <h3>${esc(p.name)}</h3>
+        <div class="muted" style="font-family:var(--fm);font-size:10px">${esc(d.id)}</div>
+        <div class="price">${money(p.price)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function pageProductDetail(code){
+  $app.innerHTML = '<p class="muted">Loading...</p>';
+  const snap = await db.collection('products').doc(code).get();
+  if (!snap.exists) { $app.innerHTML = '<p class="muted">Product not found. <a href="#/products">Back</a></p>'; return; }
+  const p = snap.data();
+  const imgs = p.images || [];
+  $app.innerHTML = `
+  <div class="page active">
+    <button class="back-btn" onclick="go('#/products')">← Back to Products</button>
+    <div class="product-detail">
+      <div class="product-gallery">
+        <img class="main-img" id="mainImg" src="${esc(imgs[0] || '')}" onerror="this.style.opacity=.3">
+        <div class="thumbs">${imgs.map(src => `<img src="${esc(src)}" onclick="document.getElementById('mainImg').src=this.src">`).join('')}</div>
+        ${p.videoUrl ? `<video controls style="margin-top:16px"><source src="${esc(p.videoUrl)}"></video>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="code">${esc(code)}</div>
+        <h1>${esc(p.name)}</h1>
+        <div class="price">${money(p.price)}</div>
+        <div class="desc">${esc(p.description || '')}</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <h2>Reviews</h2>
+    <div id="reviewsBox"><p class="muted">Loading...</p></div>
+  </div>`;
+  const rs = await db.collection('products').doc(code).collection('reviews').get();
+  const rb = document.getElementById('reviewsBox');
+  if (rs.empty) { rb.innerHTML = '<p class="muted">No reviews yet.</p>'; return; }
+  rb.innerHTML = rs.docs.map(d => {
+    const r = d.data();
+    return `<div class="review-item">
+      <div class="review-header">
+        <div class="review-author">
+          <div class="review-avatar">${initials(r.userName)}</div>
+          ${esc(r.userName)}
+        </div>
+        <div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      </div>
+      <div class="review-text">"${esc(r.comment)}"</div>
+    </div>`;
+  }).join('');
+}
+
+/* ================= ORDERS ================= */
+async function pageOrders(){
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">Order <span class="accent">history</span></h1>
+    <p class="subtitle">Your past purchases</p>
+    <div id="ordersGrid" class="order-grid"><p class="muted">Loading...</p></div>
+  </div>`;
+  const snap = await db.collection('users').doc(U.uid).collection('orders').get();
+  const grid = document.getElementById('ordersGrid');
+  if (snap.empty) { grid.innerHTML = '<p class="muted">No orders yet.</p>'; return; }
+  const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  orders.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  grid.innerHTML = orders.map(o => `
+    <div class="order-card" onclick="go('#/orders/${esc(o.id)}')">
+      <div class="oid">${esc(o.orderId)}</div>
+      <h3>${esc(o.productName)}</h3>
+      <div class="muted" style="margin-bottom:10px">${esc(o.date)} · ${esc(o.paymentMode)}</div>
+      <div class="row">
+        <span class="status status-${statusCls(o.status)}">${esc(o.status)}</span>
+        <span class="amount">${money(o.amount)}</span>
+      </div>
+    </div>`).join('');
+}
+function statusCls(s){ return {'placed':'placed','making':'making','out_for_delivery':'out','delivered':'delivered','cancelled':'cancelled'}[s] || 'placed'; }
+
+async function pageOrderDetail(orderId){
+  $app.innerHTML = '<p class="muted">Loading...</p>';
+  const snap = await db.collection('users').doc(U.uid).collection('orders').doc(orderId).get();
+  if (!snap.exists) { $app.innerHTML = '<p class="muted">Order not found. <a href="#/orders">Back</a></p>'; return; }
+  const o = snap.data();
+  const pSnap = await db.collection('products').doc(o.productCode).get();
+  const prod = pSnap.exists ? pSnap.data() : null;
+  const steps = ['placed','making','out_for_delivery','delivered'];
+  const currentIdx = steps.indexOf(o.status);
+  $app.innerHTML = `
+  <div class="page active">
+    <button class="back-btn" onclick="go('#/orders')">← Back to Orders</button>
+    <h1 class="title">Order <span class="accent">detail</span></h1>
+    <p class="subtitle" style="font-family:var(--fm)">${esc(o.orderId)}</p>
+    <div class="panel">
+      <div class="stepper">
+        ${steps.map((s,i) => `<div class="step ${i < currentIdx ? 'done' : ''} ${i === currentIdx ? 'current' : ''}">
+          <div class="dot">${i < currentIdx ? '✓' : i === currentIdx ? '●' : i+1}</div>
+          <div class="lbl">${s.replace('_',' ')}</div>
+        </div>`).join('')}
+      </div>
+      ${prod ? `<div style="display:flex;gap:20px;align-items:center;margin-top:20px;flex-wrap:wrap">
+        <img src="${esc(prod.images?.[0] || '')}" style="width:100px;height:100px;object-fit:cover;border-radius:4px;border:1px solid var(--line)" onerror="this.style.display='none'">
+        <div>
+          <h3 style="font-family:var(--fd);font-size:22px;color:var(--cream);text-transform:none;letter-spacing:0">${esc(o.productName)}</h3>
+          <div class="muted">Qty: ${o.qty} · ${money(o.amount)} · ${esc(o.paymentMode)}</div>
+        </div>
+      </div>` : ''}
+      <div class="divider"></div>
+      <div class="info-grid">
+        <div class="info-item"><div class="label">Order ID</div><div class="value" style="font-size:14px;font-family:var(--fm)">${esc(o.orderId)}</div></div>
+        <div class="info-item"><div class="label">Date</div><div class="value" style="font-size:16px">${esc(o.date)}</div></div>
+        <div class="info-item"><div class="label">Amount</div><div class="value">${money(o.amount)}</div></div>
+        <div class="info-item"><div class="label">Payment</div><div class="value" style="font-size:16px">${esc(o.paymentMode)}</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        ${o.status === 'delivered' && !o.reviewed ? `<button class="btn btn-success" onclick="openReviewForm('${esc(o.id)}','${esc(o.productCode)}')">Leave a Review</button>` : ''}
+        ${o.reviewed ? '<span class="muted">✅ Reviewed</span>' : ''}
+        ${o.status !== 'delivered' && o.status !== 'cancelled' ? `<button class="btn btn-danger" onclick="cancelOrder('${esc(o.id)}', ${o.amount})">Cancel Order</button>` : ''}
+      </div>
+      <div id="reviewForm" class="hidden" style="margin-top:20px">
+        <h3>Your Review</h3>
+        <div class="field"><label>Rating</label>
+          <select id="revRating"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
+        </div>
+        <div class="field"><label>Comment</label><textarea id="revComment" placeholder="Share your experience..."></textarea></div>
+        <button class="btn btn-success" onclick="submitReview('${esc(o.id)}','${esc(o.productCode)}',this)">Submit Review</button>
+      </div>
+    </div>
+  </div>`;
+}
+window.openReviewForm = () => document.getElementById('reviewForm').classList.remove('hidden');
+window.submitReview = async function(orderId, pcode, btn){
+  const rating = Number(document.getElementById('revRating').value);
+  const comment = document.getElementById('revComment').value.trim();
+  if (!comment) return alert('Write a review');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Submitting...';
+  try {
+    const q = await db.collection('products').doc(pcode).collection('reviews').where('orderId','==',orderId).get();
+    if (!q.empty) throw new Error('Already reviewed');
+    await db.collection('products').doc(pcode).collection('reviews').add({
+      userId: U.uid, userName: UD.name, orderId, rating, comment,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await db.collection('users').doc(U.uid).collection('orders').doc(orderId).update({ reviewed: true });
+    alert('Review submitted!'); pageOrderDetail(orderId);
+  } catch(e){ alert(e.message); btn.disabled = false; btn.textContent = 'Submit Review'; }
+};
+window.cancelOrder = async function(orderId, amount){
+  if (!confirm('Cancel this order? If your score < 100, a penalty will be added.')) return;
+  try {
+    let penalty = 0;
+    if ((UD.score || 0) !== 100) penalty = amount;
+    await db.collection('users').doc(U.uid).collection('orders').doc(orderId).update({
+      status: 'cancelled', penaltyApplied: penalty > 0, penaltyAmount: penalty
+    });
+    if (penalty > 0) {
+      await db.collection('users').doc(U.uid).update({ penaltyBalance: (UD.penaltyBalance || 0) + penalty });
+    }
+    alert(penalty ? `Cancelled. ₹${penalty} penalty added.` : 'Cancelled. No penalty.');
+    pageOrderDetail(orderId);
+  } catch(e){ alert(e.message); }
+};
+
+/* ================= REFERRAL ================= */
+async function pageReferral(){
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">Referral & <span class="accent">earn</span></h1>
+    <p class="subtitle">Invite friends, earn score</p>
+    <div class="panel">
+      <h3>Your Code</h3>
+      <div style="font-family:var(--fd);font-size:42px;color:var(--gold-2);font-weight:600;letter-spacing:4px">${esc(UD.referralCode)}</div>
+      <p class="muted" style="margin-top:8px">Share this code. Claim +5 score when someone joins within 24h.</p>
+    </div>
+    <div class="panel">
+      <h2>Your Referrals</h2>
+      <div id="refList"><p class="muted">Loading...</p></div>
+    </div>
+  </div>`;
+  const snap = await db.collection('users').doc(U.uid).collection('referrals').get();
+  const list = document.getElementById('refList');
+  if (snap.empty) { list.innerHTML = '<p class="muted">No referrals yet.</p>'; return; }
+  list.innerHTML = snap.docs.map(d => {
+    const r = d.data();
+    const dl = r.claimDeadline?.toDate ? r.claimDeadline.toDate() : new Date(r.claimDeadline);
+    const expired = r.claimed || Date.now() > dl.getTime();
+    return `<div class="row" style="padding:14px 0;border-bottom:1px solid var(--line)">
+      <div><b>${esc(r.referredUserName)}</b> <span class="muted" style="font-family:var(--fm)">· ${esc(r.referredUserCode)}</span></div>
+      <div>
+        ${r.claimed ? '<span class="status status-delivered">Claimed</span>' : (expired ? '<span class="status status-cancelled">Expired</span>' : '<span class="status status-making">Live</span>')}
+        ${(!r.claimed && !expired) ? `<button class="btn btn-sm btn-success" style="margin-left:8px" onclick="claimRef('${esc(d.id)}', this)">+5 Score</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+window.claimRef = async function(refId, btn){
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  try {
+    const rRef = db.collection('users').doc(U.uid).collection('referrals').doc(refId);
+    const rs = await rRef.get();
     const r = rs.data();
     const dl = r.claimDeadline?.toDate ? r.claimDeadline.toDate() : new Date(r.claimDeadline);
-    if(r.claimed) throw new Error("Already claimed");
-    if(Date.now() > dl.getTime()) throw new Error("Expired");
-    await updateDoc(rRef, { claimed: true, claimedAt: serverTimestamp() });
-    await updateDoc(currentUserRef, { score: (currentUserData.score||0) + 5 });
-    currentUserData.score += 5;
-    alert("+5 score added!"); await loadUserPanel();
-  } catch(e){ alert(e.message); setBtn(btn, "+5 Score", false); }
-}
+    if (r.claimed) throw new Error('Already claimed');
+    if (Date.now() > dl.getTime()) throw new Error('Expired');
+    await rRef.update({ claimed: true, claimedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    await db.collection('users').doc(U.uid).update({ score: (UD.score || 0) + 5 });
+    UD.score = (UD.score || 0) + 5;
+    alert('+5 score added!'); pageReferral();
+  } catch(e){ alert(e.message); btn.disabled = false; btn.textContent = '+5 Score'; }
+};
 
-function openReview(id){ show("rev-" + id); }
-async function submitReview(orderId, pcode, btn){
-  setBtn(btn, "Submitting...", true);
-  try {
-    const rating = Number($("rr-" + orderId).value);
-    const txt = $("rt-" + orderId).value.trim();
-    if(!txt) throw new Error("Write a review");
-    const qs = query(collection(db, "products", pcode, "reviews"), where("orderId","==",orderId));
-    const snap = await getDocs(qs);
-    if(!snap.empty) throw new Error("Already reviewed");
-    await addDoc(collection(db, "products", pcode, "reviews"), {
-      userId: currentUserDoc.uid, userName: currentUserData.name,
-      orderId, rating, comment: txt, createdAt: serverTimestamp()
-    });
-    await updateDoc(doc(db, "users", currentUserDoc.uid, "orders", orderId), { reviewed: true });
-    alert("Review submitted!"); await loadUserPanel();
-  } catch(e){ alert(e.message); setBtn(btn, "Submit", false); }
+/* ================= ADMIN ================= */
+async function pageAdminUsers(){
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">Manage <span class="accent">users</span></h1>
+    <p class="subtitle">Admin panel · Users</p>
+    <div class="msg msg-info">Every edit requires a reason. All changes are logged.</div>
+    <div class="panel"><div id="usersTbl" class="table-wrap"><p class="muted">Loading...</p></div></div>
+    <div id="editPanel" class="panel hidden">
+      <h2>Edit User</h2>
+      <div id="editMsg" class="msg hidden"></div>
+      <div class="flex">
+        <div class="field" style="flex:1"><label>Name</label><input id="euName"></div>
+        <div class="field" style="flex:1"><label>Mobile</label><input id="euMobile" maxlength="10"></div>
+      </div>
+      <div class="flex">
+        <div class="field" style="flex:1"><label>Score</label><input type="number" id="euScore"></div>
+        <div class="field" style="flex:1"><label>Role</label>
+          <select id="euRole"><option value="user">User</option><option value="admin">Admin</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Reason (required)</label><input id="euReason" placeholder="Why are you making this change?"></div>
+      <div class="flex-nowrap">
+        <button class="btn btn-primary" onclick="saveUserEdit(this)">Save Changes</button>
+        <button class="btn" onclick="document.getElementById('editPanel').classList.add('hidden')">Cancel</button>
+      </div>
+      <div id="historyBox" style="margin-top:20px"></div>
+    </div>
+  </div>`;
+  const snap = await db.collection('users').get();
+  const tbl = document.getElementById('usersTbl');
+  if (snap.empty) { tbl.innerHTML = '<p class="muted">No users</p>'; return; }
+  window._users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  tbl.innerHTML = `<table><thead><tr><th>Code</th><th>Name</th><th>Email</th><th>Mobile</th><th>Score</th><th>Role</th><th></th></tr></thead><tbody>
+    ${window._users.map(u => `<tr>
+      <td style="font-family:var(--fm);font-size:11px">${esc(u.userCode)}</td>
+      <td style="color:var(--cream)">${esc(u.name)}</td>
+      <td style="font-size:12px">${esc(u.email)}</td>
+      <td style="font-family:var(--fm);font-size:12px">${esc(u.mobile || '—')}</td>
+      <td>${u.score}</td>
+      <td><span class="badge ${u.role==='admin'?'badge-admin':'badge-user'}">${u.role}</span></td>
+      <td><button class="btn btn-sm" onclick="editUser('${esc(u.id)}')">Edit</button></td>
+    </tr>`).join('')}
+  </tbody></table>`;
 }
-async function loadReviews(pcode){
-  const snap = await getDocs(collection(db, "products", pcode, "reviews"));
-  const box = $("pl-" + pcode);
-  if(snap.empty){ box.innerHTML = `<p class="muted">No reviews yet.</p>`; return; }
-  let h = "";
-  snap.forEach(d=>{
-    const r = d.data();
-    h += `<div class="review"><b>${esc(r.userName)}</b> <span class="star">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span><br/>${esc(r.comment)}</div>`;
-  });
-  box.innerHTML = h;
-}
-
-function openProfileEdit(){
-  $("peName").value = currentUserData.name;
-  $("peMobile").value = currentUserData.mobile || "";
-  $("peAddress").value = currentUserData.address || "";
-  show("profileEditForm");
-}
-function closeProfileEdit(){ hide("profileEditForm"); }
-async function saveProfileEdit(btn){
-  const name = $("peName").value.trim();
-  const mobile = $("peMobile").value.trim();
-  const address = $("peAddress").value.trim();
-  if(!name) return alert("Name required");
-  if(!/^\d{10}$/.test(mobile)) return alert("Mobile must be 10 digits");
-  setBtn(btn, "Saving...", true);
-  try {
-    if(mobile !== currentUserData.mobile){
-      const qm = query(collection(db,"users"), where("mobile","==",mobile));
-      const sm = await getDocs(qm);
-      if(!sm.empty) throw new Error("Mobile already used");
-    }
-    await updateDoc(currentUserRef, { name, mobile, address, profileComplete: !!(name && mobile && address) });
-    alert("Saved"); location.reload();
-  } catch(e){ alert(e.message); setBtn(btn, "Save", false); }
-}
-
-function openChangePassword(){ show("pwForm"); }
-function closePw(){ hide("pwForm"); }
-async function savePassword(btn){
-  const op = $("pwOld").value, np = $("pwNew").value;
-  if(np.length < 6) return alert("New password min 6");
-  setBtn(btn, "Updating...", true);
-  try {
-    const cred = EmailAuthProvider.credential(currentUserDoc.email, op);
-    await reauthenticateWithCredential(currentUserDoc, cred);
-    await updatePassword(currentUserDoc, np);
-    alert("Password updated"); closePw();
-  } catch(e){ alert(e.message); }
-  finally { setBtn(btn, "Update", false); }
-}
-
-async function cancelOrder(orderId, amount, btn){
-  if(!confirm("Cancel this order? If your score < 100, penalty will be added.")) return;
-  setBtn(btn, "Cancelling...", true);
-  try {
-    const orderRef = doc(db, "users", currentUserDoc.uid, "orders", orderId);
-    let penalty = 0;
-    if((currentUserData.score||0) !== 100) penalty = amount;
-    await updateDoc(orderRef, { status: "cancelled", penaltyApplied: penalty>0, penaltyAmount: penalty });
-    if(penalty>0) await updateDoc(currentUserRef, { penaltyBalance: (currentUserData.penaltyBalance||0) + penalty });
-    alert(penalty ? `Cancelled. ₹${penalty} penalty added.` : "Cancelled. No penalty.");
-    location.reload();
-  } catch(e){ alert(e.message); }
-}
-
-function admTab(which){
-  ["users","products","orders"].forEach(t=>{
-    hide("adm" + t[0].toUpperCase() + t.slice(1));
-    $("admTab" + t[0].toUpperCase() + t.slice(1)).classList.remove("active");
-  });
-  show("adm" + which[0].toUpperCase() + which.slice(1));
-  $("admTab" + which[0].toUpperCase() + which.slice(1)).classList.add("active");
-}
-
-async function loadAdminUsers(){
-  const snap = await getDocs(collection(db, "users"));
-  let h = "";
-  snap.forEach(d=>{
-    const u = d.data();
-    h += `<tr><td>${esc(u.userCode)}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.mobile)}</td><td>${u.score}</td>
-    <td><span class="badge ${u.role==="admin"?"b-admin":"b-user"}">${u.role}</span></td>
-    <td><button class="small secondary" onclick="editUser('${d.id}')">Edit</button></td></tr>`;
-  });
-  $("usersTbody").innerHTML = h;
-  window._allUsers = snap.docs.map(d=>({id:d.id, ...d.data()}));
-}
-
-async function editUser(uid){
-  const u = window._allUsers.find(x=>x.id===uid);
-  if(!u) return;
-  $("editUserId").value = uid;
-  $("editUserName").textContent = u.name;
-  $("editName").value = u.name;
-  $("editMobile").value = u.mobile;
-  $("editScore").value = u.score;
-  $("editRole").value = u.role;
-  $("editReason").value = "";
-  show("editUserForm");
-  const hist = await getDocs(collection(db, "users", uid, "updateHistory"));
-  let hh = `<h3>History</h3>`;
-  if(hist.empty) hh += `<p class="muted">No updates yet</p>`;
-  else {
-    hh += `<table><thead><tr><th>When</th><th>Field</th><th>Old</th><th>New</th><th>Reason</th></tr></thead><tbody>`;
-    hist.forEach(d=>{
-      const r = d.data();
-      const t = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleString() : "";
-      hh += `<tr><td>${t}</td><td>${esc(r.field)}</td><td>${esc(r.oldValue)}</td><td>${esc(r.newValue)}</td><td>${esc(r.reason)}</td></tr>`;
-    });
-    hh += `</tbody></table>`;
+window.editUser = async function(uid){
+  const u = window._users.find(x => x.id === uid);
+  if (!u) return;
+  document.getElementById('editPanel').classList.remove('hidden');
+  document.getElementById('editMsg').classList.add('hidden');
+  document.getElementById('euName').value = u.name;
+  document.getElementById('euMobile').value = u.mobile || '';
+  document.getElementById('euScore').value = u.score;
+  document.getElementById('euRole').value = u.role;
+  document.getElementById('euReason').value = '';
+  document.getElementById('editPanel').dataset.uid = uid;
+  const hist = await db.collection('users').doc(uid).collection('updateHistory').get();
+  const box = document.getElementById('historyBox');
+  if (hist.empty) { box.innerHTML = '<p class="muted">No update history yet.</p>'; return; }
+  const arr = hist.docs.map(d => d.data()).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  box.innerHTML = `<h3>History</h3><div class="table-wrap"><table><thead><tr><th>When</th><th>Field</th><th>Old</th><th>New</th><th>Reason</th></tr></thead><tbody>
+    ${arr.map(h => `<tr>
+      <td style="font-size:11px">${h.createdAt?.toDate ? h.createdAt.toDate().toLocaleString() : ''}</td>
+      <td>${esc(h.field)}</td>
+      <td class="muted">${esc(h.oldValue)}</td>
+      <td style="color:var(--gold-2)">${esc(h.newValue)}</td>
+      <td style="font-size:12px">${esc(h.reason)}</td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
+};
+window.saveUserEdit = async function(btn){
+  const uid = document.getElementById('editPanel').dataset.uid;
+  const reason = document.getElementById('euReason').value.trim();
+  const name = document.getElementById('euName').value.trim();
+  const mobile = document.getElementById('euMobile').value.trim();
+  const score = Number(document.getElementById('euScore').value);
+  const role = document.getElementById('euRole').value;
+  const em = document.getElementById('editMsg');
+  em.className = 'msg msg-error'; em.classList.remove('hidden');
+  if (!reason) { em.textContent = 'Reason is required'; return; }
+  if (!name) { em.textContent = 'Name required'; return; }
+  if (!/^\d{10}$/.test(mobile)) { em.textContent = 'Mobile must be 10 digits'; return; }
+  const old = window._users.find(x => x.id === uid);
+  if (mobile !== old.mobile) {
+    const mq = await db.collection('users').where('mobile','==',mobile).get();
+    if (!mq.empty) { em.textContent = 'Mobile already used'; return; }
   }
-  $("historyBox").innerHTML = hh;
-}
-function cancelUserEdit(){ hide("editUserForm"); }
-
-async function saveUserEdit(btn){
-  const uid = $("editUserId").value;
-  const name = $("editName").value.trim();
-  const mobile = $("editMobile").value.trim();
-  const score = Number($("editScore").value);
-  const role = $("editRole").value;
-  const reason = $("editReason").value.trim();
-  if(!reason) return msgErr("admUserErr", "Reason is required");
-  if(!name) return msgErr("admUserErr", "Name required");
-  if(!/^\d{10}$/.test(mobile)) return msgErr("admUserErr", "Mobile must be 10 digits");
-  const old = window._allUsers.find(x=>x.id===uid);
-  if(mobile !== old.mobile){
-    const qm = query(collection(db,"users"), where("mobile","==",mobile));
-    const sm = await getDocs(qm);
-    if(!sm.empty) return msgErr("admUserErr", "Mobile already used");
-  }
-  setBtn(btn, "Saving...", true);
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Saving...';
   try {
-    await updateDoc(doc(db, "users", uid), { name, mobile, score, role });
-    const histCol = collection(db, "users", uid, "updateHistory");
-    for(const f of ["name","mobile","score","role"]){
-      const nv = {name, mobile, score, role}[f];
-      if(String(old[f]) !== String(nv)){
-        await addDoc(histCol, {
-          adminId: currentUserDoc.uid, adminName: currentUserData.name,
-          field: f, oldValue: String(old[f] ?? ""), newValue: String(nv ?? ""),
-          reason, createdAt: serverTimestamp()
+    await db.collection('users').doc(uid).update({ name, mobile, score, role });
+    const fields = {name, mobile, score, role};
+    for (const f of ['name','mobile','score','role']) {
+      if (String(old[f]) !== String(fields[f])) {
+        await db.collection('users').doc(uid).collection('updateHistory').add({
+          adminId: U.uid, adminName: UD.name, field: f,
+          oldValue: String(old[f] ?? ''), newValue: String(fields[f] ?? ''),
+          reason, createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       }
     }
-    msgOk("admUserOk", "User updated");
-    await loadAdminUsers(); await editUser(uid);
-  } catch(e){ msgErr("admUserErr", e.message); }
-  finally { setBtn(btn, "Save", false); }
-}
+    em.className = 'msg msg-ok'; em.textContent = 'Saved!';
+    setTimeout(() => pageAdminUsers(), 800);
+  } catch(e){ em.textContent = e.message; }
+  btn.disabled = false; btn.textContent = 'Save Changes';
+};
 
-async function saveProduct(btn){
-  const code = $("pCode").value.trim().toUpperCase();
-  const name = $("pName").value.trim();
-  const price = Number($("pPrice").value);
-  const desc = $("pDesc").value.trim();
-  const imgs = ["pImg1","pImg2","pImg3","pImg4","pImg5"].map(id => $(id).value.trim()).filter(Boolean);
-  const video = $("pVideo").value.trim();
-  if(!code) return msgErr("admProdErr", "Product code required");
-  if(!name) return msgErr("admProdErr", "Name required");
-  if(!price || price <= 0) return msgErr("admProdErr", "Price must be > 0");
-  if(imgs.length < 5) return msgErr("admProdErr", "Minimum 5 image links required");
-  setBtn(btn, "Saving...", true);
-  try {
-    await setDoc(doc(db, "products", code), {
-      name, price, description: desc, images: imgs, videoUrl: video, updatedAt: serverTimestamp()
-    }, { merge: true });
-    msgOk("admProdOk", "Product saved");
-    clearProductForm(); await loadAdminProducts();
-  } catch(e){ msgErr("admProdErr", e.message); }
-  finally { setBtn(btn, "Save", false); }
-}
-function clearProductForm(){
-  ["pCode","pName","pPrice","pDesc","pImg1","pImg2","pImg3","pImg4","pImg5","pVideo"].forEach(id => $(id).value = "");
-}
-async function loadAdminProducts(){
-  const snap = await getDocs(collection(db, "products"));
-  if(snap.empty){ $("productsAdminBox").innerHTML = `<p class="muted">No products</p>`; return; }
-  let h = "";
-  snap.forEach(d=>{
-    const p = d.data();
-    h += `<div class="item-card">
-      <b>${esc(p.name)}</b> <span class="muted">(${esc(d.id)})</span> — ₹${p.price}<br/>
-      <span class="muted">${(p.images||[]).length} images | ${p.videoUrl ? "video" : "no video"}</span>
-      <div style="margin-top:6px;">
-        <button class="small secondary" onclick="editProduct('${esc(d.id)}')">Edit</button>
-        <button class="small danger" onclick="deleteProduct('${esc(d.id)}')">Delete</button>
+async function pageAdminProducts(){
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">Manage <span class="accent">products</span></h1>
+    <p class="subtitle">Admin panel · Products</p>
+    <div class="panel">
+      <h2>Add / Update Product</h2>
+      <div id="pErr" class="msg msg-error hidden"></div>
+      <div id="pOk" class="msg msg-ok hidden"></div>
+      <div class="field"><label>Product Code (unique)</label><input id="pCode" placeholder="PRD-1001"></div>
+      <div class="field"><label>Name</label><input id="pName"></div>
+      <div class="field"><label>Price (₹)</label><input type="number" id="pPrice"></div>
+      <div class="field"><label>Description</label><textarea id="pDesc"></textarea></div>
+      <h3>Images (min 5)</h3>
+      <div class="field"><input id="pImg1" placeholder="Image URL 1"></div>
+      <div class="field"><input id="pImg2" placeholder="Image URL 2"></div>
+      <div class="field"><input id="pImg3" placeholder="Image URL 3"></div>
+      <div class="field"><input id="pImg4" placeholder="Image URL 4"></div>
+      <div class="field"><input id="pImg5" placeholder="Image URL 5"></div>
+      <div class="field"><label>Video URL (optional)</label><input id="pVideo"></div>
+      <div class="flex-nowrap">
+        <button class="btn btn-primary" onclick="saveProduct(this)">Save Product</button>
+        <button class="btn" onclick="clearProdForm()">Clear</button>
       </div>
-    </div>`;
-  });
-  $("productsAdminBox").innerHTML = h;
-  window._products = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    </div>
+    <div class="panel"><h2>All Products</h2><div id="prodList"><p class="muted">Loading...</p></div></div>
+  </div>`;
+  loadAdminProductList();
 }
-function editProduct(code){
-  const p = window._products.find(x=>x.id===code);
-  if(!p) return;
-  $("pCode").value = code;
-  $("pName").value = p.name;
-  $("pPrice").value = p.price;
-  $("pDesc").value = p.description || "";
+window.clearProdForm = () => ['pCode','pName','pPrice','pDesc','pImg1','pImg2','pImg3','pImg4','pImg5','pVideo'].forEach(id => document.getElementById(id).value = '');
+window.saveProduct = async function(btn){
+  clearMsg('pErr','pOk');
+  const code = document.getElementById('pCode').value.trim().toUpperCase();
+  const name = document.getElementById('pName').value.trim();
+  const price = Number(document.getElementById('pPrice').value);
+  const desc = document.getElementById('pDesc').value.trim();
+  const imgs = ['pImg1','pImg2','pImg3','pImg4','pImg5'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  const video = document.getElementById('pVideo').value.trim();
+  if (!code) return setErr('pErr','Product code required');
+  if (!name) return setErr('pErr','Name required');
+  if (!price || price <= 0) return setErr('pErr','Price must be > 0');
+  if (imgs.length < 5) return setErr('pErr','Minimum 5 image URLs required');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Saving...';
+  try {
+    await db.collection('products').doc(code).set({
+      name, price, description: desc, images: imgs, videoUrl: video,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    const ok = document.getElementById('pOk'); ok.textContent = 'Product saved!'; ok.classList.remove('hidden');
+    clearProdForm(); loadAdminProductList();
+  } catch(e){ setErr('pErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Save Product';
+};
+async function loadAdminProductList(){
+  const snap = await db.collection('products').get();
+  const box = document.getElementById('prodList');
+  if (snap.empty) { box.innerHTML = '<p class="muted">No products</p>'; return; }
+  window._prods = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  box.innerHTML = window._prods.map(p => `<div class="row" style="padding:14px 0;border-bottom:1px solid var(--line)">
+    <div>
+      <div style="font-family:var(--fm);font-size:11px;color:var(--text-mute)">${esc(p.id)}</div>
+      <b style="color:var(--cream)">${esc(p.name)}</b> · ${money(p.price)}
+    </div>
+    <div>
+      <button class="btn btn-sm" onclick="editProd('${esc(p.id)}')">Edit</button>
+      <button class="btn btn-sm btn-danger" onclick="delProd('${esc(p.id)}')">Delete</button>
+    </div>
+  </div>`).join('');
+}
+window.editProd = function(code){
+  const p = window._prods.find(x => x.id === code);
+  if (!p) return;
+  document.getElementById('pCode').value = code;
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pDesc').value = p.description || '';
   const imgs = p.images || [];
-  for(let i=0;i<5;i++) $("pImg"+(i+1)).value = imgs[i] || "";
-  $("pVideo").value = p.videoUrl || "";
-  admTab("products");
-}
-async function deleteProduct(code){
-  if(!confirm("Delete " + code + "?")) return;
-  await deleteDoc(doc(db, "products", code));
-  await loadAdminProducts();
-}
+  for (let i=0;i<5;i++) document.getElementById('pImg'+(i+1)).value = imgs[i] || '';
+  document.getElementById('pVideo').value = p.videoUrl || '';
+  window.scrollTo({top:0, behavior:'smooth'});
+};
+window.delProd = async function(code){
+  if (!confirm('Delete product ' + code + '?')) return;
+  await db.collection('products').doc(code).delete();
+  loadAdminProductList();
+};
 
-async function lookupUser(btn){
-  clearAuthMsgs();
-  const key = $("oUserKey").value.trim();
-  foundUserIdForOrder = null;
-  $("oFoundUser").textContent = "";
-  if(!key) return msgErr("admOrderErr", "Enter user code / mobile / email");
-  setBtn(btn, "Searching...", true);
+async function pageAdminOrders(){
+  $app.innerHTML = `
+  <div class="page active">
+    <h1 class="title">Manage <span class="accent">orders</span></h1>
+    <p class="subtitle">Admin panel · Orders</p>
+    <div class="panel">
+      <h2>Create Order</h2>
+      <div class="msg msg-info">Find user by code / mobile / email. WhatsApp will open automatically.</div>
+      <div id="aoErr" class="msg msg-error hidden"></div>
+      <div id="aoOk" class="msg msg-ok hidden"></div>
+      <div class="field"><label>User Code / Mobile / Email</label>
+        <div class="flex-nowrap">
+          <input id="aoUserKey" style="flex:1">
+          <button class="btn" onclick="findUserForOrder(this)">Find</button>
+        </div>
+      </div>
+      <div id="aoFound" class="muted" style="margin-bottom:12px"></div>
+      <div class="flex">
+        <div class="field" style="flex:1"><label>Product Code</label><input id="aoProduct"></div>
+        <div class="field" style="flex:1"><label>Quantity</label><input type="number" id="aoQty" value="1"></div>
+      </div>
+      <div class="flex">
+        <div class="field" style="flex:1"><label>Amount (₹)</label><input type="number" id="aoAmount"></div>
+        <div class="field" style="flex:1"><label>Payment</label>
+          <select id="aoPay"><option value="COD">Cash on Delivery</option><option value="Online">Online</option></select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="createOrder(this)">Create Order + WhatsApp</button>
+    </div>
+    <div class="panel"><h2>All Orders</h2><div id="allOrders"><p class="muted">Loading...</p></div></div>
+  </div>`;
+  loadAdminOrdersList();
+}
+let _foundUser = null;
+window.findUserForOrder = async function(btn){
+  clearMsg('aoErr','aoOk');
+  const key = document.getElementById('aoUserKey').value.trim();
+  _foundUser = null;
+  document.getElementById('aoFound').textContent = '';
+  if (!key) return setErr('aoErr','Enter user code / mobile / email');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
   try {
-    let qTry;
-    if(/^\d{6}$/.test(key)) qTry = query(collection(db,"users"), where("userCode","==",key));
-    else if(/^\d{10}$/.test(key)) qTry = query(collection(db,"users"), where("mobile","==",key));
-    else qTry = query(collection(db,"users"), where("email","==",key.toLowerCase()));
-    const snap = await getDocs(qTry);
-    if(snap.empty) throw new Error("User not found");
-    const u = snap.docs[0];
-    foundUserIdForOrder = u.id;
-    const d = u.data();
-    $("oFoundUser").innerHTML = `✅ ${esc(d.name)} (${esc(d.userCode)}) | Score: ${d.score} | Penalty: ₹${d.penaltyBalance||0}`;
-    $("oDate").value = new Date().toLocaleDateString();
-  } catch(e){ msgErr("admOrderErr", e.message); }
-  finally { setBtn(btn, "Find User", false); }
-}
-
-function buildWhatsAppText({name, orderId, productName, qty, amount, pay, date, address}){
-  const payNote = pay === "COD" ? "💵 Payment on delivery. Please keep exact change ready." : "✅ Online payment received.";
-  return `🍕 *Pawan Retail Limited — Order Confirmed!*
-
-Namaste ${name} 🙏
-
-Your order is confirmed ✅
-
-📋 *Order Details*
-━━━━━━━━━━━━━━━
-🆔 Order ID: ${orderId}
-🍽️ Product: ${productName}
-🔢 Quantity: ${qty}
-💰 Amount: ₹${amount}
-💳 Payment: ${pay}
-📅 Date: ${date}
-━━━━━━━━━━━━━━━
-
-📍 *Delivery Address*
-${address || "-"}
-
-${payNote}
-
-Thank you! 🙏
-_Pawan Retail Limited_`;
-}
-function previewWhatsApp(){
-  const name = ($("oFoundUser").textContent || "").replace(/^✅\s*/,"").split("(")[0].trim() || "Customer";
-  $("waPreview").value = buildWhatsAppText({
-    name, orderId: "(auto)", productName: $("oProductCode").value || "-",
-    qty: $("oQty").value || 1, amount: $("oAmount").value || 0,
-    pay: $("oPay").value, date: $("oDate").value || new Date().toLocaleDateString(), address: ""
-  });
-}
-
-async function placeOrder(btn){
-  clearAuthMsgs();
-  if(!foundUserIdForOrder) return msgErr("admOrderErr", "First find a user");
-  const pcode = $("oProductCode").value.trim().toUpperCase();
-  const qty = Number($("oQty").value);
-  const amount = Number($("oAmount").value);
-  const pay = $("oPay").value;
-  const date = $("oDate").value || new Date().toLocaleDateString();
-  if(!pcode) return msgErr("admOrderErr", "Product code required");
-  if(!qty || qty <= 0) return msgErr("admOrderErr", "Qty > 0");
-  if(!amount || amount <= 0) return msgErr("admOrderErr", "Amount > 0");
-  setBtn(btn, "Placing...", true);
+    let q;
+    if (/^\d{6}$/.test(key)) q = await db.collection('users').where('userCode','==',key).get();
+    else if (/^\d{10}$/.test(key)) q = await db.collection('users').where('mobile','==',key).get();
+    else q = await db.collection('users').where('email','==',key.toLowerCase()).get();
+    if (q.empty) throw new Error('User not found');
+    _foundUser = { id: q.docs[0].id, ...q.docs[0].data() };
+    document.getElementById('aoFound').innerHTML = `<span style="color:var(--gold-2)">✓ ${esc(_foundUser.name)} (${esc(_foundUser.userCode)}) · Score ${_foundUser.score} · Penalty ${money(_foundUser.penaltyBalance)}</span>`;
+  } catch(e){ setErr('aoErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Find';
+};
+function waText(o){ return `🍕 *Pawan Retail Limited — Order Confirmed*\n\nNamaste ${o.name} 🙏\n\n📋 Order Details\n━━━━━━━━━━━━━━\n🆔 ${o.orderId}\n🍽️ ${o.productName}\n🔢 Qty: ${o.qty}\n💰 ${money(o.amount)}\n💳 ${o.paymentMode}\n📅 ${o.date}\n━━━━━━━━━━━━━━\n\nThank you! 🙏`; }
+window.createOrder = async function(btn){
+  clearMsg('aoErr','aoOk');
+  if (!_foundUser) return setErr('aoErr','Find a user first');
+  const pcode = document.getElementById('aoProduct').value.trim().toUpperCase();
+  const qty = Number(document.getElementById('aoQty').value);
+  const amount = Number(document.getElementById('aoAmount').value);
+  const pay = document.getElementById('aoPay').value;
+  if (!pcode) return setErr('aoErr','Product code required');
+  if (!qty || qty <= 0) return setErr('aoErr','Qty > 0');
+  if (!amount || amount <= 0) return setErr('aoErr','Amount > 0');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Creating...';
   try {
-    const pSnap = await getDoc(doc(db, "products", pcode));
-    if(!pSnap.exists()) throw new Error("Product not found");
+    const pSnap = await db.collection('products').doc(pcode).get();
+    if (!pSnap.exists) throw new Error('Product not found');
     const prod = pSnap.data();
-    const userSnap = await getDoc(doc(db, "users", foundUserIdForOrder));
-    const u = userSnap.data();
-    const orderId = "ORD-" + Date.now().toString().slice(-8) + "-" + foundUserIdForOrder.slice(-4);
-    await setDoc(doc(db, "users", foundUserIdForOrder, "orders", orderId), {
+    const orderId = 'ORD-' + Date.now().toString().slice(-8) + '-' + _foundUser.id.slice(-4);
+    const date = new Date().toLocaleDateString();
+    await db.collection('users').doc(_foundUser.id).collection('orders').doc(orderId).set({
       orderId, productCode: pcode, productName: prod.name,
       qty, amount, paymentMode: pay, date,
-      status: "placed", reviewed: false, penaltyApplied: false, penaltyAmount: 0,
-      createdBy: currentUserDoc.uid, createdAt: serverTimestamp()
+      status: 'placed', reviewed: false, penaltyApplied: false, penaltyAmount: 0,
+      createdBy: U.uid, createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    const waText = buildWhatsAppText({
-      name: u.name, orderId, productName: prod.name, qty, amount, pay, date, address: u.address || ""
-    });
-    window.open(`https://wa.me/91${u.mobile}?text=${encodeURIComponent(waText)}`, "_blank");
-    msgOk("admOrderOk", `Order placed. ID: ${orderId}`);
-    $("waPreview").value = waText;
-    await loadAdminOrders();
-  } catch(e){ msgErr("admOrderErr", e.message); }
-  finally { setBtn(btn, "Create Order + WhatsApp", false); }
-}
-
-async function loadAdminOrders(){
-  const usersSnap = await getDocs(collection(db, "users"));
-  let rows = [];
-  for(const u of usersSnap.docs){
-    const os = await getDocs(collection(db, "users", u.id, "orders"));
-    os.forEach(o => rows.push({ uid: u.id, uname: u.data().name, oid: o.id, ...o.data() }));
+    const text = waText({name: _foundUser.name, orderId, productName: prod.name, qty, amount, paymentMode: pay, date});
+    window.open(`https://wa.me/91${_foundUser.mobile}?text=${encodeURIComponent(text)}`, '_blank');
+    const ok = document.getElementById('aoOk'); ok.textContent = 'Order created: ' + orderId; ok.classList.remove('hidden');
+    loadAdminOrdersList();
+  } catch(e){ setErr('aoErr', e.message); }
+  btn.disabled = false; btn.textContent = 'Create Order + WhatsApp';
+};
+async function loadAdminOrdersList(){
+  const box = document.getElementById('allOrders');
+  box.innerHTML = '<p class="muted">Loading...</p>';
+  const users = await db.collection('users').get();
+  let all = [];
+  for (const u of users.docs) {
+    const os = await db.collection('users').doc(u.id).collection('orders').get();
+    os.forEach(o => all.push({ uid: u.id, uname: u.data().name, oid: o.id, ...o.data() }));
   }
-  rows.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
-  if(!rows.length){ $("ordersAdminBox").innerHTML = `<p class="muted">No orders</p>`; return; }
-  let h = `<table><thead><tr><th>Order ID</th><th>User</th><th>Product</th><th>₹</th><th>Status</th><th>Set</th></tr></thead><tbody>`;
-  rows.forEach(r=>{
-    h += `<tr><td>${esc(r.orderId)}</td><td>${esc(r.uname)}</td><td>${esc(r.productName)} (${esc(r.productCode)})</td><td>${r.amount}</td>
-      <td><span class="badge b-${statusCls(r.status)}">${esc(r.status)}</span></td>
-      <td><select onchange="setOrderStatus('${r.uid}','${r.oid}', this.value)">
-      ${["placed","making","out_for_delivery","delivered","cancelled"].map(s => `<option value="${s}" ${r.status===s?"selected":""}>${s}</option>`).join("")}
-      </select></td></tr>`;
-  });
-  h += `</tbody></table>`;
-  $("ordersAdminBox").innerHTML = h;
+  all.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  if (!all.length) { box.innerHTML = '<p class="muted">No orders</p>'; return; }
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Order ID</th><th>User</th><th>Product</th><th>₹</th><th>Status</th><th>Change</th></tr></thead><tbody>
+    ${all.map(o => `<tr>
+      <td style="font-family:var(--fm);font-size:11px">${esc(o.orderId)}</td>
+      <td>${esc(o.uname)}</td>
+      <td>${esc(o.productName)}</td>
+      <td>${money(o.amount)}</td>
+      <td><span class="status status-${statusCls(o.status)}">${esc(o.status)}</span></td>
+      <td><select onchange="setOrderStatus('${esc(o.uid)}','${esc(o.oid)}', this.value)" style="padding:6px;font-size:11px">
+        ${['placed','making','out_for_delivery','delivered','cancelled'].map(s => `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
+      </select></td>
+    </tr>`).join('')}
+  </tbody></table></div>`;
 }
-async function setOrderStatus(uid, orderId, status){
-  await updateDoc(doc(db, "users", uid, "orders", orderId), { status });
-  await loadAdminOrders();
-}
-
-window.showTab = showTab;
-window.googleLogin = googleLogin;
-window.handleRegister = handleRegister;
-window.handleLogin = handleLogin;
-window.handleForgot = handleForgot;
-window.handleLogout = handleLogout;
-window.claimReferral = claimReferral;
-window.openReview = openReview;
-window.submitReview = submitReview;
-window.loadReviews = loadReviews;
-window.openProfileEdit = openProfileEdit;
-window.closeProfileEdit = closeProfileEdit;
-window.saveProfileEdit = saveProfileEdit;
-window.openChangePassword = openChangePassword;
-window.closePw = closePw;
-window.savePassword = savePassword;
-window.cancelOrder = cancelOrder;
-window.admTab = admTab;
-window.editUser = editUser;
-window.cancelUserEdit = cancelUserEdit;
-window.saveUserEdit = saveUserEdit;
-window.saveProduct = saveProduct;
-window.clearProductForm = clearProductForm;
-window.editProduct = editProduct;
-window.deleteProduct = deleteProduct;
-window.lookupUser = lookupUser;
-window.previewWhatsApp = previewWhatsApp;
-window.placeOrder = placeOrder;
-window.setOrderStatus = setOrderStatus;
+window.setOrderStatus = async function(uid, oid, status){
+  await db.collection('users').doc(uid).collection('orders').doc(oid).update({ status });
+  loadAdminOrdersList();
+};
 </script>
 </body>
 </html>
