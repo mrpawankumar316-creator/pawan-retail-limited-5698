@@ -29,6 +29,10 @@
       --warning-bg: #FDF4E4;
       --info: #2952A3;
       --info-bg: #EDF2FC;
+      --wa-bg: #EFEAE2;
+      --wa-header: #075E54;
+      --wa-out: #D9FDD3;
+      --wa-in: #FFFFFF;
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -252,6 +256,19 @@
       font-weight: 700;
     }
 
+    /* Persistent Duplicate Mobile Alert Bar */
+    #persistent-alert-bar {
+      display: none;
+      background: var(--error);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #persistent-alert-bar.active { display: block; }
+
     /* Main Container */
     #app {
       max-width: 1220px;
@@ -378,7 +395,36 @@
       border-color: transparent;
     }
 
-    /* Cards */
+    /* 4-State Order Progress Bar */
+    .order-progress {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .prog-step {
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .prog-step.done {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .prog-step.active {
+      background: var(--gold-tint);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    /* Cards & Alerts */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -392,6 +438,33 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 16px;
+    }
+
+    .alert-box-error {
+      background: var(--error-bg);
+      border: 1.5px solid var(--error);
+      color: var(--error);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .alert-box-warn {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning);
+      color: var(--warning);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     /* Buttons */
@@ -424,6 +497,7 @@
 
     .btn-danger { background: var(--error); color: #FFFFFF; }
     .btn-warning { background: var(--warning); color: #FFFFFF; }
+    .btn-wa { background: #128C7E; color: #FFFFFF; }
 
     /* Forms */
     .form-grid {
@@ -444,6 +518,11 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--charcoal);
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
 
     input[type="text"],
@@ -483,10 +562,10 @@
       letter-spacing: 0.06em;
     }
     .badge-gold { background: var(--gold-tint); color: var(--gold-dark); }
-    .badge-active, .badge-delivered { background: var(--success-bg); color: var(--success); }
-    .badge-placed, .badge-confirmed { background: var(--info-bg); color: var(--info); }
-    .badge-processing, .badge-making, .badge-shipped, .badge-suspended { background: var(--warning-bg); color: var(--warning); }
-    .badge-blocked, .badge-cancelled { background: var(--error-bg); color: var(--error); }
+    .badge-active, .badge-delivered, .badge-verified { background: var(--success-bg); color: var(--success); }
+    .badge-placed, .badge-pending { background: var(--info-bg); color: var(--info); }
+    .badge-processing, .badge-confirmed, .badge-making, .badge-shipped, .badge-suspended { background: var(--warning-bg); color: var(--warning); }
+    .badge-blocked, .badge-cancelled, .badge-failed { background: var(--error-bg); color: var(--error); }
 
     /* Hero */
     .hero {
@@ -725,6 +804,94 @@
       font-weight: 700;
     }
 
+    /* UPI QR Box */
+    .upi-qr-panel {
+      margin-top: 14px;
+      padding: 18px;
+      border: 1.5px dashed var(--gold);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      text-align: center;
+    }
+    .qr-frame {
+      display: inline-block;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 12px auto;
+    }
+    .qr-frame svg {
+      width: 196px;
+      height: 196px;
+      display: block;
+    }
+
+    /* WhatsApp-style Customer Care Chat */
+    .wa-chat-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--wa-bg);
+      margin-top: 16px;
+    }
+    .wa-chat-header {
+      background: var(--wa-header);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wa-chat-body {
+      padding: 14px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wa-bubble {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      word-break: break-word;
+    }
+    .wa-bubble.out {
+      align-self: flex-end;
+      background: var(--wa-out);
+      border-top-right-radius: 2px;
+    }
+    .wa-bubble.in {
+      align-self: flex-start;
+      background: var(--wa-in);
+      border-top-left-radius: 2px;
+    }
+    .wa-meta {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wa-chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: #F0F2F5;
+      border-top: 1px solid var(--border);
+    }
+    .wa-chat-form input {
+      flex: 1;
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+
     /* Order Success */
     .success-hero {
       max-width: 680px;
@@ -746,8 +913,24 @@
       font-weight: 700;
     }
 
-    /* Auth Wrapper */
-    .auth-wrapper { max-width: 460px; margin: 20px auto; }
+    /* Auth Wrapper & Setup Checklist */
+    .auth-wrapper { max-width: 500px; margin: 20px auto; }
+    .setup-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .setup-check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
 
     /* Profile */
     .profile-layout {
@@ -965,6 +1148,7 @@
       .product-name { font-size: 1.02rem; }
       .product-desc { display: none; }
       .cart-item { flex-wrap: wrap; }
+      .order-progress { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 340px) {
@@ -992,6 +1176,9 @@
       </div>
       <nav class="desktop-nav" id="desktop-nav"></nav>
       <div class="header-actions" id="header-actions"></div>
+    </div>
+    <div id="persistent-alert-bar" onclick="Router.go('#/profile-edit')">
+      Alert: Duplicate mobile number detected across accounts. Please change your mobile number immediately. (Tap to update)
     </div>
   </header>
 
@@ -1044,14 +1231,332 @@
     const db = getFirestore(app);
 
     /* ============================
-       CONSTANTS & UTILITIES
+       PURE-JS OFFLINE QR CODE SVG GENERATOR (Byte Mode, ECC-L, V1-V10)
     ============================ */
-    const ORDER_STATUSES = ["placed", "confirmed", "processing", "shipped", "delivered", "cancelled"];
+    const QRCode = (() => {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+      function rsGenPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(p.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < p.length; j++) {
+            next[j] ^= p[j];
+            next[j + 1] ^= gfMul(p[j], root);
+          }
+          p = next;
+        }
+        return p;
+      }
+
+      function rsRemainder(data, eccLen) {
+        const gen = rsGenPoly(eccLen);
+        const res = new Uint8Array(data.length + eccLen);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Versions 1..10 ECC Level L spec
+      const SPEC = {
+        1:  { data: 19,  ecc: 7,  blocks: [[1, 19]], align: [] },
+        2:  { data: 34,  ecc: 10, blocks: [[1, 34]], align: [6, 18] },
+        3:  { data: 55,  ecc: 15, blocks: [[1, 55]], align: [6, 22] },
+        4:  { data: 80,  ecc: 20, blocks: [[1, 80]], align: [6, 26] },
+        5:  { data: 108, ecc: 26, blocks: [[1, 108]], align: [6, 30] },
+        6:  { data: 136, ecc: 18, blocks: [[2, 68]], align: [6, 34] },
+        7:  { data: 156, ecc: 20, blocks: [[2, 78]], align: [6, 22, 38] },
+        8:  { data: 194, ecc: 24, blocks: [[2, 97]], align: [6, 24, 42] },
+        9:  { data: 232, ecc: 30, blocks: [[2, 116]], align: [6, 26, 46] },
+        10: { data: 274, ecc: 18, blocks: [[2, 68], [2, 69]], align: [6, 28, 50] }
+      };
+
+      function getFormatBits(mask) {
+        const data = (1 << 3) | mask;
+        let d = data << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((d >> i) & 1) d ^= 0x537 << (i - 10);
+        }
+        return ((data << 10) | d) ^ 0x5412;
+      }
+
+      function getVersionBits(ver) {
+        let d = ver << 12;
+        for (let i = 17; i >= 12; i--) {
+          if ((d >> i) & 1) d ^= 0x1f25 << (i - 12);
+        }
+        return (ver << 12) | d;
+      }
+
+      function buildCodewords(bytes) {
+        let ver = 0;
+        for (let v = 1; v <= 10; v++) {
+          const overhead = v <= 9 ? 2 : 3;
+          if (bytes.length + overhead <= SPEC[v].data) {
+            ver = v;
+            break;
+          }
+        }
+        if (!ver) throw new Error("QR payload exceeds capacity.");
+        const spec = SPEC[ver];
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const capBits = spec.data * 8;
+        const termLen = Math.min(4, capBits - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewords = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let val = 0;
+          for (let j = 0; j < 8; j++) val = (val << 1) | bits[i + j];
+          codewords.push(val);
+        }
+        const pads = [0xEC, 0x11];
+        let pIdx = 0;
+        while (codewords.length < spec.data) {
+          codewords.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        // Split into RS blocks & interleave
+        const dataBlocks = [];
+        const eccBlocks = [];
+        let offset = 0;
+        for (const [count, len] of spec.blocks) {
+          for (let c = 0; c < count; c++) {
+            const slice = codewords.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(slice);
+            eccBlocks.push(rsRemainder(slice, spec.ecc));
+          }
+        }
+
+        const out = [];
+        const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (const b of dataBlocks) if (i < b.length) out.push(b[i]);
+        }
+        for (let i = 0; i < spec.ecc; i++) {
+          for (const e of eccBlocks) out.push(e[i]);
+        }
+        return { ver, spec, bytes: out };
+      }
+
+      function renderMatrix(text) {
+        const rawBytes = new TextEncoder().encode(text);
+        const { ver, spec, bytes } = buildCodewords(rawBytes);
+        const size = ver * 4 + 17;
+        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFn = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFn = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            grid[r][c] = v ? 1 : 0;
+            isFn[r][c] = 1;
+          }
+        };
+
+        const placeFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r < 0 || r >= size || c < 0 || c >= size) continue;
+              const inSquare = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inSquare && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              );
+              setFn(r, c, dark ? 1 : 0);
+            }
+          }
+        };
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Alignment patterns
+        for (const r of spec.align) {
+          for (const c of spec.align) {
+            if (isFn[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                setFn(r + dr, c + dc, dark ? 1 : 0);
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFn[6][i]) setFn(6, i, i % 2 === 0 ? 1 : 0);
+          if (!isFn[i][6]) setFn(i, 6, i % 2 === 0 ? 1 : 0);
+        }
+
+        // Dark module + reserve format areas
+        setFn(4 * ver + 9, 8, 1);
+        for (let i = 0; i < 9; i++) {
+          if (!isFn[8][i]) setFn(8, i, 0);
+          if (!isFn[i][8]) setFn(i, 8, 0);
+        }
+        for (let i = 0; i < 8; i++) {
+          if (!isFn[8][size - 1 - i]) setFn(8, size - 1 - i, 0);
+          if (!isFn[size - 1 - i][8]) setFn(size - 1 - i, 8, 0);
+        }
+
+        // Version info (>= 7)
+        if (ver >= 7) {
+          const vBits = getVersionBits(ver);
+          for (let i = 0; i < 18; i++) {
+            const bit = (vBits >> i) & 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFn(r, c, bit);
+            setFn(c, r, bit);
+          }
+        }
+
+        // Data placement zigzag
+        const allBits = [];
+        for (const b of bytes) {
+          for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1);
+        }
+        let bitIdx = 0;
+        let up = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (const c of [right, right - 1]) {
+              if (!isFn[r][c]) {
+                grid[r][c] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const maskPred = [
+          (r, c) => (r + c) % 2 === 0,
+          (r) => r % 2 === 0,
+          (_, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0,
+          (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+        ];
+
+        const applyMaskAndFormat = (mask) => {
+          const m = grid.map((row, r) => row.map((val, c) =>
+            isFn[r][c] ? val : (maskPred[mask](r, c) ? val ^ 1 : val)
+          ));
+          const f = getFormatBits(mask);
+          for (let i = 0; i <= 5; i++) m[8][i] = (f >> i) & 1;
+          m[8][7] = (f >> 6) & 1;
+          m[8][8] = (f >> 7) & 1;
+          m[7][8] = (f >> 8) & 1;
+          for (let i = 9; i < 15; i++) m[14 - i][8] = (f >> i) & 1;
+          for (let i = 0; i < 8; i++) m[8][size - 1 - i] = (f >> i) & 1;
+          for (let i = 8; i < 15; i++) m[size - 15 + i][8] = (f >> i) & 1;
+          return m;
+        };
+
+        const scoreMatrix = (m) => {
+          let pen = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (m[r][c] === m[r][c - 1]) { run++; if (run === 5) pen += 3; else if (run > 5) pen += 1; }
+              else run = 1;
+            }
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (m[r][c] === m[r - 1][c]) { run++; if (run === 5) pen += 3; else if (run > 5) pen += 1; }
+              else run = 1;
+            }
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = m[r][c];
+              if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) pen += 3;
+            }
+          }
+          return pen;
+        };
+
+        let best = null;
+        let bestScore = Infinity;
+        for (let mask = 0; mask < 8; mask++) {
+          const candidate = applyMaskAndFormat(mask);
+          const sc = scoreMatrix(candidate);
+          if (sc < bestScore) { bestScore = sc; best = candidate; }
+        }
+        return { size, matrix: best };
+      }
+
+      function toSvg(text) {
+        const { size, matrix } = renderMatrix(text);
+        const quiet = 4;
+        const total = size + quiet * 2;
+        let paths = "";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (matrix[r][c]) {
+              paths += `M${c + quiet},${r + quiet}h1v1h-1z`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#FFFFFF"/><path d="${paths}" fill="#161616"/></svg>`;
+      }
+
+      return { toSvg };
+    })();
+
+    /* ============================
+       CONSTANTS & HELPERS
+    ============================ */
+    const ORDER_STATES_4 = [
+      { key: "placed", label: "1. Placed" },
+      { key: "processing", label: "2. Processing" },
+      { key: "shipped", label: "3. Shipped" },
+      { key: "delivered", label: "4. Delivered" }
+    ];
+
     const ORDER_TRANSITIONS = {
-      placed: ["confirmed", "cancelled"],
-      confirmed: ["processing", "cancelled"],
+      placed: ["processing", "cancelled"],
+      confirmed: ["processing", "shipped", "cancelled"], // legacy compat
+      making: ["processing", "shipped", "cancelled"],    // legacy compat
       processing: ["shipped", "cancelled"],
-      making: ["processing", "shipped", "delivered", "cancelled"],
       shipped: ["delivered"],
       delivered: [],
       cancelled: []
@@ -1080,14 +1585,20 @@
       normalizeEmail(email) {
         return String(email || "").trim().toLowerCase();
       },
-      normalizeMobile(mobile) {
-        return String(mobile || "").replace(/\D/g, "");
+      normalizeIndianMobile(mobile) {
+        let digits = String(mobile || "").replace(/\D/g, "");
+        if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+        if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+        return digits;
       },
-      isValidMobile(norm) {
-        return /^[0-9]{10,15}$/.test(norm);
+      isValidIndianMobile(mobile) {
+        return /^[6-9][0-9]{9}$/.test(this.normalizeIndianMobile(mobile));
       },
       isValidPincode(pin) {
-        return /^[0-9]{6}$/.test(String(pin || "").trim());
+        return /^[1-9][0-9]{5}$/.test(String(pin || "").trim());
+      },
+      isValidUpiId(upi) {
+        return /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(String(upi || "").trim());
       },
       currency(num) {
         const n = Number(num) || 0;
@@ -1128,6 +1639,16 @@
         ].filter(Boolean);
         return parts.join(" · ");
       },
+      buildUpiUri({ upiId, upiName, amount, note }) {
+        const params = new URLSearchParams({
+          pa: upiId,
+          pn: upiName || "Pawan Retail Limited",
+          am: String(U.roundMoney(amount).toFixed(2)),
+          cu: "INR",
+          tn: note || "Pawan Retail Order"
+        });
+        return `upi://pay?${params.toString()}`;
+      },
       placeholderImg() {
         return "data:image/svg+xml;utf8," + encodeURIComponent(
           `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect fill="#F1EFEA" width="600" height="450"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#8E6B2E" font-family="Georgia,serif" font-size="22">PAWAN RETAIL</text></svg>`
@@ -1142,8 +1663,8 @@
           "auth/user-not-found": "No account found with this email address.",
           "auth/wrong-password": "Incorrect password.",
           "auth/invalid-credential": "Invalid email or password.",
-          "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
-          "permission-denied": "Access denied by Firestore Security Rules."
+          "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+          "permission-denied": "Action blocked by Firestore Security Rules."
         };
         return map[code] || (err && err.message) || "An unexpected error occurred.";
       }
@@ -1182,14 +1703,14 @@
           setTimeout(() => el.remove(), 260);
         };
         el.querySelector(".toast-close").addEventListener("click", close);
-        setTimeout(close, 4600);
+        setTimeout(close, 4800);
       },
       success(msg) { this.banner(msg, "success"); },
       error(msg) { this.banner(msg, "error"); }
     };
 
     /* ============================
-       CART MANAGER (LOCAL STORAGE + LIVE FIRESTORE SYNC)
+       CART MANAGER
     ============================ */
     const Cart = {
       STORAGE_KEY: "prl_cart_v1",
@@ -1214,19 +1735,15 @@
         const addQty = Math.max(1, Math.min(50, parseInt(qty, 10) || 1));
         const items = this.getItems();
         const existing = items.find(i => i.productId === productId);
-        if (existing) {
-          existing.qty = Math.min(50, (parseInt(existing.qty, 10) || 1) + addQty);
-        } else {
-          items.push({ productId, qty: addQty });
-        }
+        if (existing) existing.qty = Math.min(50, (parseInt(existing.qty, 10) || 1) + addQty);
+        else items.push({ productId, qty: addQty });
         this.saveItems(items);
       },
       setQty(productId, qty) {
         const nextQty = parseInt(qty, 10) || 0;
         let items = this.getItems();
-        if (nextQty <= 0) {
-          items = items.filter(i => i.productId !== productId);
-        } else {
+        if (nextQty <= 0) items = items.filter(i => i.productId !== productId);
+        else {
           const target = items.find(i => i.productId === productId);
           if (target) target.qty = Math.min(50, nextQty);
         }
@@ -1274,22 +1791,27 @@
           });
         });
 
-        if (removedCount > 0) {
-          this.saveItems(validItems);
-        }
+        if (removedCount > 0) this.saveItems(validItems);
         const total = U.roundMoney(lines.reduce((s, l) => s + l.lineTotal, 0));
         return { lines, total, removedCount };
       }
     };
 
     /* ============================
-       STATE & SESSION
+       STATE & PROFILE COMPLETENESS / DUPLICATE ALERT
     ============================ */
     const State = {
       authReady: false,
       user: null,
       profile: null,
-      orphanedAuth: false,
+      needsProfileCompletion: false,
+      hasDuplicateMobileConflict: false,
+      storeSettings: {
+        upiId: "",
+        upiName: "Pawan Retail Limited",
+        supportPhone: "+919876543210",
+        supportHours: "10:00 AM - 7:00 PM IST"
+      },
       postLoginRoute: null,
       unsubs: [],
       renderToken: 0,
@@ -1317,6 +1839,24 @@
       }
     };
 
+    function getMissingProfileFields(profile) {
+      if (!profile) {
+        return { missingUserDoc: true, missingUserCode: true, missingReferralCode: true, invalidMobile: true, missingName: true };
+      }
+      return {
+        missingUserDoc: false,
+        missingUserCode: !profile.userCode || !String(profile.userCode).trim(),
+        missingReferralCode: !profile.referralCode || !String(profile.referralCode).trim(),
+        invalidMobile: !U.isValidIndianMobile(profile.mobile),
+        missingName: !profile.name || String(profile.name).trim().length < 2
+      };
+    }
+
+    function checkNeedsCompletion(profile) {
+      const m = getMissingProfileFields(profile);
+      return m.missingUserDoc || m.missingUserCode || m.missingReferralCode || m.invalidMobile || m.missingName;
+    }
+
     function isProfileActive(profile) {
       if (!profile) return false;
       if (profile.status === "blocked") return false;
@@ -1326,39 +1866,82 @@
       return profile.status === "active" || !profile.status;
     }
 
+    async function loadStoreSettings() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "payment"));
+        if (snap.exists()) {
+          State.storeSettings = { ...State.storeSettings, ...snap.data() };
+        }
+      } catch (_) {
+        // Fallback to defaults if unconfigured
+      }
+    }
+
     async function loadUserProfile(uid) {
       const snap = await getDoc(doc(db, "users", uid));
       return snap.exists() ? { id: snap.id, ...snap.data() } : null;
     }
 
-    async function syncOwnReservationDocs(uid, profile) {
+    /* Check & track duplicate mobile conflicts across users safely without listing users */
+    async function evaluateMobileConflictAndSync(uid, profile) {
+      State.hasDuplicateMobileConflict = false;
+      updateDuplicateAlertBar();
+      if (!profile || !U.isValidIndianMobile(profile.mobile)) return;
+
+      const normMob = U.normalizeIndianMobile(profile.mobile);
       try {
-        const normMob = U.normalizeMobile(profile.mobile);
-        if (normMob) {
-          const mobRef = doc(db, "uniqueMobiles", normMob);
-          const mobSnap = await getDoc(mobRef);
-          if (!mobSnap.exists()) {
-            await setDoc(mobRef, { uid, updatedAt: serverTimestamp() });
-          }
-        }
+        // Ensure code reservations exist if profile has them
         if (profile.referralCode) {
           const rc = String(profile.referralCode).toUpperCase();
           const rcRef = doc(db, "referralCodes", rc);
-          const rcSnap = await getDoc(rcRef);
-          if (!rcSnap.exists()) {
+          if (!(await getDoc(rcRef)).exists()) {
             await setDoc(rcRef, { uid, code: rc, createdAt: serverTimestamp() });
           }
         }
         if (profile.userCode) {
           const uc = String(profile.userCode);
           const ucRef = doc(db, "userCodes", uc);
-          const ucSnap = await getDoc(ucRef);
-          if (!ucSnap.exists()) {
+          if (!(await getDoc(ucRef)).exists()) {
             await setDoc(ucRef, { uid, code: uc, createdAt: serverTimestamp() });
           }
         }
+
+        const mobRef = doc(db, "uniqueMobiles", normMob);
+        await runTransaction(db, async (tx) => {
+          const mobSnap = await tx.get(mobRef);
+          if (!mobSnap.exists()) {
+            tx.set(mobRef, { uid, conflictUids: [], updatedAt: serverTimestamp() });
+            return;
+          }
+          const data = mobSnap.data();
+          const primaryUid = data.uid;
+          const conflicts = Array.isArray(data.conflictUids) ? [...data.conflictUids] : [];
+
+          if (primaryUid === uid) {
+            if (conflicts.length > 0) {
+              State.hasDuplicateMobileConflict = true;
+            }
+            return;
+          }
+          // Another user holds primary ownership of this mobile number!
+          State.hasDuplicateMobileConflict = true;
+          if (!conflicts.includes(uid)) {
+            conflicts.push(uid);
+            tx.update(mobRef, { conflictUids: conflicts, updatedAt: serverTimestamp() });
+          }
+        });
       } catch (_) {
-        // Non-fatal legacy sync
+        // Non-fatal
+      }
+      updateDuplicateAlertBar();
+    }
+
+    function updateDuplicateAlertBar() {
+      const bar = document.getElementById("persistent-alert-bar");
+      if (State.user && State.profile && State.hasDuplicateMobileConflict) {
+        bar.classList.add("active");
+      } else {
+        bar.classList.remove("active");
       }
     }
 
@@ -1366,13 +1949,16 @@
       State.clearUnsubs();
       State.user = user;
       State.profile = null;
-      State.orphanedAuth = false;
+      State.needsProfileCompletion = false;
+      State.hasDuplicateMobileConflict = false;
+      updateDuplicateAlertBar();
 
       if (user) {
+        await loadStoreSettings();
         try {
           const profile = await loadUserProfile(user.uid);
           if (!profile) {
-            State.orphanedAuth = true;
+            State.needsProfileCompletion = true;
           } else if (profile.status === "blocked") {
             await signOut(auth);
             State.user = null;
@@ -1384,7 +1970,10 @@
             UI.error(`Your account is suspended until ${untilTxt}.`);
           } else {
             State.profile = profile;
-            await syncOwnReservationDocs(user.uid, profile);
+            State.needsProfileCompletion = checkNeedsCompletion(profile);
+            if (!State.needsProfileCompletion) {
+              await evaluateMobileConflictAndSync(user.uid, profile);
+            }
           }
         } catch (err) {
           UI.error(U.friendlyError(err));
@@ -1397,19 +1986,23 @@
     });
 
     /* ============================
-       ATOMIC PROFILE & MOBILE RESERVATION
+       ATOMIC PROFILE CREATION, COMPLETION & MOBILE UPDATE
     ============================ */
-    async function createProfileWithReservations(uid, { name, email, mobile, referredBy }) {
-      const normMob = U.normalizeMobile(mobile);
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const candidateUserCode = U.genUserCode();
-        const candidateRefCode = U.genReferralCode();
+    async function completeOrCreateProfile(uid, { name, email, mobile, referredBy, existingProfile }) {
+      const normMob = U.normalizeIndianMobile(mobile);
+      if (!U.isValidIndianMobile(normMob)) {
+        throw new Error("Mobile number must be 10 digits starting with 6, 7, 8, or 9.");
+      }
+
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const wantUserCode = (existingProfile && existingProfile.userCode) ? String(existingProfile.userCode) : U.genUserCode();
+        const wantRefCode = (existingProfile && existingProfile.referralCode) ? String(existingProfile.referralCode).toUpperCase() : U.genReferralCode();
 
         try {
           await runTransaction(db, async (tx) => {
             const mobRef = doc(db, "uniqueMobiles", normMob);
-            const ucRef = doc(db, "userCodes", candidateUserCode);
-            const rcRef = doc(db, "referralCodes", candidateRefCode);
+            const ucRef = doc(db, "userCodes", wantUserCode);
+            const rcRef = doc(db, "referralCodes", wantRefCode);
             const userRef = doc(db, "users", uid);
 
             const [mobSnap, ucSnap, rcSnap, userSnap] = await Promise.all([
@@ -1419,64 +2012,95 @@
               tx.get(userRef)
             ]);
 
-            if (userSnap.exists()) {
-              throw Object.assign(new Error("User profile already exists."), { fatal: true });
-            }
             if (mobSnap.exists() && mobSnap.data().uid !== uid) {
-              throw Object.assign(new Error("Mobile number is already registered."), { fatal: true });
+              throw Object.assign(new Error("This mobile number is already registered to another user."), { fatal: true });
             }
-            if (ucSnap.exists() || rcSnap.exists()) {
-              throw Object.assign(new Error("Generated code collision."), { retry: true });
+            if (ucSnap.exists() && ucSnap.data().uid !== uid) {
+              throw Object.assign(new Error("User code collision."), { retry: true });
+            }
+            if (rcSnap.exists() && rcSnap.data().uid !== uid) {
+              throw Object.assign(new Error("Referral code collision."), { retry: true });
             }
 
-            tx.set(mobRef, { uid, updatedAt: serverTimestamp() });
-            tx.set(ucRef, { uid, code: candidateUserCode, createdAt: serverTimestamp() });
-            tx.set(rcRef, { uid, code: candidateRefCode, createdAt: serverTimestamp() });
-            tx.set(userRef, {
-              userCode: candidateUserCode,
-              name,
-              email: U.normalizeEmail(email),
-              mobile: normMob,
-              address: "",
-              referralCode: candidateRefCode,
-              referredBy: referredBy || "",
-              score: 20,
-              role: "user",
-              status: "active",
-              createdAt: serverTimestamp()
-            });
+            tx.set(mobRef, { uid, conflictUids: [], updatedAt: serverTimestamp() });
+            tx.set(ucRef, { uid, code: wantUserCode, createdAt: serverTimestamp() });
+            tx.set(rcRef, { uid, code: wantRefCode, createdAt: serverTimestamp() });
+
+            if (!userSnap.exists()) {
+              tx.set(userRef, {
+                userCode: wantUserCode,
+                name,
+                email: U.normalizeEmail(email),
+                mobile: normMob,
+                address: "",
+                referralCode: wantRefCode,
+                referredBy: referredBy || "",
+                score: 20,
+                role: "user",
+                status: "active",
+                createdAt: serverTimestamp()
+              });
+            } else {
+              // Complete missing fields on existing user doc (requires security rule permission for completion!)
+              tx.update(userRef, {
+                name,
+                mobile: normMob,
+                userCode: wantUserCode,
+                referralCode: wantRefCode,
+                updatedAt: serverTimestamp()
+              });
+            }
           });
-          return { userCode: candidateUserCode, referralCode: candidateRefCode };
+          return { userCode: wantUserCode, referralCode: wantRefCode };
         } catch (err) {
-          if (err.retry && attempt < 4) continue;
+          if (err.retry && attempt < 5) continue;
           throw err;
         }
       }
-      throw new Error("Unable to generate unique codes. Please try again.");
+      throw new Error("Unable to reserve unique member codes. Please try again.");
     }
 
+    /* Updates profile & resolves any duplicate mobile conflict cleanly for BOTH users */
     async function updateProfileWithMobileReservation(uid, oldMobile, { name, newMobile, address }) {
-      const oldNorm = U.normalizeMobile(oldMobile);
-      const newNorm = U.normalizeMobile(newMobile);
+      const oldNorm = U.normalizeIndianMobile(oldMobile);
+      const newNorm = U.normalizeIndianMobile(newMobile);
+      if (!U.isValidIndianMobile(newNorm)) {
+        throw new Error("Indian mobile number must be 10 digits starting with 6, 7, 8, or 9.");
+      }
 
       await runTransaction(db, async (tx) => {
         const userRef = doc(db, "users", uid);
         const newMobRef = doc(db, "uniqueMobiles", newNorm);
-        const newMobSnap = await tx.get(newMobRef);
+        const oldMobRef = oldNorm ? doc(db, "uniqueMobiles", oldNorm) : null;
+
+        const [newMobSnap, oldMobSnap] = await Promise.all([
+          tx.get(newMobRef),
+          oldMobRef && oldNorm !== newNorm ? tx.get(oldMobRef) : Promise.resolve(null)
+        ]);
 
         if (newMobSnap.exists() && newMobSnap.data().uid !== uid) {
-          throw new Error("This mobile number is already linked to another account.");
+          throw new Error("This mobile number is already registered with another account.");
         }
 
-        if (oldNorm && oldNorm !== newNorm) {
-          const oldMobRef = doc(db, "uniqueMobiles", oldNorm);
-          const oldMobSnap = await tx.get(oldMobRef);
-          if (oldMobSnap.exists() && oldMobSnap.data().uid === uid) {
-            tx.delete(oldMobRef);
+        // Release or transfer old mobile claim & clear conflict for the remaining user!
+        if (oldMobSnap && oldMobSnap.exists()) {
+          const oldData = oldMobSnap.data();
+          const remainingConflicts = (oldData.conflictUids || []).filter(c => c !== uid);
+          if (oldData.uid === uid) {
+            if (remainingConflicts.length > 0) {
+              // Transfer primary claim to the next conflicting user so their alert also clears if only 1 remains!
+              const nextPrimary = remainingConflicts.shift();
+              tx.set(oldMobRef, { uid: nextPrimary, conflictUids: remainingConflicts, updatedAt: serverTimestamp() });
+            } else {
+              tx.delete(oldMobRef);
+            }
+          } else {
+            // Current user was a conflict holder; remove them from conflictUids so primary user's alert clears!
+            tx.update(oldMobRef, { conflictUids: remainingConflicts, updatedAt: serverTimestamp() });
           }
         }
 
-        tx.set(newMobRef, { uid, updatedAt: serverTimestamp() });
+        tx.set(newMobRef, { uid, conflictUids: [], updatedAt: serverTimestamp() });
         tx.update(userRef, {
           name,
           mobile: newNorm,
@@ -1484,6 +2108,9 @@
           updatedAt: serverTimestamp()
         });
       });
+
+      State.hasDuplicateMobileConflict = false;
+      updateDuplicateAlertBar();
     }
 
     /* ============================
@@ -1495,15 +2122,18 @@
       const headerActions = document.getElementById("header-actions");
       const mobileNav = document.getElementById("mobile-bottom-nav");
 
-      const isLogged = !!State.user && !!State.profile;
+      const isLogged = !!State.user && !!State.profile && !State.needsProfileCompletion;
       const isAdmin = isLogged && State.profile.role === "admin";
       const cartCount = Cart.getCount();
 
-      const links = [
-        { label: "Home", route: "#/home" },
-        { label: "Shop", route: "#/shop" },
-        { label: "Cart", route: "#/cart", badge: cartCount }
-      ];
+      const links = State.needsProfileCompletion
+        ? []
+        : [
+            { label: "Home", route: "#/home" },
+            { label: "Shop", route: "#/shop" },
+            { label: "Cart", route: "#/cart", badge: cartCount }
+          ];
+
       if (isLogged) {
         links.push({ label: "Orders", route: "#/orders" });
         links.push({ label: "Referrals", route: "#/referral" });
@@ -1520,7 +2150,7 @@
         </a>`;
       }).join("");
 
-      const cartShortcutHtml = `<a class="mobile-cart-shortcut" href="#/cart">Cart (${cartCount})</a>`;
+      const cartShortcutHtml = State.needsProfileCompletion ? "" : `<a class="mobile-cart-shortcut" href="#/cart">Cart (${cartCount})</a>`;
 
       if (State.user) {
         headerActions.innerHTML = `${cartShortcutHtml}<button class="btn btn-outline btn-sm" id="nav-logout-btn">Logout</button>`;
@@ -1535,6 +2165,11 @@
           <a class="btn btn-outline btn-sm" href="#/login">Login</a>
           <a class="btn btn-gold btn-sm" href="#/register">Register</a>
         `;
+      }
+
+      if (State.needsProfileCompletion) {
+        mobileNav.innerHTML = `<span style="font-size:0.78rem;color:var(--text-muted);padding:8px;">Complete required profile details to continue</span>`;
+        return;
       }
 
       const mobItems = isLogged
@@ -1588,8 +2223,12 @@
         const param = parts[1] ? decodeURIComponent(parts[1]) : null;
         const appEl = document.getElementById("app");
 
-        // Handle orphaned Firebase Auth account (exists in Auth without Firestore user doc)
-        if (State.user && State.orphanedAuth && route !== "complete-profile") {
+        // MANDATORY ACCOUNT COMPLETION GATE: Missing User Code, Referral Code, or valid Indian Mobile
+        if (State.user && State.needsProfileCompletion) {
+          if (route !== "complete-profile") {
+            window.location.hash = "#/complete-profile";
+            return;
+          }
           Views.completeProfile(appEl);
           return;
         }
@@ -1598,7 +2237,7 @@
         const isAdmin = isLogged && State.profile.role === "admin";
 
         const protectedRoutes = ["address", "checkout", "order-success", "orders", "order-detail", "profile", "profile-edit", "referral"];
-        const adminRoutes = ["admin-dashboard", "admin-users", "admin-user-edit", "admin-products", "admin-orders"];
+        const adminRoutes = ["admin-dashboard", "admin-users", "admin-user-edit", "admin-products", "admin-orders", "admin-support", "admin-settings"];
 
         if (protectedRoutes.includes(route) && !isLogged) {
           State.postLoginRoute = rawHash;
@@ -1624,68 +2263,29 @@
         window.scrollTo({ top: 0, behavior: "instant" });
 
         switch (route) {
-          case "home":
-            await Views.home(appEl, token);
-            break;
-          case "shop":
-            await Views.shop(appEl, token);
-            break;
-          case "product":
-            await Views.productDetail(appEl, param, token);
-            break;
-          case "cart":
-            await Views.cart(appEl, token);
-            break;
-          case "address":
-            await Views.address(appEl, token);
-            break;
-          case "checkout":
-            await Views.checkout(appEl, token);
-            break;
-          case "order-success":
-            Views.orderSuccess(appEl);
-            break;
-          case "login":
-            Views.login(appEl);
-            break;
-          case "register":
-            Views.register(appEl);
-            break;
-          case "complete-profile":
-            Views.completeProfile(appEl);
-            break;
-          case "orders":
-            await Views.orders(appEl, token);
-            break;
-          case "order-detail":
-            await Views.orderDetail(appEl, param, token);
-            break;
-          case "profile":
-            Views.profile(appEl);
-            break;
-          case "profile-edit":
-            Views.profileEdit(appEl);
-            break;
-          case "referral":
-            await Views.referral(appEl, token);
-            break;
-          case "admin-dashboard":
-            await Views.adminDashboard(appEl, token);
-            break;
-          case "admin-users":
-            await Views.adminUsers(appEl, token);
-            break;
-          case "admin-user-edit":
-            await Views.adminUserEdit(appEl, param, token);
-            break;
-          case "admin-products":
-            await Views.adminProducts(appEl, token);
-            break;
-          case "admin-orders":
-            await Views.adminOrders(appEl, token);
-            break;
-          default:
-            await Views.home(appEl, token);
+          case "home": await Views.home(appEl, token); break;
+          case "shop": await Views.shop(appEl, token); break;
+          case "product": await Views.productDetail(appEl, param, token); break;
+          case "cart": await Views.cart(appEl, token); break;
+          case "address": await Views.address(appEl, token); break;
+          case "checkout": await Views.checkout(appEl, token); break;
+          case "order-success": Views.orderSuccess(appEl); break;
+          case "login": Views.login(appEl); break;
+          case "register": Views.register(appEl); break;
+          case "complete-profile": Views.completeProfile(appEl); break;
+          case "orders": await Views.orders(appEl, token); break;
+          case "order-detail": await Views.orderDetail(appEl, param, token); break;
+          case "profile": Views.profile(appEl); break;
+          case "profile-edit": Views.profileEdit(appEl); break;
+          case "referral": await Views.referral(appEl, token); break;
+          case "admin-dashboard": await Views.adminDashboard(appEl, token); break;
+          case "admin-users": await Views.adminUsers(appEl, token); break;
+          case "admin-user-edit": await Views.adminUserEdit(appEl, param, token); break;
+          case "admin-products": await Views.adminProducts(appEl, token); break;
+          case "admin-orders": await Views.adminOrders(appEl, token); break;
+          case "admin-support": await Views.adminSupport(appEl, token); break;
+          case "admin-settings": await Views.adminSettings(appEl, token); break;
+          default: await Views.home(appEl, token);
         }
       }
     };
@@ -1716,9 +2316,11 @@
     function adminHeaderHtml(activeTab) {
       const tabs = [
         { key: "dashboard", label: "Dashboard", href: "#/admin-dashboard" },
-        { key: "users", label: "Manage Users", href: "#/admin-users" },
-        { key: "products", label: "Manage Products", href: "#/admin-products" },
-        { key: "orders", label: "Manage Orders", href: "#/admin-orders" }
+        { key: "users", label: "Users", href: "#/admin-users" },
+        { key: "products", label: "Products", href: "#/admin-products" },
+        { key: "orders", label: "Orders", href: "#/admin-orders" },
+        { key: "support", label: "Customer Care Chat", href: "#/admin-support" },
+        { key: "settings", label: "UPI & Store Settings", href: "#/admin-settings" }
       ];
       return `
         <div class="page-head">
@@ -1751,6 +2353,16 @@
       `;
     }
 
+    function duplicateAlertBoxHtml() {
+      if (!State.hasDuplicateMobileConflict) return "";
+      return `
+        <div class="alert-box-error">
+          <span>Alert: Your mobile number matches another account. Change your mobile number immediately to resolve this conflict.</span>
+          <a href="#/profile-edit" class="btn btn-danger btn-sm">Change Mobile Now</a>
+        </div>
+      `;
+    }
+
     /* ============================
        VIEWS
     ============================ */
@@ -1764,12 +2376,13 @@
           const isLogged = !!State.user && !!State.profile;
 
           el.innerHTML = `
+            ${duplicateAlertBoxHtml()}
             <section class="hero">
               <div>
                 <div class="eyebrow">Pawan Retail Limited</div>
                 <h1 class="hero-title">Curated Luxury &amp; Refined Craftsmanship</h1>
                 <p class="hero-desc">
-                  Explore authenticated signature pieces with seamless cart management, saved delivery addresses, and enterprise order tracking.
+                  Explore authenticated signature pieces with seamless cart management, saved delivery addresses, UPI QR payments, and dedicated post-delivery customer care.
                 </p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;">
                   <a href="#/shop" class="btn btn-gold">Explore Collection</a>
@@ -1778,10 +2391,10 @@
                 </div>
               </div>
               <div class="hero-metrics">
-                <div class="hero-metric"><strong>100%</strong><span>Verified Pricing</span></div>
-                <div class="hero-metric"><strong>COD &amp; UPI</strong><span>Flexible Payment</span></div>
+                <div class="hero-metric"><strong>4-Step</strong><span>Order Tracking</span></div>
+                <div class="hero-metric"><strong>UPI QR</strong><span>Instant Checkout</span></div>
                 <div class="hero-metric"><strong>Saved</strong><span>Address Book</span></div>
-                <div class="hero-metric"><strong>Gold</strong><span>Member Tiers</span></div>
+                <div class="hero-metric"><strong>24/7</strong><span>Post-Delivery Care</span></div>
               </div>
             </section>
 
@@ -1813,6 +2426,7 @@
           const products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
           el.innerHTML = `
+            ${duplicateAlertBoxHtml()}
             <div class="page-head">
               <div>
                 <div class="eyebrow">Boutique Catalog</div>
@@ -1917,7 +2531,7 @@
                 <hr style="border:none;border-top:1px solid var(--border);margin-bottom:18px;" />
 
                 <div class="form-group">
-                  <label for="pd-qty">Select Quantity</label>
+                  <label>Select Quantity</label>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
                     <div class="qty-stepper">
                       <button type="button" id="pd-qty-minus">-</button>
@@ -2061,32 +2675,17 @@
           `;
 
           el.querySelectorAll(".cart-dec").forEach(btn => {
-            btn.addEventListener("click", () => {
-              Cart.setQty(btn.dataset.id, Number(btn.dataset.qty) - 1);
-              Router.render();
-            });
+            btn.addEventListener("click", () => { Cart.setQty(btn.dataset.id, Number(btn.dataset.qty) - 1); Router.render(); });
           });
           el.querySelectorAll(".cart-inc").forEach(btn => {
-            btn.addEventListener("click", () => {
-              Cart.setQty(btn.dataset.id, Number(btn.dataset.qty) + 1);
-              Router.render();
-            });
+            btn.addEventListener("click", () => { Cart.setQty(btn.dataset.id, Number(btn.dataset.qty) + 1); Router.render(); });
           });
           el.querySelectorAll(".cart-rem").forEach(btn => {
-            btn.addEventListener("click", () => {
-              Cart.removeItem(btn.dataset.id);
-              UI.success("Item removed from cart.");
-              Router.render();
-            });
+            btn.addEventListener("click", () => { Cart.removeItem(btn.dataset.id); UI.success("Item removed."); Router.render(); });
           });
 
           const clearBtn = document.getElementById("cart-clear-btn");
-          if (clearBtn) {
-            clearBtn.addEventListener("click", () => {
-              Cart.clear();
-              Router.render();
-            });
-          }
+          if (clearBtn) clearBtn.addEventListener("click", () => { Cart.clear(); Router.render(); });
 
           const proceedBtn = document.getElementById("cart-proceed-btn");
           if (proceedBtn) {
@@ -2109,7 +2708,7 @@
 
       async address(el, token) {
         if (Cart.getCount() === 0) {
-          UI.error("Your cart is empty. Add items before selecting an address.");
+          UI.error("Your cart is empty.");
           Router.go("#/shop");
           return;
         }
@@ -2117,25 +2716,8 @@
         UI.showSpinner();
         try {
           const addrCol = collection(db, "users", State.user.uid, "addresses");
-          let snap = await getDocs(addrCol);
+          const snap = await getDocs(addrCol);
           if (token !== State.renderToken) return;
-
-          // Backward compatibility: if user has a legacy profile.address string but no saved address docs, create one automatically
-          if (snap.empty && State.profile.address && State.profile.address.trim()) {
-            await addDoc(addrCol, {
-              fullName: State.profile.name || "Customer",
-              phone: U.normalizeMobile(State.profile.mobile),
-              line1: State.profile.address.trim(),
-              line2: "",
-              city: "Saved City",
-              state: "India",
-              pincode: "000000",
-              isDefault: true,
-              createdAtMs: Date.now()
-            });
-            snap = await getDocs(addrCol);
-            if (token !== State.renderToken) return;
-          }
 
           const addresses = snap.docs
             .map(d => ({ id: d.id, ...d.data() }))
@@ -2160,11 +2742,11 @@
             <div class="checkout-layout">
               <div style="display:flex;flex-direction:column;gap:18px;">
                 <div class="card">
-                  <h2 class="section-title">Select Saved Address</h2>
+                  <h2 class="section-title">Saved Delivery Addresses</h2>
                   ${addresses.length ? `
-                    <div id="saved-addr-list" style="display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;flex-direction:column;gap:12px;">
                       ${addresses.map(a => `
-                        <label class="selectable-card ${a.id === selectedId ? "selected" : ""}" data-addr-id="${U.esc(a.id)}">
+                        <label class="selectable-card ${a.id === selectedId ? "selected" : ""}">
                           <input type="radio" name="selected-address" value="${U.esc(a.id)}" ${a.id === selectedId ? "checked" : ""} />
                           <div style="flex:1;">
                             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -2174,16 +2756,14 @@
                             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">
                               ${U.esc(a.line1)}${a.line2 ? ", " + U.esc(a.line2) : ""}, ${U.esc(a.city)}, ${U.esc(a.state)} - ${U.esc(a.pincode)}
                             </p>
-                            <div style="margin-top:8px;display:flex;gap:10px;">
+                            <div style="margin-top:8px;">
                               <button type="button" class="btn btn-outline btn-sm btn-del-addr" data-id="${U.esc(a.id)}">Delete</button>
                             </div>
                           </div>
                         </label>
                       `).join("")}
                     </div>
-                  ` : `
-                    <div class="card-soft">No saved delivery addresses yet. Add a new address below to continue.</div>
-                  `}
+                  ` : `<div class="card-soft">No saved delivery addresses yet. Add your address below.</div>`}
                 </div>
 
                 <div class="card">
@@ -2192,15 +2772,15 @@
                     <div class="form-grid">
                       <div class="form-group">
                         <label for="addr-name">Recipient Full Name</label>
-                        <input type="text" id="addr-name" required value="${U.esc(State.profile.name)}" />
+                        <input type="text" id="addr-name" required minlength="2" value="${U.esc(State.profile.name)}" />
                       </div>
                       <div class="form-group">
-                        <label for="addr-phone">Contact Mobile (10-15 digits)</label>
-                        <input type="tel" id="addr-phone" required value="${U.esc(State.profile.mobile)}" />
+                        <label for="addr-phone">Indian Mobile (10 digits, starts 6-9)</label>
+                        <input type="tel" id="addr-phone" required maxlength="10" pattern="[6-9][0-9]{9}" value="${U.esc(U.isValidIndianMobile(State.profile.mobile) ? U.normalizeIndianMobile(State.profile.mobile) : "")}" placeholder="9876543210" />
                       </div>
                       <div class="form-group full">
                         <label for="addr-line1">House No., Building, Street</label>
-                        <input type="text" id="addr-line1" required placeholder="e.g. 42, Heritage Residency, MG Road" />
+                        <input type="text" id="addr-line1" required minlength="3" placeholder="e.g. 42, Heritage Residency, MG Road" />
                       </div>
                       <div class="form-group full">
                         <label for="addr-line2">Area / Landmark (Optional)</label>
@@ -2216,7 +2796,7 @@
                       </div>
                       <div class="form-group">
                         <label for="addr-pin">6-Digit PIN Code</label>
-                        <input type="text" id="addr-pin" required maxlength="6" placeholder="400001" />
+                        <input type="text" id="addr-pin" required maxlength="6" pattern="[1-9][0-9]{5}" placeholder="400001" />
                       </div>
                       <div class="form-group" style="justify-content:flex-end;">
                         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;min-height:42px;">
@@ -2233,7 +2813,7 @@
               <div class="card">
                 <h2 class="section-title">Next Step</h2>
                 <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">
-                  Confirm your selected delivery address to review payment options and place your order.
+                  Choose a saved address or add a new one, then continue to payment and order confirmation.
                 </p>
                 <button type="button" id="continue-checkout-btn" class="btn btn-gold btn-block" ${addresses.length ? "" : "disabled"}>
                   Continue to Checkout &rarr;
@@ -2257,10 +2837,8 @@
               UI.showSpinner();
               try {
                 await deleteDoc(doc(db, "users", State.user.uid, "addresses", btn.dataset.id));
-                if (State.getSelectedAddressId() === btn.dataset.id) {
-                  State.setSelectedAddressId("");
-                }
-                UI.success("Address deleted.");
+                if (State.getSelectedAddressId() === btn.dataset.id) State.setSelectedAddressId("");
+                UI.success("Address removed.");
                 Router.render();
               } catch (err) {
                 UI.error(U.friendlyError(err));
@@ -2273,7 +2851,7 @@
           document.getElementById("add-address-form").addEventListener("submit", async (e) => {
             e.preventDefault();
             const fullName = document.getElementById("addr-name").value.trim();
-            const phone = U.normalizeMobile(document.getElementById("addr-phone").value);
+            const phone = U.normalizeIndianMobile(document.getElementById("addr-phone").value);
             const line1 = document.getElementById("addr-line1").value.trim();
             const line2 = document.getElementById("addr-line2").value.trim();
             const city = document.getElementById("addr-city").value.trim();
@@ -2281,16 +2859,16 @@
             const pincode = document.getElementById("addr-pin").value.trim();
             const makeDefault = document.getElementById("addr-default").checked;
 
-            if (!fullName || !line1 || !city || !state) {
-              UI.error("Please fill all required address fields.");
+            if (fullName.length < 2 || line1.length < 3 || !city || !state) {
+              UI.error("Please fill all required address details.");
               return;
             }
-            if (!U.isValidMobile(phone)) {
-              UI.error("Enter a valid 10 to 15 digit phone number.");
+            if (!U.isValidIndianMobile(phone)) {
+              UI.error("Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
               return;
             }
             if (!U.isValidPincode(pincode)) {
-              UI.error("PIN Code must be exactly 6 digits.");
+              UI.error("Enter a valid 6-digit Indian PIN Code.");
               return;
             }
 
@@ -2298,24 +2876,11 @@
             btn.disabled = true;
             UI.showSpinner();
             try {
-              const payload = {
-                fullName,
-                phone,
-                line1,
-                line2,
-                city,
-                state,
-                pincode,
-                isDefault: makeDefault,
-                createdAtMs: Date.now()
-              };
+              const payload = { fullName, phone, line1, line2, city, state, pincode, isDefault: makeDefault, createdAtMs: Date.now() };
               const ref = await addDoc(addrCol, payload);
               if (makeDefault) {
                 const formatted = U.formatAddress(payload);
-                await updateDoc(doc(db, "users", State.user.uid), {
-                  address: formatted,
-                  updatedAt: serverTimestamp()
-                });
+                await updateDoc(doc(db, "users", State.user.uid), { address: formatted, updatedAt: serverTimestamp() });
                 State.profile.address = formatted;
               }
               State.setSelectedAddressId(ref.id);
@@ -2330,10 +2895,7 @@
           });
 
           document.getElementById("continue-checkout-btn").addEventListener("click", () => {
-            if (!State.getSelectedAddressId()) {
-              UI.error("Please select or save a delivery address.");
-              return;
-            }
+            if (!State.getSelectedAddressId()) { UI.error("Select a delivery address first."); return; }
             Router.go("#/checkout");
           });
         } catch (err) {
@@ -2345,38 +2907,38 @@
 
       async checkout(el, token) {
         const selectedAddrId = State.getSelectedAddressId();
-        if (Cart.getCount() === 0) {
-          UI.error("Your cart is empty.");
-          Router.go("#/cart");
-          return;
-        }
-        if (!selectedAddrId) {
-          UI.error("Please select a delivery address first.");
-          Router.go("#/address");
-          return;
-        }
+        if (Cart.getCount() === 0) { UI.error("Your cart is empty."); Router.go("#/cart"); return; }
+        if (!selectedAddrId) { UI.error("Select a delivery address first."); Router.go("#/address"); return; }
 
         UI.showSpinner();
         try {
+          await loadStoreSettings();
           const [cartData, addrSnap] = await Promise.all([
             Cart.hydrateFromFirestore(),
             getDoc(doc(db, "users", State.user.uid, "addresses", selectedAddrId))
           ]);
           if (token !== State.renderToken) return;
 
-          if (!cartData.lines.length) {
-            UI.error("Cart items are no longer available.");
-            Router.go("#/shop");
-            return;
-          }
-          if (!addrSnap.exists()) {
-            UI.error("Selected delivery address was not found.");
-            Router.go("#/address");
-            return;
-          }
+          if (!cartData.lines.length) { UI.error("Cart items unavailable."); Router.go("#/shop"); return; }
+          if (!addrSnap.exists()) { UI.error("Delivery address not found."); Router.go("#/address"); return; }
 
           const addr = addrSnap.data();
           const formattedAddress = U.formatAddress(addr);
+          const hasUpiConfigured = U.isValidUpiId(State.storeSettings.upiId);
+          const tempBatchRef = U.genOrderId();
+          const upiUri = hasUpiConfigured
+            ? U.buildUpiUri({
+                upiId: State.storeSettings.upiId,
+                upiName: State.storeSettings.upiName,
+                amount: cartData.total,
+                note: `Order ${tempBatchRef}`
+              })
+            : "";
+
+          let qrSvgHtml = "";
+          if (upiUri) {
+            try { qrSvgHtml = QRCode.toSvg(upiUri); } catch (_) { qrSvgHtml = ""; }
+          }
 
           el.innerHTML = `
             ${checkoutStepperHtml("checkout")}
@@ -2410,23 +2972,35 @@
                       <input type="radio" name="payment-mode" value="COD" checked />
                       <div>
                         <strong>Cash on Delivery (COD)</strong>
-                        <p style="font-size:0.84rem;color:var(--text-muted);">Pay in cash or UPI upon doorstep delivery.</p>
+                        <p style="font-size:0.84rem;color:var(--text-muted);">Pay upon doorstep delivery.</p>
                       </div>
                     </label>
                     <label class="selectable-card">
-                      <input type="radio" name="payment-mode" value="UPI" />
-                      <div>
-                        <strong>UPI / Instant Digital Payment</strong>
-                        <p style="font-size:0.84rem;color:var(--text-muted);">GPay, PhonePe, Paytm, or BHIM UPI verification.</p>
+                      <input type="radio" name="payment-mode" value="UPI" ${hasUpiConfigured ? "" : "disabled"} />
+                      <div style="flex:1;">
+                        <strong>UPI QR Scan &amp; Pay ${hasUpiConfigured ? "" : "(Not Configured by Admin)"}</strong>
+                        <p style="font-size:0.84rem;color:var(--text-muted);">
+                          ${hasUpiConfigured ? `Scan dynamic QR for ${U.currency(cartData.total)} and enter 12-digit UTR/Transaction Ref.` : "Admin has not configured merchant UPI ID yet."}
+                        </p>
                       </div>
                     </label>
-                    <label class="selectable-card">
-                      <input type="radio" name="payment-mode" value="Online" />
-                      <div>
-                        <strong>Card / NetBanking (Online)</strong>
-                        <p style="font-size:0.84rem;color:var(--text-muted);">Debit Card, Credit Card, or Enterprise NetBanking.</p>
-                      </div>
-                    </label>
+                  </div>
+
+                  <div id="upi-qr-section" class="upi-qr-panel" style="display:none;">
+                    <div class="eyebrow">Scan to Pay via Any UPI App</div>
+                    <strong style="font-size:1.05rem;">${U.esc(State.storeSettings.upiName)}</strong>
+                    <div style="font-size:0.86rem;color:var(--text-muted);margin-top:2px;">
+                      UPI ID: <strong id="co-upi-id">${U.esc(State.storeSettings.upiId)}</strong> · Amount: <strong style="color:var(--gold-dark);">${U.currency(cartData.total)}</strong>
+                    </div>
+                    ${qrSvgHtml ? `<div class="qr-frame">${qrSvgHtml}</div>` : ""}
+                    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                      <button type="button" id="co-copy-upi" class="btn btn-outline btn-sm">Copy UPI ID</button>
+                      ${upiUri ? `<a href="${U.esc(upiUri)}" class="btn btn-dark btn-sm">Open UPI App</a>` : ""}
+                    </div>
+                    <div class="form-group" style="text-align:left;max-width:360px;margin:0 auto;">
+                      <label for="co-utr">UPI Transaction ID / UTR Number (Required for UPI)</label>
+                      <input type="text" id="co-utr" placeholder="Enter 12-digit UTR / Ref No." />
+                    </div>
                   </div>
                 </div>
 
@@ -2447,18 +3021,9 @@
 
               <div class="card">
                 <h2 class="section-title">Final Summary</h2>
-                <div class="summary-row">
-                  <span>Merchandise Subtotal</span>
-                  <span>${U.currency(cartData.total)}</span>
-                </div>
-                <div class="summary-row">
-                  <span>Shipping</span>
-                  <span style="color:var(--success);font-weight:600;">Free</span>
-                </div>
-                <div class="summary-row total">
-                  <span>Total Amount</span>
-                  <span style="color:var(--gold-dark);">${U.currency(cartData.total)}</span>
-                </div>
+                <div class="summary-row"><span>Subtotal</span><span>${U.currency(cartData.total)}</span></div>
+                <div class="summary-row"><span>Shipping</span><span style="color:var(--success);font-weight:600;">Free</span></div>
+                <div class="summary-row total"><span>Total Payable</span><span style="color:var(--gold-dark);">${U.currency(cartData.total)}</span></div>
                 <button type="button" id="confirm-order-btn" class="btn btn-gold btn-block" style="margin-top:16px;">
                   Confirm &amp; Place Order
                 </button>
@@ -2466,22 +3031,42 @@
             </div>
           `;
 
+          const upiPanel = document.getElementById("upi-qr-section");
           el.querySelectorAll('input[name="payment-mode"]').forEach(radio => {
             radio.addEventListener("change", () => {
               el.querySelectorAll('input[name="payment-mode"]').forEach(r => r.closest(".selectable-card").classList.remove("selected"));
               radio.closest(".selectable-card").classList.add("selected");
+              upiPanel.style.display = radio.value === "UPI" ? "block" : "none";
             });
           });
+
+          const copyUpiBtn = document.getElementById("co-copy-upi");
+          if (copyUpiBtn) {
+            copyUpiBtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(State.storeSettings.upiId);
+                UI.success("UPI ID copied.");
+              } catch (_) {
+                UI.error("UPI ID: " + State.storeSettings.upiId);
+              }
+            });
+          }
 
           const confirmBtn = document.getElementById("confirm-order-btn");
           confirmBtn.addEventListener("click", async () => {
             if (confirmBtn.disabled) return;
+            const selectedPayment = document.querySelector('input[name="payment-mode"]:checked')?.value || "COD";
+            const utrVal = (document.getElementById("co-utr")?.value || "").trim();
+
+            if (selectedPayment === "UPI" && utrVal.length < 6) {
+              UI.error("Please enter your UPI Transaction ID / UTR Number after paying.");
+              return;
+            }
+
             confirmBtn.disabled = true;
             confirmBtn.textContent = "Confirming Order...";
             UI.showSpinner();
-
             try {
-              // Re-validate every product's price and existence directly from Firestore before writing orders
               const verified = await Cart.hydrateFromFirestore();
               if (!verified.lines.length) {
                 UI.error("No valid items remaining in cart.");
@@ -2489,39 +3074,30 @@
                 return;
               }
 
-              const selectedPayment = document.querySelector('input[name="payment-mode"]:checked')?.value || "COD";
               const { date, time } = U.nowFormatted();
               const batch = writeBatch(db);
-              const batchRefId = U.genOrderId();
               const createdOrders = [];
 
               verified.lines.forEach((line, idx) => {
                 const orderRef = doc(collection(db, "users", State.user.uid, "orders"));
-                const orderId = verified.lines.length > 1 ? `${batchRefId}-${idx + 1}` : batchRefId;
+                const orderId = verified.lines.length > 1 ? `${tempBatchRef}-${idx + 1}` : tempBatchRef;
                 const payload = {
                   orderId,
-                  checkoutBatchId: batchRefId,
+                  checkoutBatchId: tempBatchRef,
                   productId: line.productId,
                   productName: line.name,
                   productImage: line.image,
                   qty: line.qty,
                   amount: line.lineTotal,
                   payment: selectedPayment,
+                  paymentStatus: selectedPayment === "UPI" ? "pending" : "cod",
+                  upiRef: selectedPayment === "UPI" ? utrVal : "",
                   status: "placed",
                   date,
                   time,
                   customerName: addr.fullName || State.profile.name,
                   customerEmail: State.profile.email,
                   address: formattedAddress,
-                  addressDetails: {
-                    fullName: addr.fullName,
-                    phone: addr.phone,
-                    line1: addr.line1,
-                    line2: addr.line2 || "",
-                    city: addr.city,
-                    state: addr.state,
-                    pincode: addr.pincode
-                  },
                   uid: State.user.uid,
                   createdAtMs: Date.now(),
                   createdAt: serverTimestamp()
@@ -2533,10 +3109,11 @@
               await batch.commit();
               Cart.clear();
               State.setLastOrderSummary({
-                batchRefId,
+                batchRefId: tempBatchRef,
                 date,
                 time,
                 payment: selectedPayment,
+                upiRef: utrVal,
                 address: formattedAddress,
                 total: verified.total,
                 orders: createdOrders
@@ -2561,46 +3138,28 @@
 
       orderSuccess(el) {
         const summary = State.getLastOrderSummary();
-        if (!summary) {
-          Router.go("#/orders");
-          return;
-        }
+        if (!summary) { Router.go("#/orders"); return; }
 
         el.innerHTML = `
           ${checkoutStepperHtml("success")}
           <div class="card success-hero">
             <div class="success-check">&#10003;</div>
             <div class="eyebrow">Order Confirmed</div>
-            <h1 class="page-title" style="margin-bottom:8px;">Thank You, ${U.esc(State.profile.name)}!</h1>
-            <p style="color:var(--text-muted);margin-bottom:22px;">
-              Your order has been placed successfully and registered with Pawan Retail Limited.
+            <h1 class="page-title" style="margin-bottom:8px;">Order Placed Successfully!</h1>
+            <p style="color:var(--text-muted);margin-bottom:20px;">
+              Your order is currently in <strong>State 1 (Placed)</strong>. You can track progress or manage your order anytime.
             </p>
 
             <div class="info-list" style="text-align:left;margin-bottom:20px;">
-              <div class="info-item">
-                <span>Order Reference</span>
-                <strong style="color:var(--gold-dark);">${U.esc(summary.batchRefId)}</strong>
-              </div>
-              <div class="info-item">
-                <span>Date &amp; Time</span>
-                <strong>${U.esc(summary.date)} · ${U.esc(summary.time)}</strong>
-              </div>
-              <div class="info-item">
-                <span>Payment Mode</span>
-                <strong>${U.esc(summary.payment)}</strong>
-              </div>
-              <div class="info-item">
-                <span>Total Amount</span>
-                <strong style="color:var(--gold-dark);">${U.currency(summary.total)}</strong>
-              </div>
-              <div class="info-item" style="grid-column:1/-1;">
-                <span>Delivery Address</span>
-                <strong>${U.esc(summary.address)}</strong>
-              </div>
+              <div class="info-item"><span>Order Reference</span><strong style="color:var(--gold-dark);">${U.esc(summary.batchRefId)}</strong></div>
+              <div class="info-item"><span>Date &amp; Time</span><strong>${U.esc(summary.date)} · ${U.esc(summary.time)}</strong></div>
+              <div class="info-item"><span>Payment Mode</span><strong>${U.esc(summary.payment)}${summary.upiRef ? ` (UTR: ${U.esc(summary.upiRef)})` : ""}</strong></div>
+              <div class="info-item"><span>Total Amount</span><strong style="color:var(--gold-dark);">${U.currency(summary.total)}</strong></div>
+              <div class="info-item" style="grid-column:1/-1;"><span>Delivery Address</span><strong>${U.esc(summary.address)}</strong></div>
             </div>
 
             <div style="text-align:left;margin-bottom:22px;">
-              <h3 class="section-title" style="font-size:1.2rem;">Confirmed Items</h3>
+              <h3 class="section-title" style="font-size:1.18rem;">Confirmed Items</h3>
               ${summary.orders.map(o => `
                 <div class="cart-item" style="padding:10px 0;">
                   <img class="cart-thumb" style="width:60px;height:48px;" src="${U.esc(o.productImage || U.placeholderImg())}" alt="${U.esc(o.productName)}" onerror="handleImgFallback(this)" />
@@ -2622,7 +3181,7 @@
       },
 
       login(el) {
-        if (State.user && State.profile) {
+        if (State.user && State.profile && !State.needsProfileCompletion) {
           Router.go("#/profile");
           return;
         }
@@ -2632,7 +3191,7 @@
               <div class="eyebrow">Member Access</div>
               <h1 class="page-title" style="margin-bottom:6px;">Sign In</h1>
               <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
-                Sign in to manage orders, saved addresses, and referrals.
+                Welcome back to Pawan Retail Limited.
               </p>
               <form id="login-form">
                 <div class="form-group">
@@ -2659,10 +3218,7 @@
 
         document.getElementById("forgot-pw-btn").addEventListener("click", async () => {
           const email = U.normalizeEmail(document.getElementById("login-email").value);
-          if (!email) {
-            UI.error("Enter your email address above first to receive a password reset link.");
-            return;
-          }
+          if (!email) { UI.error("Enter your email address above first."); return; }
           UI.showSpinner();
           try {
             await sendPasswordResetEmail(auth, email);
@@ -2684,17 +3240,12 @@
           try {
             const cred = await signInWithEmailAndPassword(auth, email, password);
             const profile = await loadUserProfile(cred.user.uid);
-            if (!profile) {
-              State.orphanedAuth = true;
-              Router.go("#/complete-profile");
-              return;
-            }
-            if (profile.status === "blocked") {
+            if (profile && profile.status === "blocked") {
               await signOut(auth);
               UI.error("Your account has been blocked.");
               return;
             }
-            if (profile.status === "suspended" && !isProfileActive(profile)) {
+            if (profile && profile.status === "suspended" && !isProfileActive(profile)) {
               await signOut(auth);
               const untilTxt = profile.suspendedUntil ? new Date(profile.suspendedUntil).toLocaleString() : "later";
               UI.error(`Your account is suspended until ${untilTxt}.`);
@@ -2702,7 +3253,15 @@
             }
             State.user = cred.user;
             State.profile = profile;
-            await syncOwnReservationDocs(cred.user.uid, profile);
+            State.needsProfileCompletion = checkNeedsCompletion(profile);
+
+            if (State.needsProfileCompletion) {
+              UI.error("Please complete your required User Code, Referral Code, and valid Indian Mobile Number to continue.");
+              Router.go("#/complete-profile");
+              return;
+            }
+
+            await evaluateMobileConflictAndSync(cred.user.uid, profile);
             UI.success(`Welcome back, ${profile.name}.`);
             const next = State.postLoginRoute;
             State.postLoginRoute = null;
@@ -2717,7 +3276,7 @@
       },
 
       register(el) {
-        if (State.user && State.profile) {
+        if (State.user && State.profile && !State.needsProfileCompletion) {
           Router.go("#/profile");
           return;
         }
@@ -2727,7 +3286,7 @@
               <div class="eyebrow">Privilege Enrollment</div>
               <h1 class="page-title" style="margin-bottom:6px;">Create Account</h1>
               <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
-                Register with a unique email and mobile number.
+                Register with your valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).
               </p>
               <form id="register-form">
                 <div class="form-group">
@@ -2739,8 +3298,9 @@
                   <input type="email" id="reg-email" required placeholder="name@example.com" />
                 </div>
                 <div class="form-group">
-                  <label for="reg-mobile">Mobile Number (10-15 digits)</label>
-                  <input type="tel" id="reg-mobile" required placeholder="9876543210" />
+                  <label for="reg-mobile">Indian Mobile Number</label>
+                  <input type="tel" id="reg-mobile" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" />
+                  <span class="field-hint">Must be exactly 10 digits starting with 6, 7, 8, or 9.</span>
                 </div>
                 <div class="form-group">
                   <label for="reg-password">Password (Min 6 characters)</label>
@@ -2763,22 +3323,16 @@
           e.preventDefault();
           const name = document.getElementById("reg-name").value.trim();
           const email = U.normalizeEmail(document.getElementById("reg-email").value);
-          const mobile = U.normalizeMobile(document.getElementById("reg-mobile").value);
+          const mobile = U.normalizeIndianMobile(document.getElementById("reg-mobile").value);
           const password = document.getElementById("reg-password").value;
           const refInput = document.getElementById("reg-ref").value.trim().toUpperCase();
 
-          if (name.length < 2) {
-            UI.error("Please enter your full name (at least 2 characters).");
+          if (name.length < 2) { UI.error("Name must be at least 2 characters."); return; }
+          if (!U.isValidIndianMobile(mobile)) {
+            UI.error("Invalid Indian mobile number. Must be 10 digits starting with 6, 7, 8, or 9.");
             return;
           }
-          if (!U.isValidMobile(mobile)) {
-            UI.error("Please enter a valid 10 to 15 digit mobile number.");
-            return;
-          }
-          if (password.length < 6) {
-            UI.error("Password must be at least 6 characters.");
-            return;
-          }
+          if (password.length < 6) { UI.error("Password must be at least 6 characters."); return; }
 
           const btn = document.getElementById("reg-submit-btn");
           btn.disabled = true;
@@ -2792,35 +3346,28 @@
             let referredBy = "";
             if (refInput) {
               const refSnap = await getDoc(doc(db, "referralCodes", refInput));
-              if (!refSnap.exists()) {
-                throw new Error("Invalid referral code entered.");
-              }
-              if (refSnap.data().uid === createdUser.uid) {
-                throw new Error("Self-referral is not permitted.");
-              }
+              if (!refSnap.exists()) throw new Error("Invalid referral code entered.");
+              if (refSnap.data().uid === createdUser.uid) throw new Error("Self-referral is not allowed.");
               referredBy = refSnap.data().uid;
             }
 
-            await createProfileWithReservations(createdUser.uid, {
+            await completeOrCreateProfile(createdUser.uid, {
               name,
               email,
               mobile,
-              referredBy
+              referredBy,
+              existingProfile: null
             });
 
             await signOut(auth);
             State.user = null;
             State.profile = null;
-            UI.success("Registration completed successfully. Please sign in.");
+            UI.success("Account created with User Code & Referral Code. Please sign in.");
             Router.go("#/login");
           } catch (err) {
-            // Safely clean up orphaned Auth account if profile reservation failed
             if (createdUser) {
-              try {
-                await deleteUser(createdUser);
-              } catch (_) {
-                await signOut(auth);
-              }
+              try { await deleteUser(createdUser); }
+              catch (_) { await signOut(auth); }
             }
             UI.error(U.friendlyError(err));
           } finally {
@@ -2831,41 +3378,66 @@
       },
 
       completeProfile(el) {
-        if (!State.user) {
-          Router.go("#/login");
-          return;
-        }
+        if (!State.user) { Router.go("#/login"); return; }
+        if (!State.needsProfileCompletion && State.profile) { Router.go("#/profile"); return; }
+
+        const p = State.profile || {};
+        const missing = getMissingProfileFields(State.profile);
+        const curMob = U.isValidIndianMobile(p.mobile) ? U.normalizeIndianMobile(p.mobile) : "";
+
         el.innerHTML = `
           <div class="auth-wrapper">
             <div class="card">
-              <div class="eyebrow">Account Recovery</div>
-              <h1 class="page-title" style="margin-bottom:6px;">Complete Your Profile</h1>
-              <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px;">
-                Your login credentials (${U.esc(State.user.email)}) exist, but your profile setup was incomplete. Finish below to continue.
+              <div class="eyebrow">Mandatory Verification</div>
+              <h1 class="page-title" style="margin-bottom:6px;">Complete Required Profile</h1>
+              <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">
+                Your account (${U.esc(State.user.email)}) is missing required details. Complete every missing field below before continuing.
               </p>
+
+              <div class="setup-checklist">
+                <div class="setup-check-row">
+                  <span>Full Name</span>
+                  <span class="badge ${missing.missingName ? "badge-blocked" : "badge-active"}">${missing.missingName ? "Required" : "Complete"}</span>
+                </div>
+                <div class="setup-check-row">
+                  <span>10-Digit Indian Mobile (6/7/8/9)</span>
+                  <span class="badge ${missing.invalidMobile ? "badge-blocked" : "badge-active"}">${missing.invalidMobile ? "Required / Invalid" : "Valid"}</span>
+                </div>
+                <div class="setup-check-row">
+                  <span>6-Digit User Code</span>
+                  <span class="badge ${missing.missingUserCode ? "badge-suspended" : "badge-active"}">${missing.missingUserCode ? "Will Auto-Generate" : U.esc(p.userCode)}</span>
+                </div>
+                <div class="setup-check-row">
+                  <span>7-Character Referral Code</span>
+                  <span class="badge ${missing.missingReferralCode ? "badge-suspended" : "badge-active"}">${missing.missingReferralCode ? "Will Auto-Generate" : U.esc(p.referralCode)}</span>
+                </div>
+              </div>
+
               <form id="complete-prof-form">
                 <div class="form-group">
-                  <label for="cp-name">Full Name</label>
-                  <input type="text" id="cp-name" required minlength="2" placeholder="Your Full Name" />
+                  <label for="cp-name">Full Name (Required)</label>
+                  <input type="text" id="cp-name" required minlength="2" value="${U.esc(p.name || "")}" placeholder="Enter your full name" />
                 </div>
                 <div class="form-group">
-                  <label for="cp-mobile">Unique Mobile Number (10-15 digits)</label>
-                  <input type="tel" id="cp-mobile" required placeholder="9876543210" />
+                  <label for="cp-mobile">Indian Mobile Number (Required · 10 digits starting 6-9)</label>
+                  <input type="tel" id="cp-mobile" required maxlength="10" pattern="[6-9][0-9]{9}" value="${U.esc(curMob)}" placeholder="9876543210" />
                 </div>
-                <div class="form-group">
-                  <label for="cp-ref">Referral Code (Optional)</label>
-                  <input type="text" id="cp-ref" placeholder="Optional referral code" style="text-transform:uppercase;" />
-                </div>
-                <button type="submit" class="btn btn-gold btn-block">Complete Profile</button>
+                ${missing.missingUserDoc ? `
+                  <div class="form-group">
+                    <label for="cp-ref">Referred By Code (Optional)</label>
+                    <input type="text" id="cp-ref" placeholder="Optional referral code" style="text-transform:uppercase;" />
+                  </div>
+                ` : ""}
+                <button type="submit" id="cp-submit-btn" class="btn btn-gold btn-block">Save &amp; Continue</button>
               </form>
-              <button type="button" id="cp-cancel-btn" class="btn btn-outline btn-sm btn-block" style="margin-top:10px;">
+              <button type="button" id="cp-logout-btn" class="btn btn-outline btn-sm btn-block" style="margin-top:10px;">
                 Sign Out
               </button>
             </div>
           </div>
         `;
 
-        document.getElementById("cp-cancel-btn").addEventListener("click", async () => {
+        document.getElementById("cp-logout-btn").addEventListener("click", async () => {
           await signOut(auth);
           Router.go("#/login");
         });
@@ -2873,35 +3445,44 @@
         document.getElementById("complete-prof-form").addEventListener("submit", async (e) => {
           e.preventDefault();
           const name = document.getElementById("cp-name").value.trim();
-          const mobile = U.normalizeMobile(document.getElementById("cp-mobile").value);
-          const refInput = document.getElementById("cp-ref").value.trim().toUpperCase();
+          const mobile = U.normalizeIndianMobile(document.getElementById("cp-mobile").value);
+          const refEl = document.getElementById("cp-ref");
+          const refInput = refEl ? refEl.value.trim().toUpperCase() : "";
 
-          if (!U.isValidMobile(mobile)) {
-            UI.error("Please enter a valid 10 to 15 digit mobile number.");
+          if (name.length < 2) { UI.error("Please enter your full name."); return; }
+          if (!U.isValidIndianMobile(mobile)) {
+            UI.error("Indian mobile number must be 10 digits starting with 6, 7, 8, or 9.");
             return;
           }
 
+          const btn = document.getElementById("cp-submit-btn");
+          btn.disabled = true;
           UI.showSpinner();
           try {
-            let referredBy = "";
-            if (refInput) {
+            let referredBy = p.referredBy || "";
+            if (missing.missingUserDoc && refInput) {
               const refSnap = await getDoc(doc(db, "referralCodes", refInput));
               if (!refSnap.exists()) throw new Error("Invalid referral code.");
-              if (refSnap.data().uid === State.user.uid) throw new Error("Self-referral is not permitted.");
+              if (refSnap.data().uid === State.user.uid) throw new Error("Self-referral is not allowed.");
               referredBy = refSnap.data().uid;
             }
-            await createProfileWithReservations(State.user.uid, {
+
+            await completeOrCreateProfile(State.user.uid, {
               name,
               email: State.user.email,
               mobile,
-              referredBy
+              referredBy,
+              existingProfile: State.profile
             });
-            State.orphanedAuth = false;
+
             State.profile = await loadUserProfile(State.user.uid);
-            UI.success("Profile completed!");
-            Router.go("#/profile");
+            State.needsProfileCompletion = checkNeedsCompletion(State.profile);
+            await evaluateMobileConflictAndSync(State.user.uid, State.profile);
+            UI.success("Account setup completed! Welcome to Pawan Retail.");
+            Router.go(State.profile.role === "admin" ? "#/admin-dashboard" : "#/profile");
           } catch (err) {
             UI.error(U.friendlyError(err));
+            btn.disabled = false;
           } finally {
             UI.hideSpinner();
           }
@@ -2911,6 +3492,7 @@
       profile(el) {
         const p = State.profile;
         el.innerHTML = `
+          ${duplicateAlertBoxHtml()}
           <div class="page-head">
             <div>
               <div class="eyebrow">Member Dossier</div>
@@ -2918,7 +3500,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <a href="#/profile-edit" class="btn btn-gold btn-sm">Edit Profile</a>
-              <a href="#/orders" class="btn btn-outline btn-sm">Order History</a>
+              <a href="#/orders" class="btn btn-outline btn-sm">Orders</a>
               <a href="#/referral" class="btn btn-outline btn-sm">Referrals</a>
               ${p.role === "admin" ? `<a href="#/admin-dashboard" class="btn btn-dark btn-sm">Admin Panel</a>` : ""}
             </div>
@@ -2959,6 +3541,7 @@
       profileEdit(el) {
         const p = State.profile;
         el.innerHTML = `
+          ${duplicateAlertBoxHtml()}
           <div class="page-head">
             <div>
               <div class="eyebrow">Account Settings</div>
@@ -2978,8 +3561,9 @@
                 <input type="text" id="pe-name" required minlength="2" value="${U.esc(p.name)}" />
               </div>
               <div class="form-group">
-                <label for="pe-mobile">Mobile Number (10-15 digits)</label>
-                <input type="tel" id="pe-mobile" required value="${U.esc(p.mobile)}" />
+                <label for="pe-mobile">Indian Mobile Number (10 digits starting 6-9)</label>
+                <input type="tel" id="pe-mobile" required maxlength="10" pattern="[6-9][0-9]{9}" value="${U.esc(U.normalizeIndianMobile(p.mobile))}" />
+                <span class="field-hint">Must be unique across all accounts and start with 6, 7, 8, or 9.</span>
               </div>
               <div class="form-group">
                 <label for="pe-address">Primary Address</label>
@@ -2993,15 +3577,12 @@
         document.getElementById("profile-edit-form").addEventListener("submit", async (e) => {
           e.preventDefault();
           const name = document.getElementById("pe-name").value.trim();
-          const newMobile = U.normalizeMobile(document.getElementById("pe-mobile").value);
+          const newMobile = U.normalizeIndianMobile(document.getElementById("pe-mobile").value);
           const address = document.getElementById("pe-address").value.trim();
 
-          if (name.length < 2) {
-            UI.error("Name must be at least 2 characters.");
-            return;
-          }
-          if (!U.isValidMobile(newMobile)) {
-            UI.error("Please enter a valid 10 to 15 digit mobile number.");
+          if (name.length < 2) { UI.error("Name must be at least 2 characters."); return; }
+          if (!U.isValidIndianMobile(newMobile)) {
+            UI.error("Indian mobile number must be 10 digits starting with 6, 7, 8, or 9.");
             return;
           }
 
@@ -3009,15 +3590,11 @@
           btn.disabled = true;
           UI.showSpinner();
           try {
-            await updateProfileWithMobileReservation(State.user.uid, p.mobile, {
-              name,
-              newMobile,
-              address
-            });
+            await updateProfileWithMobileReservation(State.user.uid, p.mobile, { name, newMobile, address });
             State.profile.name = name;
             State.profile.mobile = newMobile;
             State.profile.address = address;
-            UI.success("Profile updated successfully.");
+            UI.success("Profile updated and mobile verified.");
             Router.go("#/profile");
           } catch (err) {
             UI.error(U.friendlyError(err));
@@ -3037,6 +3614,7 @@
           const referrals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
           el.innerHTML = `
+            ${duplicateAlertBoxHtml()}
             <div class="page-head">
               <div>
                 <div class="eyebrow">Privilege Network</div>
@@ -3066,9 +3644,7 @@
               ${referrals.length ? `
                 <div class="table-wrap">
                   <table>
-                    <thead>
-                      <tr><th>Member Name</th><th>User Code</th><th>Status</th></tr>
-                    </thead>
+                    <thead><tr><th>Member Name</th><th>User Code</th><th>Status</th></tr></thead>
                     <tbody>
                       ${referrals.map(r => `
                         <tr>
@@ -3089,7 +3665,7 @@
               await navigator.clipboard.writeText(p.referralCode);
               UI.success(`Copied ${p.referralCode} to clipboard.`);
             } catch (_) {
-              UI.error("Copy failed. Your code is: " + p.referralCode);
+              UI.error("Copy failed. Code: " + p.referralCode);
             }
           });
         } catch (err) {
@@ -3109,6 +3685,7 @@
             .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
 
           el.innerHTML = `
+            ${duplicateAlertBoxHtml()}
             <div class="page-head">
               <div>
                 <div class="eyebrow">Acquisitions</div>
@@ -3152,6 +3729,7 @@
         if (!orderDocId) { Router.go("#/orders"); return; }
         UI.showSpinner();
         try {
+          await loadStoreSettings();
           const orderRef = doc(db, "users", State.user.uid, "orders", orderDocId);
           const snap = await getDoc(orderRef);
           if (token !== State.renderToken) return;
@@ -3163,15 +3741,39 @@
           const o = { id: snap.id, ...snap.data() };
           const img = U.safeUrl(o.productImage) || U.placeholderImg();
           const statusLower = (o.status || "placed").toLowerCase();
+          const normalizedStep = (statusLower === "confirmed" || statusLower === "making") ? "processing" : statusLower;
+          const activeIdx = ORDER_STATES_4.findIndex(s => s.key === normalizedStep);
           const hasReview = !!(o.review && o.review.rating);
+          const supportTel = State.storeSettings.supportPhone || "+919876543210";
 
           el.innerHTML = `
+            ${duplicateAlertBoxHtml()}
             <div class="page-head">
               <div>
                 <div class="eyebrow">Order Dossier</div>
                 <h1 class="page-title">${U.esc(o.orderId || o.id)}</h1>
               </div>
               <a href="#/orders" class="btn btn-outline btn-sm">&larr; All Orders</a>
+            </div>
+
+            <div class="card" style="margin-bottom:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <span style="font-weight:700;">4-Stage Order Progress</span>
+                <span class="badge badge-${U.esc(statusLower)}">${U.esc(o.status || "placed")}</span>
+              </div>
+              ${statusLower === "cancelled" ? `
+                <div class="alert-box-error" style="margin-top:14px;margin-bottom:0;">
+                  <span>This order has been cancelled.</span>
+                </div>
+              ` : `
+                <div class="order-progress">
+                  ${ORDER_STATES_4.map((st, idx) => `
+                    <div class="prog-step ${idx < activeIdx ? "done" : idx === activeIdx ? "active" : ""}">
+                      ${U.esc(st.label)}
+                    </div>
+                  `).join("")}
+                </div>
+              `}
             </div>
 
             <div class="product-detail-layout">
@@ -3184,24 +3786,38 @@
               </div>
 
               <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-                  <span style="font-weight:700;">Order Status</span>
-                  <span class="badge badge-${U.esc(statusLower)}">${U.esc(o.status || "placed")}</span>
-                </div>
-
                 <div class="info-list" style="margin-bottom:18px;">
                   <div class="info-item"><span>Order ID</span><strong>${U.esc(o.orderId || o.id)}</strong></div>
                   <div class="info-item"><span>Date &amp; Time</span><strong>${U.esc(o.date || "-")} ${o.time ? "· " + U.esc(o.time) : ""}</strong></div>
                   <div class="info-item"><span>Customer</span><strong>${U.esc(o.customerName || State.profile.name)}</strong></div>
-                  <div class="info-item"><span>Payment Mode</span><strong>${U.esc(o.payment || "COD")}</strong></div>
+                  <div class="info-item"><span>Payment</span><strong>${U.esc(o.payment || "COD")} ${o.paymentStatus ? `(${U.esc(o.paymentStatus)})` : ""}</strong></div>
+                  ${o.upiRef ? `<div class="info-item" style="grid-column:1/-1;"><span>UPI Transaction Ref</span><strong>${U.esc(o.upiRef)}</strong></div>` : ""}
                   <div class="info-item" style="grid-column:1/-1;"><span>Delivery Address</span><strong>${U.esc(o.address || "On File")}</strong></div>
                   <div class="info-item" style="grid-column:1/-1;"><span>Total Amount</span><strong style="font-size:1.25rem;color:var(--gold-dark);">${U.currency(o.amount)}</strong></div>
                 </div>
 
+                <!-- STATE 1: SELF-CANCEL ALLOWED; STATE 2+: CALL TO CANCEL -->
+                ${statusLower === "placed" ? `
+                  <div class="card-soft" style="margin-bottom:16px;">
+                    <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+                      Your order is in <strong>State 1 (Placed)</strong>. You can cancel it directly before it enters processing.
+                    </p>
+                    <button type="button" id="cancel-order-btn" class="btn btn-danger btn-block">Cancel Order</button>
+                  </div>
+                ` : (normalizedStep === "processing" || statusLower === "shipped") ? `
+                  <div class="alert-box-warn">
+                    <div style="margin-bottom:8px;">
+                      Self-cancellation is closed because your order has moved to <strong>${U.esc(o.status)}</strong>. Call Customer Care to request cancellation.
+                    </div>
+                    <a href="tel:${U.esc(supportTel)}" class="btn btn-dark btn-sm">Call Customer Care (${U.esc(supportTel)})</a>
+                  </div>
+                ` : ""}
+
+                <!-- POST-DELIVERY ONLY: REVIEW & WHATSAPP-STYLE CUSTOMER CARE COMPLAINT CHAT -->
                 ${statusLower === "delivered" ? `
                   <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
                   ${hasReview ? `
-                    <div class="card-soft">
+                    <div class="card-soft" style="margin-bottom:16px;">
                       <div class="eyebrow">Submitted Review</div>
                       <div style="color:var(--gold-dark);font-weight:700;margin:4px 0;">
                         ${"★".repeat(Number(o.review.rating))}${"☆".repeat(5 - Number(o.review.rating))} (${U.esc(o.review.rating)}/5)
@@ -3209,8 +3825,8 @@
                       <p style="font-size:0.92rem;">${U.esc(o.review.comment)}</p>
                     </div>
                   ` : `
-                    <button type="button" id="open-review-btn" class="btn btn-gold btn-block">Leave a Review</button>
-                    <form id="review-form" style="display:none;margin-top:12px;">
+                    <button type="button" id="open-review-btn" class="btn btn-gold btn-block" style="margin-bottom:12px;">Leave a Review</button>
+                    <form id="review-form" style="display:none;margin-bottom:16px;">
                       <div class="form-group">
                         <label>Rating</label>
                         <div class="star-row">
@@ -3219,24 +3835,67 @@
                       </div>
                       <div class="form-group">
                         <label for="review-comment">Comment</label>
-                        <textarea id="review-comment" required placeholder="Write your review..."></textarea>
+                        <textarea id="review-comment" required placeholder="Share your product review..."></textarea>
                       </div>
                       <button type="submit" id="review-submit-btn" class="btn btn-dark btn-block">Submit Review</button>
                     </form>
                   `}
-                ` : ""}
+
+                  <div class="wa-chat-box">
+                    <div class="wa-chat-header">
+                      <div>
+                        <strong style="display:block;font-size:0.95rem;">Customer Care Support</strong>
+                        <span style="font-size:0.74rem;opacity:0.86;">Post-Delivery Complaint &amp; Help Desk</span>
+                      </div>
+                      <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFFFFF;">Live</span>
+                    </div>
+                    <div id="wa-chat-body" class="wa-chat-body">
+                      <div style="text-align:center;font-size:0.8rem;color:var(--text-muted);">Loading messages...</div>
+                    </div>
+                    <form id="wa-chat-form" class="wa-chat-form">
+                      <input type="text" id="wa-msg-input" required maxlength="1000" placeholder="Type your complaint or message..." />
+                      <button type="submit" id="wa-send-btn" class="btn btn-wa btn-sm">Send</button>
+                    </form>
+                  </div>
+                ` : `
+                  <div class="card-soft" style="margin-top:14px;font-size:0.84rem;color:var(--text-muted);">
+                    Customer Care complaint messaging &amp; reviews unlock after the order is marked <strong>Delivered</strong>.
+                  </div>
+                `}
               </div>
             </div>
           `;
 
+          // Cancel order in State 1 (placed)
+          const cancelBtn = document.getElementById("cancel-order-btn");
+          if (cancelBtn) {
+            cancelBtn.addEventListener("click", async () => {
+              if (!confirm("Are you sure you want to cancel this order?")) return;
+              cancelBtn.disabled = true;
+              UI.showSpinner();
+              try {
+                await updateDoc(orderRef, {
+                  status: "cancelled",
+                  cancelledAtMs: Date.now(),
+                  updatedAt: serverTimestamp()
+                });
+                UI.success("Order cancelled successfully.");
+                Router.render();
+              } catch (err) {
+                UI.error(U.friendlyError(err));
+                cancelBtn.disabled = false;
+              } finally {
+                UI.hideSpinner();
+              }
+            });
+          }
+
+          // Delivered order Review
           const openBtn = document.getElementById("open-review-btn");
           const reviewForm = document.getElementById("review-form");
           if (openBtn && reviewForm) {
             let rating = 5;
-            openBtn.addEventListener("click", () => {
-              openBtn.style.display = "none";
-              reviewForm.style.display = "block";
-            });
+            openBtn.addEventListener("click", () => { openBtn.style.display = "none"; reviewForm.style.display = "block"; });
             reviewForm.querySelectorAll(".star-btn").forEach(btn => {
               btn.addEventListener("click", () => {
                 rating = Number(btn.dataset.val);
@@ -3247,14 +3906,12 @@
             reviewForm.addEventListener("submit", async (e) => {
               e.preventDefault();
               const comment = document.getElementById("review-comment").value.trim();
-              if (!comment) { UI.error("Please enter a comment."); return; }
+              if (!comment) { UI.error("Enter a comment."); return; }
               const subBtn = document.getElementById("review-submit-btn");
               subBtn.disabled = true;
               UI.showSpinner();
               try {
-                await updateDoc(orderRef, {
-                  review: { rating, comment, createdAtMs: Date.now() }
-                });
+                await updateDoc(orderRef, { review: { rating, comment, createdAtMs: Date.now() } });
                 UI.success("Review submitted successfully.");
                 Router.render();
               } catch (err) {
@@ -3262,6 +3919,69 @@
                 subBtn.disabled = false;
               } finally {
                 UI.hideSpinner();
+              }
+            });
+          }
+
+          // Delivered order WhatsApp-style Complaint Chat
+          if (statusLower === "delivered") {
+            const msgCol = collection(db, "users", State.user.uid, "orders", orderDocId, "messages");
+            const chatBody = document.getElementById("wa-chat-body");
+            const unsubChat = onSnapshot(msgCol, snap => {
+              if (token !== State.renderToken) return;
+              const msgs = snap.docs
+                .map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+
+              if (!msgs.length) {
+                chatBody.innerHTML = `<div style="text-align:center;font-size:0.82rem;color:var(--text-muted);padding:16px;">No complaints yet. Send a message if you need support with this delivered order.</div>`;
+                return;
+              }
+              chatBody.innerHTML = msgs.map(m => {
+                const isCust = m.senderRole === "customer";
+                return `
+                  <div class="wa-bubble ${isCust ? "out" : "in"}">
+                    <div>${U.esc(m.text)}</div>
+                    <div class="wa-meta">
+                      <span>${U.esc(isCust ? "You" : "Customer Care")}</span>
+                      <span>${U.esc(m.time || "")}</span>
+                    </div>
+                  </div>
+                `;
+              }).join("");
+              chatBody.scrollTop = chatBody.scrollHeight;
+            }, err => UI.error(U.friendlyError(err)));
+            State.unsubs.push(unsubChat);
+
+            const chatForm = document.getElementById("wa-chat-form");
+            chatForm.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const input = document.getElementById("wa-msg-input");
+              const sendBtn = document.getElementById("wa-send-btn");
+              const text = input.value.trim();
+              if (!text) return;
+              sendBtn.disabled = true;
+              try {
+                const { date, time } = U.nowFormatted();
+                await addDoc(msgCol, {
+                  senderRole: "customer",
+                  senderName: State.profile.name,
+                  customerUid: State.user.uid,
+                  customerName: State.profile.name,
+                  orderDocId,
+                  orderId: o.orderId || orderDocId,
+                  productName: o.productName || "",
+                  text,
+                  date,
+                  time,
+                  createdAtMs: Date.now(),
+                  createdAt: serverTimestamp()
+                });
+                input.value = "";
+              } catch (err) {
+                UI.error(U.friendlyError(err));
+              } finally {
+                sendBtn.disabled = false;
               }
             });
           }
@@ -3288,12 +4008,13 @@
           </div>
 
           <div class="card">
-            <h2 class="section-title">Quick Actions &amp; Legacy Maintenance</h2>
+            <h2 class="section-title">Quick Enterprise Controls</h2>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <a href="#/admin-users" class="btn btn-outline">Manage Users</a>
               <a href="#/admin-products" class="btn btn-gold">Manage Products</a>
-              <a href="#/admin-orders" class="btn btn-dark">Manage Orders</a>
-              <button type="button" id="sync-legacy-btn" class="btn btn-outline">Sync Uniqueness Indexes</button>
+              <a href="#/admin-orders" class="btn btn-dark">Manage &amp; Create Orders</a>
+              <a href="#/admin-support" class="btn btn-wa">Customer Care Chat</a>
+              <a href="#/admin-settings" class="btn btn-outline">UPI QR &amp; Store Settings</a>
             </div>
           </div>
         `;
@@ -3325,45 +4046,6 @@
         }, err => UI.error(U.friendlyError(err)));
 
         State.unsubs.push(u1, u2, u3);
-
-        document.getElementById("sync-legacy-btn").addEventListener("click", async () => {
-          UI.showSpinner();
-          try {
-            const usersSnap = await getDocs(collection(db, "users"));
-            let synced = 0;
-            for (const d of usersSnap.docs) {
-              const u = d.data();
-              const normMob = U.normalizeMobile(u.mobile);
-              if (normMob) {
-                const mRef = doc(db, "uniqueMobiles", normMob);
-                if (!(await getDoc(mRef)).exists()) {
-                  await setDoc(mRef, { uid: d.id, updatedAt: serverTimestamp() });
-                  synced++;
-                }
-              }
-              if (u.referralCode) {
-                const rc = String(u.referralCode).toUpperCase();
-                const rRef = doc(db, "referralCodes", rc);
-                if (!(await getDoc(rRef)).exists()) {
-                  await setDoc(rRef, { uid: d.id, code: rc, createdAt: serverTimestamp() });
-                  synced++;
-                }
-              }
-              if (u.userCode) {
-                const ucRef = doc(db, "userCodes", String(u.userCode));
-                if (!(await getDoc(ucRef)).exists()) {
-                  await setDoc(ucRef, { uid: d.id, code: String(u.userCode), createdAt: serverTimestamp() });
-                  synced++;
-                }
-              }
-            }
-            UI.success(`Legacy uniqueness sync completed (${synced} records indexed).`);
-          } catch (err) {
-            UI.error(U.friendlyError(err));
-          } finally {
-            UI.hideSpinner();
-          }
-        });
       },
 
       async adminUsers(el, token) {
@@ -3397,7 +4079,7 @@
               <tr>
                 <td>
                   <strong>${U.esc(u.name)}</strong>
-                  <div style="font-size:0.74rem;color:var(--text-muted);">${U.esc(u.userCode || "-")} · ${U.esc(u.role || "user")}</div>
+                  <div style="font-size:0.74rem;color:var(--text-muted);">${U.esc(u.userCode || "NO-CODE")} · ${U.esc(u.role || "user")}</div>
                 </td>
                 <td>${U.esc(u.email)}</td>
                 <td>${U.esc(u.mobile)}</td>
@@ -3431,11 +4113,7 @@
           const userRef = doc(db, "users", targetUid);
           const snap = await getDoc(userRef);
           if (token !== State.renderToken) return;
-          if (!snap.exists()) {
-            UI.error("User not found.");
-            Router.go("#/admin-users");
-            return;
-          }
+          if (!snap.exists()) { UI.error("User not found."); Router.go("#/admin-users"); return; }
           const u = { id: snap.id, ...snap.data() };
 
           el.innerHTML = `
@@ -3452,15 +4130,15 @@
                     <input type="text" id="au-name" required value="${U.esc(u.name)}" />
                   </div>
                   <div class="form-group">
-                    <label for="au-mobile">Mobile Number</label>
-                    <input type="tel" id="au-mobile" required value="${U.esc(u.mobile)}" />
+                    <label for="au-mobile">Indian Mobile (10 digits starting 6-9)</label>
+                    <input type="tel" id="au-mobile" required maxlength="10" pattern="[6-9][0-9]{9}" value="${U.esc(U.normalizeIndianMobile(u.mobile))}" />
                   </div>
                   <div class="form-group">
                     <label for="au-score">Trust Score</label>
                     <input type="number" id="au-score" required value="${U.esc(u.score ?? 20)}" />
                   </div>
                   <div class="form-group">
-                    <label for="au-role">Role (Enforced by Security Rules)</label>
+                    <label for="au-role">Role</label>
                     <select id="au-role">
                       <option value="user" ${u.role === "user" ? "selected" : ""}>user</option>
                       <option value="admin" ${u.role === "admin" ? "selected" : ""}>admin</option>
@@ -3476,16 +4154,16 @@
                   <span>Current Status</span>
                   <div style="margin-top:4px;"><span class="badge badge-${U.esc(u.status || "active")}">${U.esc(u.status || "active")}</span></div>
                   <div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">
-                    Email: ${U.esc(u.email)} · Code: ${U.esc(u.userCode || "-")}
+                    Email: ${U.esc(u.email)} · Code: ${U.esc(u.userCode || "-")} · Ref: ${U.esc(u.referralCode || "-")}
                   </div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:10px;">
                   <button type="button" id="btn-act-u" class="btn btn-outline">Activate Account</button>
                   <button type="button" id="btn-susp-u" class="btn btn-warning">Suspend (24 Hours)</button>
-                  <button type="button" id="btn-blk-u" class="btn btn-danger">Block Account (Recommended Safe Disable)</button>
+                  <button type="button" id="btn-blk-u" class="btn btn-danger">Block Account</button>
                 </div>
                 <p style="font-size:0.78rem;color:var(--text-muted);margin-top:12px;">
-                  Note: Without a backend Admin SDK, Firebase Authentication login credentials cannot be deleted from the browser. Blocking prevents all Firestore access and blocks sign-in immediately.
+                  Blocking immediately locks all Firestore reads/writes and blocks sign-in for this user.
                 </p>
               </div>
             </div>
@@ -3494,31 +4172,33 @@
           document.getElementById("admin-edit-user-form").addEventListener("submit", async (e) => {
             e.preventDefault();
             const name = document.getElementById("au-name").value.trim();
-            const newMobile = U.normalizeMobile(document.getElementById("au-mobile").value);
+            const newMobile = U.normalizeIndianMobile(document.getElementById("au-mobile").value);
             const score = Number(document.getElementById("au-score").value);
             const role = document.getElementById("au-role").value;
 
-            if (!U.isValidMobile(newMobile)) {
-              UI.error("Mobile must be 10-15 digits.");
+            if (!U.isValidIndianMobile(newMobile)) {
+              UI.error("Indian mobile must be 10 digits starting with 6, 7, 8, or 9.");
               return;
             }
             UI.showSpinner();
             try {
-              const oldNorm = U.normalizeMobile(u.mobile);
+              const oldNorm = U.normalizeIndianMobile(u.mobile);
               await runTransaction(db, async (tx) => {
                 const newMobRef = doc(db, "uniqueMobiles", newMobile);
                 const newMobSnap = await tx.get(newMobRef);
                 if (newMobSnap.exists() && newMobSnap.data().uid !== targetUid) {
                   throw new Error("Mobile number is already assigned to another user.");
                 }
-                if (oldNorm && oldNorm !== newMobile) {
+                if (oldNorm && oldNorm !== newMobile && U.isValidIndianMobile(oldNorm)) {
                   const oldRef = doc(db, "uniqueMobiles", oldNorm);
                   const oldSnap = await tx.get(oldRef);
                   if (oldSnap.exists() && oldSnap.data().uid === targetUid) {
-                    tx.delete(oldRef);
+                    const rem = (oldSnap.data().conflictUids || []).filter(c => c !== targetUid);
+                    if (rem.length) tx.set(oldRef, { uid: rem[0], conflictUids: rem.slice(1), updatedAt: serverTimestamp() });
+                    else tx.delete(oldRef);
                   }
                 }
-                tx.set(newMobRef, { uid: targetUid, updatedAt: serverTimestamp() });
+                tx.set(newMobRef, { uid: targetUid, conflictUids: [], updatedAt: serverTimestamp() });
                 tx.update(userRef, { name, mobile: newMobile, score, role, updatedAt: serverTimestamp() });
               });
               UI.success("User updated successfully.");
@@ -3532,32 +4212,23 @@
 
           document.getElementById("btn-act-u").addEventListener("click", async () => {
             UI.showSpinner();
-            try {
-              await updateDoc(userRef, { status: "active", suspendedUntil: null });
-              UI.success("User activated.");
-              Router.render();
-            } catch (err) { UI.error(U.friendlyError(err)); }
+            try { await updateDoc(userRef, { status: "active", suspendedUntil: null }); UI.success("User activated."); Router.render(); }
+            catch (err) { UI.error(U.friendlyError(err)); }
             finally { UI.hideSpinner(); }
           });
 
           document.getElementById("btn-susp-u").addEventListener("click", async () => {
             UI.showSpinner();
-            try {
-              await updateDoc(userRef, { status: "suspended", suspendedUntil: Date.now() + 86400000 });
-              UI.success("User suspended for 24 hours.");
-              Router.render();
-            } catch (err) { UI.error(U.friendlyError(err)); }
+            try { await updateDoc(userRef, { status: "suspended", suspendedUntil: Date.now() + 86400000 }); UI.success("User suspended for 24h."); Router.render(); }
+            catch (err) { UI.error(U.friendlyError(err)); }
             finally { UI.hideSpinner(); }
           });
 
           document.getElementById("btn-blk-u").addEventListener("click", async () => {
             if (!confirm(`Block ${u.name}?`)) return;
             UI.showSpinner();
-            try {
-              await updateDoc(userRef, { status: "blocked" });
-              UI.success("User blocked.");
-              Router.render();
-            } catch (err) { UI.error(U.friendlyError(err)); }
+            try { await updateDoc(userRef, { status: "blocked" }); UI.success("User blocked."); Router.render(); }
+            catch (err) { UI.error(U.friendlyError(err)); }
             finally { UI.hideSpinner(); }
           });
         } catch (err) {
@@ -3624,9 +4295,7 @@
               </div>
               <div class="table-wrap">
                 <table>
-                  <thead>
-                    <tr><th>Image</th><th>Code</th><th>Name</th><th>Price</th><th>Actions</th></tr>
-                  </thead>
+                  <thead><tr><th>Image</th><th>Code</th><th>Name</th><th>Price</th><th>Actions</th></tr></thead>
                   <tbody id="ap-tbody"></tbody>
                 </table>
               </div>
@@ -3657,25 +4326,16 @@
               const i = img.dataset.idx;
               const st = document.getElementById(`pv-st-${i}`);
               img.addEventListener("load", () => {
-                if (!img.dataset.fallbackApplied && st) {
-                  st.textContent = "Loaded ✓";
-                  st.className = "img-status ok";
-                }
+                if (!img.dataset.fallbackApplied && st) { st.textContent = "Loaded ✓"; st.className = "img-status ok"; }
               });
               img.addEventListener("error", () => {
                 handleImgFallback(img);
-                if (st) {
-                  st.textContent = "Broken URL (fallback shown)";
-                  st.className = "img-status bad";
-                }
+                if (st) { st.textContent = "Broken URL (fallback)"; st.className = "img-status bad"; }
               });
             });
 
             previewBox.querySelectorAll(".pv-remove").forEach(btn => {
-              btn.addEventListener("click", () => {
-                workingImages.splice(Number(btn.dataset.idx), 1);
-                renderPreviews();
-              });
+              btn.addEventListener("click", () => { workingImages.splice(Number(btn.dataset.idx), 1); renderPreviews(); });
             });
 
             previewBox.querySelectorAll(".pv-replace").forEach(btn => {
@@ -3696,17 +4356,10 @@
           document.getElementById("ap-add-img-btn").addEventListener("click", () => {
             const raw = document.getElementById("ap-img-input").value.trim();
             if (!raw) return;
-            const candidates = raw.split(",").map(s => s.trim()).filter(Boolean);
-            for (const c of candidates) {
-              if (workingImages.length >= 5) {
-                UI.error("Maximum 5 images allowed per product.");
-                break;
-              }
+            for (const c of raw.split(",").map(s => s.trim()).filter(Boolean)) {
+              if (workingImages.length >= 5) { UI.error("Max 5 images allowed."); break; }
               const safe = U.safeUrl(c);
-              if (!safe) {
-                UI.error(`Invalid URL (HTTPS required): ${c}`);
-                continue;
-              }
+              if (!safe) { UI.error(`Invalid HTTPS URL: ${c}`); continue; }
               workingImages.push(safe);
             }
             document.getElementById("ap-img-input").value = "";
@@ -3755,15 +4408,9 @@
               btn.addEventListener("click", async () => {
                 if (!confirm("Delete this product permanently?")) return;
                 UI.showSpinner();
-                try {
-                  await deleteDoc(doc(db, "products", btn.dataset.id));
-                  UI.success("Product deleted.");
-                  Router.render();
-                } catch (err) {
-                  UI.error(U.friendlyError(err));
-                } finally {
-                  UI.hideSpinner();
-                }
+                try { await deleteDoc(doc(db, "products", btn.dataset.id)); UI.success("Product deleted."); Router.render(); }
+                catch (err) { UI.error(U.friendlyError(err)); }
+                finally { UI.hideSpinner(); }
               });
             });
           };
@@ -3796,10 +4443,7 @@
               UI.error("Product must have between 1 and 5 valid HTTPS images.");
               return;
             }
-            if (!(price > 0)) {
-              UI.error("Price must be greater than zero.");
-              return;
-            }
+            if (!(price > 0)) { UI.error("Price must be greater than zero."); return; }
 
             const subBtn = document.getElementById("ap-submit-btn");
             subBtn.disabled = true;
@@ -3807,29 +4451,11 @@
             try {
               const nowMs = Date.now();
               if (editId) {
-                await updateDoc(doc(db, "products", editId), {
-                  code,
-                  name,
-                  price,
-                  description,
-                  images: workingImages,
-                  updatedAtMs: nowMs,
-                  updatedAt: serverTimestamp()
-                });
-                UI.success("Product updated successfully.");
+                await updateDoc(doc(db, "products", editId), { code, name, price, description, images: workingImages, updatedAtMs: nowMs, updatedAt: serverTimestamp() });
+                UI.success("Product updated.");
               } else {
-                await addDoc(collection(db, "products"), {
-                  code,
-                  name,
-                  price,
-                  description,
-                  images: workingImages,
-                  createdAtMs: nowMs,
-                  updatedAtMs: nowMs,
-                  createdAt: serverTimestamp(),
-                  updatedAt: serverTimestamp()
-                });
-                UI.success("Product added successfully.");
+                await addDoc(collection(db, "products"), { code, name, price, description, images: workingImages, createdAtMs: nowMs, updatedAtMs: nowMs, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+                UI.success("Product added.");
               }
               Router.render();
             } catch (err) {
@@ -3910,8 +4536,11 @@
                     <select id="mo-payment" required>
                       <option value="COD">COD</option>
                       <option value="UPI">UPI</option>
-                      <option value="Online">Online</option>
                     </select>
+                  </div>
+                  <div class="form-group full" id="mo-utr-group" style="display:none;">
+                    <label for="mo-utr">Manual UPI Reference / UTR</label>
+                    <input type="text" id="mo-utr" placeholder="Optional UTR for manual UPI entry" />
                   </div>
                 </div>
                 <button type="submit" id="mo-submit-btn" class="btn btn-gold">Create Order</button>
@@ -3921,18 +4550,22 @@
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
                 <h2 class="section-title" style="margin-bottom:0;">All Orders (${orders.length})</h2>
-                <input type="text" id="ao-search" placeholder="Filter by Order ID or Customer..." style="max-width:260px;" />
+                <input type="text" id="ao-search" placeholder="Filter by Order ID, Customer, UTR..." style="max-width:280px;" />
               </div>
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th></tr>
+                    <tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount &amp; Payment</th><th>Payment Check</th><th>4-State Status</th></tr>
                   </thead>
                   <tbody id="ao-tbody"></tbody>
                 </table>
               </div>
             </div>
           `;
+
+          const moPay = document.getElementById("mo-payment");
+          const moUtrGrp = document.getElementById("mo-utr-group");
+          moPay.addEventListener("change", () => { moUtrGrp.style.display = moPay.value === "UPI" ? "block" : "none"; });
 
           const userFilter = document.getElementById("mo-user-filter");
           const userSelect = document.getElementById("mo-user");
@@ -3966,20 +4599,18 @@
             const targetUid = userSelect.value;
             const targetProdId = prodSelect.value;
             const qty = Math.max(1, Math.min(50, parseInt(qtyInput.value, 10) || 1));
-            const payment = document.getElementById("mo-payment").value;
+            const payment = moPay.value;
+            const upiRef = (document.getElementById("mo-utr").value || "").trim();
 
             const targetUser = userMap.get(targetUid);
-            if (!targetUser || !targetProdId) {
-              UI.error("Select both a valid customer and product.");
-              return;
-            }
+            if (!targetUser || !targetProdId) { UI.error("Select customer and product."); return; }
 
             const btn = document.getElementById("mo-submit-btn");
             btn.disabled = true;
             UI.showSpinner();
             try {
               const pSnap = await getDoc(doc(db, "products", targetProdId));
-              if (!pSnap.exists()) throw new Error("Selected product no longer exists.");
+              if (!pSnap.exists()) throw new Error("Product no longer exists.");
               const prod = pSnap.data();
               const authoritativeAmount = U.roundMoney((Number(prod.price) || 0) * qty);
               const { date, time } = U.nowFormatted();
@@ -3993,6 +4624,8 @@
                 qty,
                 amount: authoritativeAmount,
                 payment,
+                paymentStatus: payment === "UPI" ? "verified" : "cod",
+                upiRef,
                 status: "placed",
                 date,
                 time,
@@ -4020,6 +4653,8 @@
               const cur = (o.status || "placed").toLowerCase();
               const allowedNext = ORDER_TRANSITIONS[cur] || [];
               const options = [cur, ...allowedNext];
+              const pStatus = o.paymentStatus || (o.payment === "UPI" ? "pending" : "cod");
+
               return `
                 <tr>
                   <td>
@@ -4028,7 +4663,19 @@
                   </td>
                   <td>${U.esc(o.ownerName)}</td>
                   <td>${U.esc(o.productName)} (x${U.esc(o.qty || 1)})</td>
-                  <td><strong>${U.currency(o.amount)}</strong></td>
+                  <td>
+                    <strong>${U.currency(o.amount)}</strong>
+                    <div style="font-size:0.74rem;color:var(--text-muted);">${U.esc(o.payment || "COD")}${o.upiRef ? ` · UTR: ${U.esc(o.upiRef)}` : ""}</div>
+                  </td>
+                  <td>
+                    ${o.payment === "UPI" ? `
+                      <select class="ao-pay-sel" data-doc-path="${U.esc(o.ref.path)}" style="padding:5px 8px;min-width:110px;">
+                        <option value="pending" ${pStatus === "pending" ? "selected" : ""}>pending</option>
+                        <option value="verified" ${pStatus === "verified" ? "selected" : ""}>verified</option>
+                        <option value="failed" ${pStatus === "failed" ? "selected" : ""}>failed</option>
+                      </select>
+                    ` : `<span class="badge badge-gold">COD</span>`}
+                  </td>
                   <td>
                     <select class="ao-status-sel" data-doc-path="${U.esc(o.ref.path)}" data-cur="${U.esc(cur)}" ${allowedNext.length === 0 ? "disabled" : ""} style="padding:6px 10px;min-width:136px;">
                       ${options.map(st => `<option value="${U.esc(st)}" ${st === cur ? "selected" : ""}>${U.esc(st)}</option>`).join("")}
@@ -4036,7 +4683,21 @@
                   </td>
                 </tr>
               `;
-            }).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No orders found.</td></tr>`;
+            }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No orders found.</td></tr>`;
+
+            tbody.querySelectorAll(".ao-pay-sel").forEach(sel => {
+              sel.addEventListener("change", async () => {
+                UI.showSpinner();
+                try {
+                  await updateDoc(doc(db, sel.dataset.docPath), { paymentStatus: sel.value, updatedAt: serverTimestamp() });
+                  UI.success(`Payment status set to ${sel.value}.`);
+                } catch (err) {
+                  UI.error(U.friendlyError(err));
+                } finally {
+                  UI.hideSpinner();
+                }
+              });
+            });
 
             tbody.querySelectorAll(".ao-status-sel").forEach(sel => {
               sel.addEventListener("change", async () => {
@@ -4065,6 +4726,7 @@
             renderOrdersTable(orders.filter(o =>
               (o.orderId || "").toLowerCase().includes(q) ||
               (o.ownerName || "").toLowerCase().includes(q) ||
+              (o.upiRef || "").toLowerCase().includes(q) ||
               (o.productName || "").toLowerCase().includes(q)
             ));
           });
@@ -4073,13 +4735,146 @@
         } finally {
           UI.hideSpinner();
         }
-      }
-    };
+      },
 
-    if (!window.location.hash) {
-      window.location.hash = "#/home";
-    }
-  </script>
-</body>
-</html>
+      async adminSupport(el, token) {
+        UI.showSpinner();
+        try {
+          const snap = await getDocs(collectionGroup(db, "messages"));
+          if (token !== State.renderToken) return;
 
+          // Group messages by order document path (users/{uid}/orders/{orderDocId})
+          const threadMap = new Map();
+          snap.docs.forEach(d => {
+            const m = { id: d.id, ...d.data() };
+            const orderRef = d.ref.parent?.parent;
+            if (!orderRef) return;
+            const key = orderRef.path;
+            if (!threadMap.has(key)) {
+              threadMap.set(key, {
+                orderPath: key,
+                orderId: m.orderId || orderRef.id,
+                customerName: m.customerName || "Customer",
+                productName: m.productName || "",
+                messages: []
+              });
+            }
+            threadMap.get(key).messages.push(m);
+          });
+
+          const threads = Array.from(threadMap.values()).map(t => {
+            t.messages.sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0));
+            t.lastAt = t.messages[t.messages.length - 1]?.createdAtMs || 0;
+            return t;
+          }).sort((a, b) => b.lastAt - a.lastAt);
+
+          el.innerHTML = `
+            ${adminHeaderHtml("support")}
+            <div class="card">
+              <h2 class="section-title">Post-Delivery Customer Care Complaints (${threads.length})</h2>
+              ${threads.length ? `
+                <div style="display:flex;flex-direction:column;gap:18px;">
+                  ${threads.map((t, idx) => `
+                    <div class="wa-chat-box" style="margin-top:0;">
+                      <div class="wa-chat-header">
+                        <div>
+                          <strong>${U.esc(t.customerName)} · ${U.esc(t.orderId)}</strong>
+                          <div style="font-size:0.75rem;opacity:0.86;">${U.esc(t.productName)}</div>
+                        </div>
+                        <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFFFFF;">${t.messages.length} msgs</span>
+                      </div>
+                      <div class="wa-chat-body" id="admin-chat-body-${idx}">
+                        ${t.messages.map(m => {
+                          const isAdminMsg = m.senderRole === "admin";
+                          return `
+                            <div class="wa-bubble ${isAdminMsg ? "out" : "in"}">
+                              <div>${U.esc(m.text)}</div>
+                              <div class="wa-meta">
+                                <span>${U.esc(isAdminMsg ? "Customer Care (You)" : m.senderName || "Customer")}</span>
+                                <span>${U.esc(m.date || "")} ${U.esc(m.time || "")}</span>
+                              </div>
+                            </div>
+                          `;
+                        }).join("")}
+                      </div>
+                      <form class="wa-chat-form admin-reply-form" data-order-path="${U.esc(t.orderPath)}" data-order-id="${U.esc(t.orderId)}" data-cust-name="${U.esc(t.customerName)}" data-prod-name="${U.esc(t.productName)}">
+                        <input type="text" required maxlength="1000" placeholder="Reply to ${U.esc(t.customerName)} as Customer Care..." />
+                        <button type="submit" class="btn btn-wa btn-sm">Reply</button>
+                      </form>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : `<div class="empty-state">No post-delivery complaint messages yet.</div>`}
+            </div>
+          `;
+
+          el.querySelectorAll(".admin-reply-form").forEach(form => {
+            form.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const input = form.querySelector("input");
+              const btn = form.querySelector("button");
+              const text = input.value.trim();
+              if (!text) return;
+              btn.disabled = true;
+              try {
+                const { date, time } = U.nowFormatted();
+                await addDoc(collection(db, form.dataset.orderPath, "messages"), {
+                  senderRole: "admin",
+                  senderName: "Customer Care",
+                  customerName: form.dataset.custName,
+                  orderId: form.dataset.orderId,
+                  productName: form.dataset.prodName,
+                  text,
+                  date,
+                  time,
+                  createdAtMs: Date.now(),
+                  createdAt: serverTimestamp()
+                });
+                UI.success("Reply sent.");
+                Router.render();
+              } catch (err) {
+                UI.error(U.friendlyError(err));
+                btn.disabled = false;
+              }
+            });
+          });
+        } catch (err) {
+          UI.error(U.friendlyError(err));
+        } finally {
+          UI.hideSpinner();
+        }
+      },
+
+      async adminSettings(el, token) {
+        UI.showSpinner();
+        try {
+          await loadStoreSettings();
+          if (token !== State.renderToken) return;
+          const s = State.storeSettings;
+          const previewUri = U.isValidUpiId(s.upiId)
+            ? U.buildUpiUri({ upiId: s.upiId, upiName: s.upiName, amount: 499, note: "Test Preview" })
+            : "";
+
+          el.innerHTML = `
+            ${adminHeaderHtml("settings")}
+            <div class="form-grid">
+              <div class="card">
+                <h2 class="section-title">UPI Payment &amp; Support Settings</h2>
+                <form id="admin-settings-form">
+                  <div class="form-group">
+                    <label for="st-upi-id">Merchant UPI ID (for Checkout QR Generation)</label>
+                    <input type="text" id="st-upi-id" required value="${U.esc(s.upiId)}" placeholder="merchant@okicici" />
+                    <span class="field-hint">Customers will scan QR codes dynamically generated from this UPI ID.</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-upi-name">Merchant / Payee Display Name</label>
+                    <input type="text" id="st-upi-name" required value="${U.esc(s.upiName || "Pawan Retail Limited")}" />
+                  </div>
+                  <div class="form-group">
+                    <label for="st-phone">Customer Care Phone (Shown in State 2+ Orders)</label>
+                    <input type="tel" id="st-phone" required value="${U.esc(s.supportPhone || "+919876543210")}" />
+                  </div>
+                  <div class="form-group">
+                    <label for="st-hours">Support Hours</label>
+                    <input type="text" id="st-hours" value="${U.esc(s.supportHours || "10:00 AM - 7:00 PM IST")}" />
+                  </div>
