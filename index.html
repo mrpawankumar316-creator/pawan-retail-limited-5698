@@ -2,85 +2,83 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141413" />
-  <title>Pawan Retail Limited (PRL) — Mobile App</title>
+  <title>Pawan Retail Limited (PRL)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#F4F3EF;--surface:#FFF;--s2:#ECEAE2;--ink:#141413;--muted:#575652;--light:#7C7A74;--gold:#B38A45;--gold-d:#8E6B30;--gold-s:#F7F0E0;--bdr:#E2DFD5;--ok:#15803D;--ok-bg:#DCFCE7;--err:#B91C1C;--err-bg:#FEE2E2;--warn:#B45309;--warn-bg:#FEF3C7;--info:#1D4ED8;--info-bg:#DBEAFE;--rad:16px;--rads:10px;--sh:0 4px 16px rgba(20,20,19,.06)}
-    [data-theme="dark"]{--bg:#0D0D0C;--surface:#171715;--s2:#23221F;--ink:#F5F4F0;--muted:#B8B5AC;--light:#8A877E;--gold:#CFA45A;--gold-d:#E2BA72;--gold-s:rgba(207,164,90,.16);--bdr:#2D2C28;--sh:0 4px 16px rgba(0,0,0,.4)}
+    :root{--bg:#F4F3EF;--sf:#FFF;--s2:#ECEAE2;--ink:#141413;--mut:#575652;--lgt:#7C7A74;--gold:#B38A45;--gd:#8E6B30;--gs:#F7F0E0;--bdr:#E2DFD5;--ok:#15803D;--okb:#DCFCE7;--err:#B91C1C;--errb:#FEE2E2;--wrn:#B45309;--wrnb:#FEF3C7;--inf:#1D4ED8;--infb:#DBEAFE;--rad:14px;--rs:10px;--sh:0 2px 12px rgba(20,20,19,.06)}
+    [data-theme="dark"]{--bg:#0E0E0D;--sf:#171715;--s2:#242320;--ink:#F5F4F0;--mut:#B8B5AC;--lgt:#8A877E;--gold:#CFA45A;--gd:#E2BA72;--gs:rgba(207,164,90,.16);--bdr:#2E2D28;--sh:0 2px 12px rgba(0,0,0,.4)}
     *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:14.5px;line-height:1.5;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input,select,textarea{font-family:inherit;font-size:14px}button{cursor:pointer}
-    .app-wrap{width:100%;max-width:540px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px;box-shadow:0 0 40px rgba(0,0,0,.07)}
-    .m-header{position:sticky;top:0;z-index:400;background:var(--surface);border-bottom:1px solid var(--bdr);padding:10px 14px}
-    .m-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input,select,textarea{font-family:inherit;font-size:14px}button{cursor:pointer}.hidden{display:none!important}
+    .app{width:100%;max-width:520px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+    .hdr{position:sticky;top:0;z-index:400;background:var(--sf);border-bottom:1px solid var(--bdr);padding:10px 14px}
+    .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
     .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-    .b-mark{width:32px;height:32px;border-radius:9px;background:#141413;color:var(--gold);border:1.5px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
-    .h-acts{display:flex;align-items:center;gap:6px}
-    .search-row{display:flex;gap:6px;margin-top:8px}
+    .mark{width:32px;height:32px;border-radius:9px;background:#141413;color:var(--gold);border:1.5px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+    .srow{display:flex;gap:6px;margin-top:8px}
     .strip{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 2px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
-    .pill{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--surface);border:1px solid var(--bdr);color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-    .pill.active{background:var(--gold-s);border-color:var(--gold);color:var(--gold-d)}
-    .chip{background:var(--gold);color:#FFF;font-size:10.5px;font-weight:800;min-width:17px;height:17px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+    .pill{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--sf);border:1px solid var(--bdr);color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+    .pill.on{background:var(--gs);border-color:var(--gold);color:var(--gd)}
+    .chip{background:var(--gold);color:#FFF;font-size:10px;font-weight:800;min-width:17px;height:17px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
     main{padding:12px 14px}
-    .card{background:var(--surface);border:1px solid var(--bdr);border-radius:var(--rad);padding:15px;box-shadow:var(--sh);margin-bottom:12px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:var(--rads);font-weight:600;border:1px solid transparent;transition:.15s;white-space:nowrap}
+    .card{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 14px;border-radius:var(--rs);font-weight:600;border:1px solid transparent;transition:.15s;white-space:nowrap}
     .btn:disabled{opacity:.5;cursor:not-allowed}.btn-p{background:var(--gold);color:#FFF}.btn-d{background:#141413;color:#FFF}[data-theme="dark"] .btn-d{background:var(--gold);color:#141413}
-    .btn-o{background:var(--surface);border-color:var(--bdr);color:var(--ink)}.btn-ok{background:var(--ok);color:#FFF}.btn-err{background:var(--err);color:#FFF}.btn-w{background:var(--warn);color:#FFF}
-    .btn-sm{min-height:34px;padding:6px 10px;font-size:12.5px}.btn-blk{width:100%}
-    .fg{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .lbl{font-size:12px;font-weight:700;color:var(--muted)}
-    .inp,.sel,.txt{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--bdr);border-radius:var(--rads);background:var(--surface);color:var(--ink);outline:none}
-    .inp:focus,.sel:focus,.txt:focus{border-color:var(--gold)}.inp[readonly]{background:var(--s2);color:var(--muted);cursor:not-allowed}
-    .txt{min-height:76px;resize:vertical}
-    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .p-card{background:var(--surface);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
-    .p-img{aspect-ratio:1/1;background:var(--s2);position:relative;overflow:hidden}.p-img img{width:100%;height:100%;object-fit:cover}
-    .p-disc{position:absolute;top:8px;left:8px;background:var(--err);color:#FFF;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px}
-    .p-wish{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--bdr);background:var(--surface);color:var(--err);font-size:15px}
-    .p-body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}.p-price{font-size:15.5px;font-weight:800;color:var(--gold-d)}.p-mrp{font-size:11.5px;color:var(--light);text-decoration:line-through;margin-left:4px}
+    .btn-o{background:var(--sf);border-color:var(--bdr);color:var(--ink)}.btn-ok{background:var(--ok);color:#FFF}.btn-err{background:var(--err);color:#FFF}.btn-w{background:var(--wrn);color:#FFF}
+    .btn-sm{min-height:36px;padding:6px 10px;font-size:12.5px}.btn-blk{width:100%}
+    .fg{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.fg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .lbl{font-size:12px;font-weight:700;color:var(--mut)}
+    .inp,.sel,.txt{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--bdr);border-radius:var(--rs);background:var(--sf);color:var(--ink);outline:none}
+    .inp:focus,.sel:focus,.txt:focus{border-color:var(--gold)}.inp[readonly]{background:var(--s2);color:var(--mut)}
+    .txt{min-height:74px;resize:vertical}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pc{background:var(--sf);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+    .pi{aspect-ratio:1/1;background:var(--s2);position:relative;overflow:hidden}.pi img{width:100%;height:100%;object-fit:cover}
+    .pd{position:absolute;top:7px;left:7px;background:var(--err);color:#FFF;font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px}
+    .pw{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--bdr);background:var(--sf);color:var(--err);font-size:15px}
+    .pb{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}.pp{font-size:15px;font-weight:800;color:var(--gd)}.pm{font-size:11px;color:var(--lgt);text-decoration:line-through;margin-left:4px}
     .bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;text-transform:uppercase}
-    .b-ok{background:var(--ok-bg);color:var(--ok)}.b-w{background:var(--warn-bg);color:var(--warn)}.b-e{background:var(--err-bg);color:var(--err)}.b-i{background:var(--info-bg);color:var(--info)}.b-g{background:var(--gold-s);color:var(--gold-d)}
-    .gal-main{aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--bdr);background:var(--s2);margin-bottom:8px}.gal-main img{width:100%;height:100%;object-fit:cover}
-    .thumbs{display:flex;gap:8px;overflow-x:auto}.t-btn{width:56px;height:56px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;flex-shrink:0}.t-btn.active{border-color:var(--gold)}.t-btn img{width:100%;height:100%;object-fit:cover}
-    .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:540px;z-index:500;background:var(--surface);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
-    .bn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);padding:5px 2px;border-radius:8px;position:relative}
-    .bn.active{color:var(--gold-d);background:var(--gold-s)}.bn .chip{position:absolute;top:1px;right:18%}
-    .hero-m{background:linear-gradient(135deg,#141413 0%,#2E2617 100%);color:#FFF;border-radius:18px;padding:18px;margin-bottom:14px;border:1px solid var(--gold)}
-    .skel{background:linear-gradient(90deg,var(--s2) 25%,var(--bdr) 50%,var(--s2) 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:14px;height:170px}@keyframes sk{to{background-position:-200% 0}}
-    #toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 24px);max-width:500px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-    .toast{pointer-events:auto;padding:11px 14px;border-radius:10px;color:#FFF;font-weight:600;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+    .b-ok{background:var(--okb);color:var(--ok)}.b-w{background:var(--wrnb);color:var(--wrn)}.b-e{background:var(--errb);color:var(--err)}.b-i{background:var(--infb);color:var(--inf)}.b-g{background:var(--gs);color:var(--gd)}
+    .gal{aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--bdr);background:var(--s2);margin-bottom:8px}.gal img{width:100%;height:100%;object-fit:cover}
+    .thumbs{display:flex;gap:8px;overflow-x:auto}.tb{width:54px;height:54px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;flex-shrink:0}.tb.on{border-color:var(--gold)}.tb img{width:100%;height:100%;object-fit:cover}
+    .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:500;background:var(--sf);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 2px calc(5px + env(safe-area-inset-bottom))}
+    .bn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mut);padding:5px 2px;border-radius:8px;position:relative}
+    .bn.on{color:var(--gd);background:var(--gs)}.bn .chip{position:absolute;top:1px;right:18%}
+    .hero-m{background:#141413;color:#FFF;border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid var(--gold)}
+    .skel{background:linear-gradient(90deg,var(--s2) 25%,var(--bdr) 50%,var(--s2) 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:14px;height:165px}@keyframes sk{to{background-position:-200% 0}}
+    #splash{position:fixed;inset:0;z-index:9998;background:#141413;color:#FFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+    .spin{width:38px;height:38px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:sp .75s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+    #toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;width:calc(100% - 24px);max-width:480px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+    .toast{pointer-events:auto;padding:11px 14px;border-radius:10px;color:#FFF;font-weight:600;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
     .toast.ok{background:var(--ok)}.toast.err{background:var(--err)}.toast.info{background:var(--gold)}
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.74);z-index:9000;display:flex;align-items:flex-end;justify-content:center;padding:12px}
-    .modal-card{background:var(--surface);border-radius:18px;padding:18px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;border:1px solid var(--bdr)}
-    .m-foot{text-align:center;font-size:12px;color:var(--muted);padding:16px 14px 10px;border-top:1px solid var(--bdr);margin-top:16px}
-    @media print{.m-header,.bnav,.m-foot,.no-print{display:none!important}.app-wrap{max-width:100%;box-shadow:none;padding:0}}
+    .mbg{position:fixed;inset:0;background:rgba(0,0,0,.74);z-index:9000;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+    .mcard{background:var(--sf);border-radius:18px;padding:18px;max-width:500px;width:100%;max-height:88vh;overflow-y:auto;border:1px solid var(--bdr)}
+    .foot{text-align:center;font-size:12px;color:var(--mut);padding:16px 14px 10px;border-top:1px solid var(--bdr);margin-top:14px}
+    .desk-lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:var(--bg)}
+    @media print{.hdr,.bnav,.foot,.no-print,#splash{display:none!important}.app{max-width:100%;padding:0}}
   </style>
 </head>
 <body>
+  <div id="splash"><div class="mark" style="width:54px;height:54px;font-size:18px;">PRL</div><div style="font-weight:800;font-size:18px;letter-spacing:.02em;">PAWAN RETAIL LIMITED</div><div class="spin"></div><div style="font-size:12px;color:#B8B5AC;">Connecting securely...</div></div>
   <div id="toasts" aria-live="polite"></div>
   <div id="modal-root"></div>
-  <div class="app-wrap">
-    <header class="m-header" id="m-header"></header>
-    <div class="strip" id="m-strip"></div>
+  <div id="desk-guard" class="desk-lock hidden"><div class="card" style="max-width:420px;padding:26px;"><div class="mark" style="margin:0 auto 12px;width:48px;height:48px;font-size:16px;">PRL</div><h2 style="margin:0 0 8px;">Mobile-Only Experience</h2><p style="color:var(--mut);margin:0;">PAWAN RETAIL LIMITED (PRL) is built exclusively for Android and iPhone mobile screens. Please open this website on your smartphone or switch to a mobile viewport.</p></div></div>
+  <div class="app" id="app-shell">
+    <header class="hdr" id="hdr"></header>
+    <div class="strip" id="strip"></div>
     <main id="main"><div class="g2"><div class="skel"></div><div class="skel"></div></div></main>
-    <footer class="m-foot" id="m-foot"></footer>
+    <footer class="foot" id="foot"></footer>
     <nav class="bnav" id="bnav"></nav>
   </div>
 
   <script type="module">
     import { initializeApp, getApps, getApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      signOut, sendPasswordResetEmail, sendEmailVerification, updatePassword, EmailAuthProvider, reauthenticateWithCredential
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
-      query, where, runTransaction, serverTimestamp, writeBatch, Timestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where, runTransaction, serverTimestamp, writeBatch, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAZy_JeQH7Ofvqru2DME1EsH59Yh5JtRjs",
@@ -91,266 +89,266 @@
       appId: "1:595261097611:web:88a136d144129b142b368e"
     };
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const auth = getAuth(app), db = getFirestore(app);
 
     const FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#ECEAE2"/><text x="200" y="205" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#B38A45">PAWAN RETAIL</text></svg>');
-    const ORDER_STATES = ["PENDING","PAYMENT_PENDING","CONFIRMED","PROCESSING","PACKED","SHIPPED","OUT_FOR_DELIVERY","DELIVERED","COMPLETED","CANCELLED","RETURN_REQUESTED","RETURN_APPROVED","RETURN_REJECTED","REFUND_PENDING","REFUNDED"];
-    const S = { user:null, profile:null, wallet:null, cart:[], wishlist:[], unread:0, recent:[], theme:"light", settings:null };
+    const ORDER_STATES = ["PENDING","CONFIRMED","PROCESSING","SHIPPED","OUT_FOR_DELIVERY","DELIVERED","COMPLETED","CANCELLED","RETURN_REQUESTED","RETURN_APPROVED","RETURN_REJECTED","REFUNDED"];
+    const S = { user:null, profile:null, wallet:null, cart:[], wishlist:[], unread:0, recent:[], theme:"light", settings:null, pageSize:12 };
 
-    const esc = v => v == null ? "" : String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-    const isHttps = u => typeof u === "string" && /^https:\/\/.+/i.test(u.trim());
-    const safeImg = u => isHttps(u) ? u.trim() : FALLBACK;
-    const money = v => "₹" + (Number(v)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-    const coins = v => (Number(v)||0).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2}) + " PRL";
-    const round2 = n => Math.round((Number(n)+Number.EPSILON)*100)/100;
-    const msOf = ts => !ts ? 0 : (typeof ts.toMillis==="function" ? ts.toMillis() : Number(ts)||0);
-    const fmtDate = ts => { if(!ts)return "—"; const d=ts.toDate?ts.toDate():new Date(ts); return isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); };
+    const esc = v => v==null?"":String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const isHttps = u => typeof u==="string" && /^https:\/\/.+/i.test(u.trim());
+    const safeImg = u => isHttps(u)?u.trim():FALLBACK;
+    const money = v => "₹"+(Number(v)||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const coins = v => (Number(v)||0).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2})+" PRL";
+    const r2 = n => Math.round((Number(n)+Number.EPSILON)*100)/100;
+    const msOf = ts => !ts?0:(typeof ts.toMillis==="function"?ts.toMillis():Number(ts)||0);
+    const fmtDate = ts => { if(!ts)return"—"; const d=ts.toDate?ts.toDate():new Date(ts); return isNaN(d.getTime())?"—":d.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); };
     const genCode = (p,l=6) => { const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let o=""; for(let i=0;i<l;i++) o+=c[Math.floor(Math.random()*c.length)]; return p+o; };
     const genReqId = () => `PRL-TRF-${new Date().getFullYear()}-${String(Math.floor(100000+Math.random()*900000))}`;
 
+    function checkMobileGuard() {
+      const isMobUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const isDesktop = window.innerWidth > 900 && !isMobUA && !("ontouchstart" in window);
+      document.getElementById("desk-guard").classList.toggle("hidden", !isDesktop);
+      document.getElementById("app-shell").classList.toggle("hidden", isDesktop);
+    }
+    window.addEventListener("resize", checkMobileGuard);
+    checkMobileGuard();
+
     function toast(msg, type="info") {
-      const box = document.getElementById("toasts"), el = document.createElement("div");
-      el.className = "toast " + (type==="ok"||type==="err"?type:"info");
-      el.innerHTML = `<span>${esc(msg)}</span><button type="button" style="background:none;border:none;color:#FFF;font-weight:800;">&times;</button>`;
-      box.appendChild(el);
-      const rm = () => el.remove();
-      el.querySelector("button").onclick = rm;
-      setTimeout(rm, 4200);
+      const box=document.getElementById("toasts"), el=document.createElement("div");
+      el.className="toast "+(type==="ok"||type==="err"?type:"info");
+      el.innerHTML=`<span>${esc(msg)}</span><button type="button" style="background:none;border:none;color:#FFF;font-weight:800;">&times;</button>`;
+      box.appendChild(el); const rm=()=>el.remove(); el.querySelector("button").onclick=rm; setTimeout(rm,4200);
     }
     function bdg(st) {
-      const s = String(st||"PENDING").toUpperCase();
-      if(["ACTIVE","DELIVERED","COMPLETED","APPROVED","VERIFIED","REWARDED","LINKED","RELEASED","PAID"].includes(s)) return `<span class="bdg b-ok">${esc(s)}</span>`;
+      const s=String(st||"PENDING").toUpperCase();
+      if(["ACTIVE","DELIVERED","COMPLETED","APPROVED","VERIFIED","REWARDED","LINKED","RELEASED","PAID","RESOLVED"].includes(s)) return `<span class="bdg b-ok">${esc(s)}</span>`;
       if(["REJECTED","CANCELLED","BANNED","SUSPENDED","EXPIRED","RETURN_REJECTED","UNPAID"].includes(s)) return `<span class="bdg b-e">${esc(s)}</span>`;
-      if(["SHIPPED","OUT_FOR_DELIVERY","ACCEPTED","REFUNDED"].includes(s)) return `<span class="bdg b-i">${esc(s)}</span>`;
+      if(["SHIPPED","OUT_FOR_DELIVERY","ACCEPTED","REFUNDED","IN_PROGRESS"].includes(s)) return `<span class="bdg b-i">${esc(s)}</span>`;
       return `<span class="bdg b-w">${esc(s)}</span>`;
     }
-    function openModal(html) {
-      const r = document.getElementById("modal-root");
-      r.innerHTML = `<div class="modal-bg" id="m-bg"><div class="modal-card">${html}<button type="button" class="btn btn-o btn-blk" id="m-cls" style="margin-top:12px;">Close</button></div></div>`;
-      document.getElementById("m-cls").onclick = () => { r.innerHTML=""; };
-      document.getElementById("m-bg").onclick = e => { if(e.target.id==="m-bg") r.innerHTML=""; };
+    function modal(html) {
+      const r=document.getElementById("modal-root");
+      r.innerHTML=`<div class="mbg" id="mb"><div class="mcard">${html}<button type="button" class="btn btn-o btn-blk" id="mc" style="margin-top:12px;">Close</button></div></div>`;
+      document.getElementById("mc").onclick=()=>{ r.innerHTML=""; };
+      document.getElementById("mb").onclick=e=>{ if(e.target.id==="mb") r.innerHTML=""; };
     }
-    async function checkImgUrl(url) {
+    async function checkImg(url) {
       if(!isHttps(url)) return false;
-      return new Promise(res => { const i=new Image(), t=setTimeout(()=>res(false),5000); i.onload=()=>{clearTimeout(t);res(true);}; i.onerror=()=>{clearTimeout(t);res(false);}; i.src=url.trim(); });
+      return new Promise(res=>{ const i=new Image(),t=setTimeout(()=>res(false),5000); i.onload=()=>{clearTimeout(t);res(true);}; i.onerror=()=>{clearTimeout(t);res(false);}; i.src=url.trim(); });
     }
     async function loadSettings() {
       try {
-        const s = await getDoc(doc(db,"settings","store"));
-        S.settings = s.exists() ? s.data() : { upiId:"", qrImageUrl:"", accountName:"Pawan Retail Limited", instructions:"Complete UPI payment & submit UTR.", codEnabled:true, defaultShipping:49, referrerReward:100, newUserReward:25 };
-      } catch(_) { S.settings = { codEnabled:true, defaultShipping:49, referrerReward:100, newUserReward:25 }; }
+        const s=await getDoc(doc(db,"settings","store"));
+        S.settings=s.exists()?s.data():{upiId:"",qrImageUrl:"",accountName:"Pawan Retail Limited",instructions:"Pay via UPI & submit your 12-digit UTR.",codEnabled:true,defaultShipping:49,referrerReward:100,newUserReward:25,referralDays:7};
+      } catch(_) { S.settings={codEnabled:true,defaultShipping:49,referrerReward:100,newUserReward:25,referralDays:7}; }
     }
     async function syncUser(user) {
-      if(!user){ S.user=null; S.profile=null; S.wallet=null; S.cart=[]; S.wishlist=[]; S.unread=0; return; }
-      S.user = user;
-      const [uS,wS,cS,wlS,nS] = await Promise.all([
+      if(!user){ S.user=null;S.profile=null;S.wallet=null;S.cart=[];S.wishlist=[];S.unread=0;return; }
+      S.user=user;
+      const [uS,wS,cS,wlS,nS]=await Promise.all([
         getDoc(doc(db,"users",user.uid)), getDoc(doc(db,"coinWallets",user.uid)),
         getDoc(doc(db,"carts",user.uid)), getDoc(doc(db,"wishlists",user.uid)),
         getDocs(query(collection(db,"notifications"),where("uid","==",user.uid)))
       ]);
-      S.profile = uS.exists() ? uS.data() : null;
-      S.wallet = wS.exists() ? wS.data() : { availableCoins:0, reservedCoins:0, totalSent:0, totalReceived:0, totalReferralCoins:0, status:"ACTIVE" };
-      S.cart = cS.exists()&&Array.isArray(cS.data().items) ? cS.data().items : [];
-      S.wishlist = wlS.exists()&&Array.isArray(wlS.data().productIds) ? wlS.data().productIds : [];
-      S.unread = nS.docs.filter(d=>!d.data().read).length;
+      S.profile=uS.exists()?uS.data():null;
+      S.wallet=wS.exists()?wS.data():{availableCoins:0,reservedCoins:0,totalSent:0,totalReceived:0,totalReferralCoins:0,status:"ACTIVE"};
+      S.cart=cS.exists()&&Array.isArray(cS.data().items)?cS.data().items:[];
+      S.wishlist=wlS.exists()&&Array.isArray(wlS.data().productIds)?wlS.data().productIds:[];
+      S.unread=nS.docs.filter(d=>!d.data().read).length;
       if(S.profile?.theme){ S.theme=S.profile.theme; document.documentElement.setAttribute("data-theme",S.theme); }
     }
     async function saveCart(items) { S.cart=items; if(S.user) await setDoc(doc(db,"carts",S.user.uid),{uid:S.user.uid,items,updatedAt:serverTimestamp()},{merge:true}); }
     async function addToCart(p, qty=1) {
-      if(!S.user){ toast("Sign in to use Cart.","info"); go("#/login"); return; }
+      if(!S.user){ toast("Sign in to add to Cart.","info"); go("#/login"); return; }
       if((Number(p.stock)||0)<qty){ toast("Out of stock.","err"); return; }
       const items=[...S.cart], ex=items.find(i=>i.productId===p.id);
       if(ex) ex.qty+=qty; else items.push({productId:p.id,name:p.name,qty,image:safeImg(p.images&&p.images[0])});
       await saveCart(items); toast(`Added "${p.name}" to cart.`,"ok"); renderChrome();
     }
     async function toggleWish(pid) {
-      if(!S.user){ toast("Sign in to save Wishlist.","info"); go("#/login"); return; }
-      const next = S.wishlist.includes(pid) ? S.wishlist.filter(x=>x!==pid) : [...S.wishlist, pid];
-      await setDoc(doc(db,"wishlists",S.user.uid),{uid:S.user.uid,productIds:next,updatedAt:serverTimestamp()},{merge:true});
-      S.wishlist = next; toast(next.includes(pid)?"Saved to Wishlist.":"Removed.","ok");
+      if(!S.user){ toast("Sign in to use Wishlist.","info"); go("#/login"); return; }
+      const nx=S.wishlist.includes(pid)?S.wishlist.filter(x=>x!==pid):[...S.wishlist,pid];
+      await setDoc(doc(db,"wishlists",S.user.uid),{uid:S.user.uid,productIds:nx,updatedAt:serverTimestamp()},{merge:true});
+      S.wishlist=nx; toast(nx.includes(pid)?"Saved to Wishlist.":"Removed.","ok");
     }
-    async function logAdmin(actionType, userUid, oldValue, newValue, reason) {
-      if(!reason||!reason.trim()) throw new Error("Mandatory audit reason required.");
-      await addDoc(collection(db,"adminLogs"),{ adminUid:S.user.uid, userUid:userUid||null, actionType, oldValue:oldValue??null, newValue:newValue??null, reason:reason.trim(), timestamp:serverTimestamp() });
+    async function logAdmin(action, targetUid, oldValue, newValue, reason) {
+      if(!reason||!reason.trim()) throw new Error("Mandatory audit reason is required.");
+      await addDoc(collection(db,"adminLogs"),{adminUid:S.user.uid,action,targetRecord:targetUid||null,oldValue:oldValue??null,newValue:newValue??null,reason:reason.trim(),timestamp:serverTimestamp()});
     }
     async function genUniquePrlId() {
-      for(let i=0;i<10;i++){
-        const cand = genCode("PRL",6);
-        const idx = await getDoc(doc(db,"prlIdIndex",cand));
-        if(!idx.exists()) return cand;
-      }
+      for(let i=0;i<10;i++){ const c=genCode("PRL",6); if(!(await getDoc(doc(db,"prlIdIndex",c))).exists()) return c; }
       throw new Error("Could not generate unique PRL ID, retry.");
     }
 
     const pCard = p => {
-      const mrp=Number(p.regularPrice)||0, sp=Number(p.sellingPrice)||mrp, disc=mrp>sp?Math.round(((mrp-sp)/mrp)*100):0;
-      return `<article class="p-card"><div class="p-img"><a href="#/product/${encodeURIComponent(p.id)}"><img src="${esc(safeImg(p.images&&p.images[0]))}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${FALLBACK}'"/></a>${disc>0?`<span class="p-disc">${disc}% OFF</span>`:""}<button type="button" class="p-wish" data-id="${esc(p.id)}">${S.wishlist.includes(p.id)?"♥":"♡"}</button></div><div class="p-body"><div style="font-size:10.5px;color:var(--light);">${esc(p.brand||"PRL")}</div><a href="#/product/${encodeURIComponent(p.id)}" style="font-weight:700;font-size:13.5px;line-height:1.25;">${esc(p.name)}</a><div class="p-price">${money(sp)}${mrp>sp?`<span class="p-mrp">${money(mrp)}</span>`:""}</div><button type="button" class="btn btn-p btn-sm btn-blk b-add" data-id="${esc(p.id)}" ${Number(p.stock)<=0?"disabled":""} style="margin-top:auto;">${Number(p.stock)>0?"Add to Cart":"Out of Stock"}</button></div></article>`;
+      const mrp=Number(p.originalPrice??p.regularPrice)||0, sp=Number(p.sellingPrice)||mrp, disc=mrp>sp?Math.round(((mrp-sp)/mrp)*100):0;
+      return `<article class="pc"><div class="pi"><a href="#/product/${encodeURIComponent(p.id)}"><img src="${esc(safeImg(p.images&&p.images[0]))}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${FALLBACK}'"/></a>${disc>0?`<span class="pd">${disc}% OFF</span>`:""}<button type="button" class="pw" data-id="${esc(p.id)}">${S.wishlist.includes(p.id)?"♥":"♡"}</button></div><div class="pb"><div style="font-size:10.5px;color:var(--lgt);">${esc(p.category||"PRL")}</div><a href="#/product/${encodeURIComponent(p.id)}" style="font-weight:700;font-size:13.5px;line-height:1.25;">${esc(p.name)}</a><div class="pp">${money(sp)}${mrp>sp?`<span class="pm">${money(mrp)}</span>`:""}</div><button type="button" class="btn btn-p btn-sm btn-blk ba" data-id="${esc(p.id)}" ${Number(p.stock)<=0?"disabled":""} style="margin-top:auto;">${Number(p.stock)>0?"Add to Cart":"Out of Stock"}</button></div></article>`;
     };
-    const wireCards = (root, list) => {
-      root.querySelectorAll(".b-add").forEach(b=>b.onclick=()=>{ const p=list.find(x=>x.id===b.dataset.id); if(p) addToCart(p,1); });
-      root.querySelectorAll(".p-wish").forEach(b=>b.onclick=async()=>{ await toggleWish(b.dataset.id); b.textContent=S.wishlist.includes(b.dataset.id)?"♥":"♡"; });
+    const wireCards = (r,l) => {
+      r.querySelectorAll(".ba").forEach(b=>b.onclick=()=>{ const p=l.find(x=>x.id===b.dataset.id); if(p) addToCart(p,1); });
+      r.querySelectorAll(".pw").forEach(b=>b.onclick=async()=>{ await toggleWish(b.dataset.id); b.textContent=S.wishlist.includes(b.dataset.id)?"♥":"♡"; });
     };
     const go = h => { if(location.hash===h) render(); else location.hash=h; };
-    const needUser = m => { if(S.user) return true; m.innerHTML=`<div class="card" style="text-align:center;"><h2>Sign In Required</h2><p style="color:var(--muted);">Please login or register.</p><div class="g2"><a href="#/login" class="btn btn-p">Login</a><a href="#/register" class="btn btn-o">Register</a></div></div>`; return false; };
-    const needAdmin = m => { if(S.user&&S.profile&&S.profile.role==="admin") return true; m.innerHTML=`<div class="card" style="text-align:center;"><h2>403 — Admin Only</h2><p style="color:var(--muted);">Administrator role required.</p><a href="#/home" class="btn btn-d">Home</a></div>`; return false; };
+    const needUser = m => { if(S.user) return true; m.innerHTML=`<div class="card" style="text-align:center;"><h2>Login Required</h2><p style="color:var(--mut);">Please sign in to continue.</p><div class="g2"><a href="#/login" class="btn btn-p">Login</a><a href="#/register" class="btn btn-o">Register</a></div></div>`; return false; };
+    const needAdmin = m => { if(S.user&&S.profile&&S.profile.role==="admin") return true; m.innerHTML=`<div class="card" style="text-align:center;"><h2>403 — Admin Access Denied</h2><p style="color:var(--mut);">Verified admin authorization required.</p><a href="#/home" class="btn btn-d">Home</a></div>`; return false; };
 
     function renderChrome() {
-      const h = location.hash || "#/home", adm = S.profile?.role==="admin", cnt = S.cart.reduce((a,i)=>a+(Number(i.qty)||0),0), isAdmRoute = h.startsWith("#/admin");
-      document.getElementById("m-header").innerHTML = `
-        <div class="m-top">
-          <a href="#/home" class="brand"><span class="b-mark">PRL</span><span>Pawan Retail</span></a>
-          <div class="h-acts">
-            <button type="button" id="th-b" class="btn btn-o btn-sm">${S.theme==="dark"?"☀":"🌙"}</button>
-            <a href="#/notifications" class="btn btn-o btn-sm">🔔 ${S.unread?`<span class="chip">${S.unread}</span>`:""}</a>
-            ${adm?`<a href="${isAdmRoute?"#/home":"#/admin"}" class="btn btn-d btn-sm">${isAdmRoute?"Store":"Admin"}</a>`:""}
-          </div>
-        </div>
-        <form class="search-row" id="gsf"><input id="gsq" type="search" class="inp" style="min-height:38px;" placeholder="Search products, SKU, brand..."/><button class="btn btn-p btn-sm">Go</button></form>`;
-      document.getElementById("gsf").onsubmit = e => { e.preventDefault(); go("#/search?q="+encodeURIComponent(document.getElementById("gsq").value.trim())); };
-      document.getElementById("th-b").onclick = async () => { S.theme=S.theme==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",S.theme); if(S.user) try{await updateDoc(doc(db,"users",S.user.uid),{theme:S.theme});}catch(_){} renderChrome(); };
+      const h=location.hash||"#/home", adm=S.profile?.role==="admin", cnt=S.cart.reduce((a,i)=>a+(Number(i.qty)||0),0), isAdm=h.startsWith("#/admin");
+      document.getElementById("hdr").innerHTML = `<div class="hdr-top"><a href="#/home" class="brand"><span class="mark">PRL</span><span>Pawan Retail</span></a><div class="h-acts"><button type="button" id="thb" class="btn btn-o btn-sm">${S.theme==="dark"?"☀":"🌙"}</button><a href="#/notifications" class="btn btn-o btn-sm">🔔 ${S.unread?`<span class="chip">${S.unread}</span>`:""}</a>${adm?`<a href="${isAdm?"#/home":"#/admin"}" class="btn btn-d btn-sm">${isAdm?"Store":"Admin"}</a>`:""}</div></div><form class="srow" id="gsf"><input id="gsq" type="search" class="inp" style="min-height:38px;" placeholder="Search products, SKU..."/><button class="btn btn-p btn-sm">Search</button></form>`;
+      document.getElementById("gsf").onsubmit=e=>{ e.preventDefault(); go("#/search?q="+encodeURIComponent(document.getElementById("gsq").value.trim())); };
+      document.getElementById("thb").onclick=async()=>{ S.theme=S.theme==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",S.theme); if(S.user)try{await updateDoc(doc(db,"users",S.user.uid),{theme:S.theme});}catch(_){} renderChrome(); };
 
-      const stripItems = isAdmRoute && adm
-        ? [["#/admin","Overview"],["#/admin-customers","Users & IDs"],["#/admin-products","Products"],["#/admin-orders","Orders"],["#/admin-payments","Payments"],["#/admin-transfers","Transfers"],["#/admin-referrals","Referrals"],["#/admin-settings","Settings"],["#/admin-logs","Logs"]]
-        : [["#/home","Home"],["#/shop","Shop"],["#/orders","Orders"],["#/wishlist","Wishlist"],["#/send-coins","Send PRL"],["#/received-requests","Incoming"],["#/sent-requests","Sent"],["#/referral","Refer & Earn"],["#/addresses","Addresses"]];
-      document.getElementById("m-strip").innerHTML = stripItems.map(([u,l])=>`<a href="${u}" class="pill ${h===u?"active":""}">${esc(l)}</a>`).join("");
+      const pills = isAdm&&adm
+        ? [["#/admin","Dashboard"],["#/admin-customers","Users & IDs"],["#/admin-products","Products"],["#/admin-orders","Orders"],["#/admin-payments","Payments"],["#/admin-transfers","Transfers"],["#/admin-referrals","Referrals"],["#/admin-notifications","Broadcast"],["#/admin-support","Support"],["#/admin-settings","Settings"],["#/admin-logs","Logs"]]
+        : [["#/home","Home"],["#/categories","Categories"],["#/shop","Shop"],["#/orders","Orders"],["#/wishlist","Wishlist"],["#/send-coins","Send PRL"],["#/received-requests","Incoming"],["#/sent-requests","Sent"],["#/referral","Refer & Earn"],["#/support","Help"]];
+      document.getElementById("strip").innerHTML = pills.map(([u,l])=>`<a href="${u}" class="pill ${h===u?"on":""}">${esc(l)}</a>`).join("");
 
       document.getElementById("bnav").innerHTML = `
-        <a href="#/home" class="bn ${h==="#/home"?"active":""}"><span>🏠</span><span>Home</span></a>
-        <a href="#/shop" class="bn ${h==="#/shop"?"active":""}"><span>🛍️</span><span>Shop</span></a>
-        <a href="#/cart" class="bn ${h==="#/cart"?"active":""}"><span>🛒</span><span>Cart</span><span class="chip">${cnt}</span></a>
-        <a href="#/coin-wallet" class="bn ${h==="#/coin-wallet"?"active":""}"><span>🪙</span><span>Wallet</span></a>
-        <a href="${S.user?"#/profile":"#/login"}" class="bn ${h==="#/profile"||h==="#/login"?"active":""}"><span>👤</span><span>${S.user?"Profile":"Login"}</span></a>`;
+        <a href="#/home" class="bn ${h==="#/home"?"on":""}"><span>🏠</span><span>Home</span></a>
+        <a href="#/shop" class="bn ${h==="#/shop"||h==="#/categories"?"on":""}"><span>🛍️</span><span>Shop</span></a>
+        <a href="#/cart" class="bn ${h==="#/cart"?"on":""}"><span>🛒</span><span>Cart</span><span class="chip">${cnt}</span></a>
+        <a href="#/coin-wallet" class="bn ${h==="#/coin-wallet"?"on":""}"><span>🪙</span><span>Wallet</span></a>
+        <a href="${S.user?"#/profile":"#/login"}" class="bn ${h==="#/profile"||h==="#/login"?"on":""}"><span>👤</span><span>${S.user?"Profile":"Login"}</span></a>`;
 
-      document.getElementById("m-foot").innerHTML = `<strong>PAWAN RETAIL LIMITED (PRL)</strong><div style="margin-top:6px;"><a href="#/about">About</a> &bull; <a href="#/contact">Contact</a> &bull; <a href="#/shipping">Shipping</a> &bull; <a href="#/returns">Returns</a> &bull; <a href="#/privacy">Privacy</a> &bull; <a href="#/terms">Terms</a></div>`;
+      document.getElementById("foot").innerHTML = `<strong>PAWAN RETAIL LIMITED (PRL)</strong><div style="margin-top:6px;"><a href="#/about">About PRL</a> &bull; <a href="#/support">Support</a> &bull; <a href="#/shipping-return">Shipping &amp; Returns</a> &bull; <a href="#/privacy">Privacy</a> &bull; <a href="#/terms">Terms</a></div>`;
     }
 
     const Pages = {
       async home(m) {
-        const [pS, cS, bS, rS] = await Promise.all([getDocs(collection(db,"products")), getDocs(collection(db,"categories")), getDocs(collection(db,"banners")), getDocs(collection(db,"reviews"))]);
-        const prods = pS.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.status!=="INACTIVE"), cats=cS.docs.map(d=>d.data()), bans=bS.docs.map(d=>d.data()).filter(b=>b.active!==false), revs=rS.docs.map(d=>d.data()).slice(0,4);
-        const feat = prods.filter(p=>p.featured).slice(0,4), newest = [...prods].sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt)).slice(0,4), disc = prods.filter(p=>Number(p.regularPrice)>Number(p.sellingPrice)).slice(0,4);
-        m.innerHTML = `<div class="hero-m"><span class="bdg b-g">PAWAN RETAIL LIMITED</span><h1 style="margin:8px 0 6px;font-size:22px;line-height:1.2;">${esc(bans[0]?.title||"Luxury Mobile Commerce & PRL Coin")}</h1><p style="margin:0 0 12px;font-size:13px;color:#D6D0C4;">${esc(bans[0]?.subtitle||"Direct HTTPS products, UPI/COD checkout, referral bonuses & PRL Coin wallet.")}</p><div class="g2"><a href="#/shop" class="btn btn-p btn-sm">Shop Now</a><a href="#/coin-wallet" class="btn btn-o btn-sm" style="color:#141413;">PRL Wallet (${coins(S.wallet?.availableCoins||0)})</a></div></div>
-          ${cats.length?`<div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;">${cats.map(c=>`<a href="#/category?cat=${encodeURIComponent(c.name)}" class="pill">${esc(c.name)}</a>`).join("")}</div>`:""}
-          <h3 style="margin:6px 0 8px;">Featured</h3><div class="g2" style="margin-bottom:16px;">${(feat.length?feat:newest).map(pCard).join("")||'<div class="card">No products yet.</div>'}</div>
-          <h3 style="margin:6px 0 8px;">New Arrivals</h3><div class="g2" style="margin-bottom:16px;">${newest.map(pCard).join("")}</div>
-          ${disc.length?`<h3 style="margin:6px 0 8px;">Special Discounts</h3><div class="g2" style="margin-bottom:16px;">${disc.map(pCard).join("")}</div>`:""}
-          ${S.recent.length?`<h3 style="margin:6px 0 8px;">Recently Viewed</h3><div class="g2" style="margin-bottom:16px;">${S.recent.slice(0,2).map(pCard).join("")}</div>`:""}
-          ${revs.length?`<h3 style="margin:6px 0 8px;">Customer Reviews</h3>${revs.map(r=>`<div class="card"><strong>${esc(r.userName||"Customer")}</strong> <span style="color:var(--gold);">${"★".repeat(r.rating||5)}</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted);">${esc(r.comment)}</p></div>`).join("")}`:""}`;
+        const [pS,cS,bS]=await Promise.all([getDocs(collection(db,"products")),getDocs(collection(db,"categories")),getDocs(collection(db,"banners"))]);
+        const prods=pS.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.status!=="INACTIVE"), cats=cS.docs.map(d=>d.data()), bans=bS.docs.map(d=>d.data()).filter(b=>b.active!==false);
+        const feat=prods.filter(p=>p.featured).slice(0,4), newest=[...prods].sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt)).slice(0,4), disc=prods.filter(p=>(Number(p.originalPrice??p.regularPrice)||0)>Number(p.sellingPrice)).slice(0,4);
+        m.innerHTML = `<div class="hero-m"><span class="bdg b-g">PAWAN RETAIL LIMITED</span><h1 style="margin:8px 0 6px;font-size:21px;line-height:1.2;">${esc(bans[0]?.title||"Mobile Commerce & PRL Coin Wallet")}</h1><p style="margin:0 0 12px;font-size:12.5px;color:#D6D0C4;">${esc(bans[0]?.subtitle||"Direct HTTPS products, UPI/COD checkout, referral bonuses & PRL Coin transfers.")}</p><div class="g2"><a href="#/shop" class="btn btn-p btn-sm">Shop All</a><a href="#/coin-wallet" class="btn btn-o btn-sm" style="color:#141413;">Wallet (${coins(S.wallet?.availableCoins||0)})</a></div></div>
+          ${cats.length?`<div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;">${cats.map(c=>`<a href="#/shop?cat=${encodeURIComponent(c.name)}" class="pill">${esc(c.name)}</a>`).join("")}</div>`:""}
+          <h3 style="margin:6px 0 8px;">Featured Products</h3><div class="g2" style="margin-bottom:14px;">${(feat.length?feat:newest).map(pCard).join("")||'<div class="card">No products yet.</div>'}</div>
+          <h3 style="margin:6px 0 8px;">New Arrivals</h3><div class="g2" style="margin-bottom:14px;">${newest.map(pCard).join("")}</div>
+          ${disc.length?`<h3 style="margin:6px 0 8px;">Special Discounts</h3><div class="g2">${disc.map(pCard).join("")}</div>`:""}`;
         wireCards(m, prods);
       },
 
+      async categories(m) {
+        const snap=await getDocs(collection(db,"categories")), cats=snap.docs.map(d=>({id:d.id,...d.data()}));
+        m.innerHTML = `<h2>Product Categories (${cats.length})</h2><div class="g2">${cats.length?cats.map(c=>`<a href="#/shop?cat=${encodeURIComponent(c.name)}" class="card" style="text-align:center;"><strong>${esc(c.name)}</strong><div style="font-size:12px;color:var(--mut);">View Products &rarr;</div></a>`).join(""):'<div class="card">No categories yet.</div>'}</div>`;
+      },
+
       async shop(m, raw="") {
-        const qp = new URLSearchParams(raw.split("?")[1]||"");
-        const [pS, cS] = await Promise.all([getDocs(collection(db,"products")), getDocs(collection(db,"categories"))]);
-        const prods = pS.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.status!=="INACTIVE"), cats=cS.docs.map(d=>d.data().name);
-        m.innerHTML = `<div class="card"><div class="fg2"><select id="sc" class="sel"><option value="ALL">All Categories</option>${cats.map(c=>`<option value="${esc(c)}" ${qp.get("cat")===c?"selected":""}>${esc(c)}</option>`).join("")}</select><select id="ss" class="sel"><option value="new">Newest</option><option value="low">Price Low-High</option><option value="high">Price High-Low</option></select></div><input id="sq" class="inp" style="margin-top:8px;" value="${esc(qp.get("q")||"")}" placeholder="Filter products..."/></div><div class="g2" id="sl"></div>`;
-        const draw = () => {
+        const qp=new URLSearchParams(raw.split("?")[1]||""), [pS,cS]=await Promise.all([getDocs(collection(db,"products")),getDocs(collection(db,"categories"))]);
+        const prods=pS.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.status!=="INACTIVE"), cats=cS.docs.map(d=>d.data().name);
+        let limit=S.pageSize;
+        m.innerHTML = `<div class="card"><div class="fg2"><select id="sc" class="sel"><option value="ALL">All Categories</option>${cats.map(c=>`<option value="${esc(c)}" ${qp.get("cat")===c?"selected":""}>${esc(c)}</option>`).join("")}</select><select id="ss" class="sel"><option value="new">Newest</option><option value="low">Price Low-High</option><option value="high">Price High-Low</option></select></div><input id="sq" class="inp" style="margin-top:8px;" value="${esc(qp.get("q")||"")}" placeholder="Search products, SKU..."/></div><div class="g2" id="sl"></div><button id="lm" class="btn btn-o btn-blk hidden" style="margin-top:10px;">Load More</button>`;
+        const draw=()=>{
           const q=document.getElementById("sq").value.trim().toLowerCase(), cat=document.getElementById("sc").value, sort=document.getElementById("ss").value;
-          let list = prods.filter(p=>(cat==="ALL"||p.category===cat)&&(!q||`${p.name} ${p.brand} ${p.sku} ${p.description}`.toLowerCase().includes(q)));
+          let list=prods.filter(p=>(cat==="ALL"||p.category===cat)&&(!q||`${p.name} ${p.sku} ${p.description}`.toLowerCase().includes(q)));
           if(sort==="low") list.sort((a,b)=>Number(a.sellingPrice)-Number(b.sellingPrice)); else if(sort==="high") list.sort((a,b)=>Number(b.sellingPrice)-Number(a.sellingPrice)); else list.sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-          const box=document.getElementById("sl"); box.innerHTML=list.length?list.map(pCard).join(""):'<div class="card" style="grid-column:1/-1;text-align:center;">No products match.</div>'; wireCards(box,list);
+          const sliced=list.slice(0,limit), box=document.getElementById("sl");
+          box.innerHTML=sliced.length?sliced.map(pCard).join(""):'<div class="card" style="grid-column:1/-1;text-align:center;">No products found.</div>';
+          document.getElementById("lm").classList.toggle("hidden", list.length<=limit);
+          wireCards(box,sliced);
         };
+        document.getElementById("lm").onclick=()=>{ limit+=S.pageSize; draw(); };
         ["sq","sc","ss"].forEach(i=>document.getElementById(i).addEventListener("input",draw)); draw();
       },
 
       async product(m, id) {
-        const pS = await getDoc(doc(db,"products",id));
-        if(!pS.exists()){ m.innerHTML='<div class="card">Product not found.</div>'; return; }
+        const pS=await getDoc(doc(db,"products",id)); if(!pS.exists()){m.innerHTML='<div class="card">Product not found.</div>';return;}
         const p={id:pS.id,...pS.data()}, imgs=(Array.isArray(p.images)&&p.images.length)?p.images.map(safeImg):[FALLBACK];
         const rS=await getDocs(query(collection(db,"reviews"),where("productId","==",id))), revs=rS.docs.map(d=>d.data()).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        if(!S.recent.find(x=>x.id===p.id)) S.recent.unshift(p);
-        const mrp=Number(p.regularPrice)||0, sp=Number(p.sellingPrice)||mrp;
+        const mrp=Number(p.originalPrice??p.regularPrice)||0, sp=Number(p.sellingPrice)||mrp;
         m.innerHTML = `<a href="#/shop" class="btn btn-o btn-sm" style="margin-bottom:10px;">&larr; Shop</a>
-          <div class="card"><div class="gal-main" id="gz"><img id="gm" src="${esc(imgs[0])}" onerror="this.src='${FALLBACK}'"/></div><div class="thumbs">${imgs.map((s,i)=>`<button type="button" class="t-btn ${i===0?"active":""}" data-s="${esc(s)}"><img src="${esc(s)}" onerror="this.src='${FALLBACK}'"/></button>`).join("")}</div></div>
-          <div class="card"><span class="bdg b-g">${esc(p.category||"General")} &bull; SKU ${esc(p.sku||"N/A")}</span><h2 style="margin:6px 0;">${esc(p.name)}</h2><div class="p-price" style="font-size:22px;">${money(sp)}${mrp>sp?`<span class="p-mrp">${money(mrp)}</span>`:""}</div><p style="font-size:13.5px;color:var(--muted);white-space:pre-line;">${esc(p.description||"")}</p>${p.specifications?`<div style="background:var(--s2);padding:10px;border-radius:8px;font-size:12.5px;margin-bottom:10px;">${esc(p.specifications)}</div>`:""}<div style="font-size:12.5px;margin-bottom:10px;">Stock: <strong>${p.stock}</strong> &bull; Shipping: <strong>${money(p.shippingCharge??S.settings?.defaultShipping??0)}</strong></div><div class="fg2" style="align-items:center;"><input id="pq" type="number" min="1" max="${Math.max(1,Number(p.stock)||1)}" value="1" class="inp"/><button id="pw" class="btn btn-o">${S.wishlist.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button></div><button id="pa" class="btn btn-p btn-blk" style="margin-top:8px;" ${Number(p.stock)<=0?"disabled":""}>Add to Cart</button></div>
-          <div class="card"><h3>Reviews (${revs.length})</h3>${revs.length?revs.map(r=>`<div style="border-top:1px solid var(--bdr);padding:8px 0;"><strong>${esc(r.userName)}</strong> <span style="color:var(--gold);">${"★".repeat(r.rating||5)}</span><p style="margin:3px 0 0;font-size:13px;color:var(--muted);">${esc(r.comment)}</p></div>`).join(""):'<p style="color:var(--muted);margin:0;">No reviews yet.</p>'}</div>`;
-        m.querySelectorAll(".t-btn").forEach(b=>b.onclick=()=>{ document.getElementById("gm").src=b.dataset.s; m.querySelectorAll(".t-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); });
-        document.getElementById("gz").onclick=()=>openModal(`<img src="${esc(document.getElementById("gm").src)}" style="width:100%;border-radius:10px;" onerror="this.src='${FALLBACK}'"/>`);
+          <div class="card"><div class="gal" id="gz"><img id="gm" src="${esc(imgs[0])}" onerror="this.src='${FALLBACK}'"/></div><div class="thumbs">${imgs.map((s,i)=>`<button type="button" class="tb ${i===0?"on":""}" data-s="${esc(s)}"><img src="${esc(s)}" onerror="this.src='${FALLBACK}'"/></button>`).join("")}</div></div>
+          <div class="card"><span class="bdg b-g">${esc(p.category||"General")} &bull; SKU ${esc(p.sku||"N/A")}</span><h2 style="margin:6px 0;">${esc(p.name)}</h2><div class="pp" style="font-size:22px;">${money(sp)}${mrp>sp?`<span class="pm">${money(mrp)}</span>`:""}</div><p style="font-size:13.5px;color:var(--mut);white-space:pre-line;">${esc(p.description||"")}</p>${p.specifications?`<div style="background:var(--s2);padding:10px;border-radius:8px;font-size:12.5px;margin-bottom:10px;">${esc(p.specifications)}</div>`:""}<div style="font-size:12.5px;margin-bottom:10px;">Stock: <strong>${p.stock}</strong> &bull; Shipping: <strong>${money(p.shippingCharge??S.settings?.defaultShipping??0)}</strong></div><div class="fg2"><input id="pq" type="number" min="1" max="${Math.max(1,Number(p.stock)||1)}" value="1" class="inp"/><button id="pw" class="btn btn-o">${S.wishlist.includes(p.id)?"♥ Saved":"♡ Wishlist"}</button></div><button id="pa" class="btn btn-p btn-blk" style="margin-top:8px;" ${Number(p.stock)<=0?"disabled":""}>Add to Cart</button></div>
+          <div class="card"><h3>Reviews (${revs.length})</h3>${revs.length?revs.map(r=>`<div style="border-top:1px solid var(--bdr);padding:8px 0;"><strong>${esc(r.userName)}</strong> <span style="color:var(--gold);">${"★".repeat(r.rating||5)}</span><p style="margin:3px 0 0;font-size:13px;color:var(--mut);">${esc(r.comment)}</p></div>`).join(""):'<p style="color:var(--mut);margin:0;">No reviews yet.</p>'}</div>`;
+        m.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{ document.getElementById("gm").src=b.dataset.s; m.querySelectorAll(".tb").forEach(x=>x.classList.remove("on")); b.classList.add("on"); });
+        document.getElementById("gz").onclick=()=>modal(`<img src="${esc(document.getElementById("gm").src)}" style="width:100%;border-radius:10px;" onerror="this.src='${FALLBACK}'"/>`);
         document.getElementById("pa").onclick=()=>addToCart(p,Math.max(1,parseInt(document.getElementById("pq").value,10)||1));
         document.getElementById("pw").onclick=async e=>{ await toggleWish(p.id); e.target.textContent=S.wishlist.includes(p.id)?"♥ Saved":"♡ Wishlist"; };
       },
 
       login(m) {
         if(S.user){ go("#/profile"); return; }
-        m.innerHTML = `<div class="card"><h2>Sign In</h2><form id="lf"><div class="fg"><label class="lbl">Email *</label><input type="email" name="e" class="inp" required/></div><div class="fg"><label class="lbl">Password *</label><input type="password" name="p" class="inp" required minlength="6"/></div><button class="btn btn-p btn-blk">Login</button></form><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;"><a href="#/forgot-password">Forgot Password?</a><a href="#/register" style="color:var(--gold-d);font-weight:700;">Register</a></div></div>`;
+        m.innerHTML=`<div class="card"><h2>Sign In</h2><form id="lf"><div class="fg"><label class="lbl">Email *</label><input type="email" name="e" class="inp" required/></div><div class="fg"><label class="lbl">Password *</label><input type="password" name="p" class="inp" required minlength="6"/></div><button class="btn btn-p btn-blk">Login</button></form><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;"><a href="#/forgot-password">Forgot Password?</a><a href="#/register" style="color:var(--gd);font-weight:700;">Register</a></div></div>`;
         document.getElementById("lf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); try{ await signInWithEmailAndPassword(auth,String(fd.get("e")).trim(),String(fd.get("p"))); toast("Welcome!","ok"); go("#/home"); }catch(err){ toast(err.message,"err"); } };
       },
 
       forgotPassword(m) {
-        m.innerHTML = `<div class="card"><h2>Reset Password</h2><form id="fp"><div class="fg"><label class="lbl">Email *</label><input type="email" name="e" class="inp" required/></div><button class="btn btn-p btn-blk">Send Reset Link</button></form><a href="#/login" class="btn btn-o btn-blk" style="margin-top:8px;">&larr; Back</a></div>`;
+        m.innerHTML=`<div class="card"><h2>Reset Password</h2><form id="fp"><div class="fg"><label class="lbl">Email *</label><input type="email" name="e" class="inp" required/></div><button class="btn btn-p btn-blk">Send Reset Link</button></form><a href="#/login" class="btn btn-o btn-blk" style="margin-top:8px;">&larr; Login</a></div>`;
         document.getElementById("fp").onsubmit=async e=>{ e.preventDefault(); try{ await sendPasswordResetEmail(auth,String(new FormData(e.target).get("e")).trim()); toast("Reset email sent.","ok"); }catch(err){ toast(err.message,"err"); } };
       },
 
       register(m, raw="") {
         if(S.user){ go("#/profile"); return; }
-        const refP = new URLSearchParams(raw.split("?")[1]||"").get("ref")||"";
-        m.innerHTML = `<div class="card"><h2>Create PRL Account</h2><form id="rf"><div class="fg"><label class="lbl">Full Name *</label><input name="n" class="inp" required/></div><div class="fg"><label class="lbl">Email *</label><input type="email" name="e" class="inp" required/></div><div class="fg"><label class="lbl">Mobile (10–15 digits) *</label><input type="tel" name="mob" class="inp" required pattern="[0-9]{10,15}"/></div><div class="fg"><label class="lbl">Password *</label><input type="password" name="p" class="inp" required minlength="6"/></div><div class="fg"><label class="lbl">Referral Code (Optional)</label><input name="ref" class="inp" value="${esc(refP)}" style="text-transform:uppercase;"/></div><button class="btn btn-p btn-blk">Register</button></form></div>`;
+        const refP=new URLSearchParams(raw.split("?")[1]||"").get("ref")||"";
+        m.innerHTML=`<div class="card"><h2>Create PRL Account</h2><form id="rf"><div class="fg"><label class="lbl">Full Name *</label><input name="n" class="inp" required/></div><div class="fg"><label class="lbl">Email *</label><input type="email" name="e" class="inp" required/></div><div class="fg"><label class="lbl">Mobile (10–15 digits) *</label><input type="tel" name="mob" class="inp" required pattern="[0-9]{10,15}"/></div><div class="fg"><label class="lbl">Password *</label><input type="password" name="p" class="inp" required minlength="6"/></div><div class="fg"><label class="lbl">Referral Code (Optional)</label><input name="ref" class="inp" value="${esc(refP)}" style="text-transform:uppercase;"/></div><button id="rb" class="btn btn-p btn-blk">Register</button></form></div>`;
         document.getElementById("rf").onsubmit=async e=>{
           e.preventDefault(); const fd=new FormData(e.target), name=String(fd.get("n")).trim(), email=String(fd.get("e")).trim(), mob=String(fd.get("mob")).trim(), pwd=String(fd.get("p")), refIn=String(fd.get("ref")||"").trim().toUpperCase();
+          document.getElementById("rb").disabled=true;
           try {
-            let refSnap=null; if(refIn){ refSnap=await getDoc(doc(db,"referralCodes",refIn)); if(!refSnap.exists()){ toast("Invalid referral code.","err"); return; } }
-            const prlId = await genUniquePrlId();
-            const cred = await createUserWithEmailAndPassword(auth,email,pwd), uid=cred.user.uid, myRef=genCode("PRLREF",4);
+            const dupMob=await getDocs(query(collection(db,"users"),where("mobile","==",mob)));
+            if(!dupMob.empty) throw new Error("Mobile number is already registered.");
+            let refSnap=null; if(refIn){ refSnap=await getDoc(doc(db,"referralCodes",refIn)); if(!refSnap.exists()) throw new Error("Invalid referral code."); }
+            const prlId=await genUniquePrlId(), cred=await createUserWithEmailAndPassword(auth,email,pwd), uid=cred.user.uid, myRef=genCode("PRLREF",4);
             try{ await sendEmailVerification(cred.user); }catch(_){}
-            const b = writeBatch(db);
+            const b=writeBatch(db);
             b.set(doc(db,"users",uid),{uid,prlUserId:prlId,fullName:name,email,mobile:mob,photoUrl:"",role:"customer",status:"ACTIVE",referralCode:myRef,referredByUid:refSnap?refSnap.data().uid:null,theme:"light",createdAt:serverTimestamp()});
             b.set(doc(db,"prlIdIndex",prlId),{uid,createdAt:serverTimestamp()});
             b.set(doc(db,"coinWallets",uid),{uid,availableCoins:0,reservedCoins:0,totalSent:0,totalReceived:0,totalReferralCoins:0,status:"ACTIVE",createdAt:serverTimestamp()});
             b.set(doc(db,"referralCodes",myRef),{code:myRef,uid,createdAt:serverTimestamp()});
             if(refSnap&&refSnap.data().uid!==uid) b.set(doc(collection(db,"referrals")),{referrerUid:refSnap.data().uid,newUserUid:uid,newUserName:name,referralCode:refIn,status:"PENDING_ELIGIBILITY",qualifyingOrderId:null,createdAt:serverTimestamp()});
-            const invSnap = await getDocs(query(collection(db,"invitations"),where("recipientMobile","==",mob)));
+            const invSnap=await getDocs(query(collection(db,"invitations"),where("recipientMobile","==",mob)));
             invSnap.docs.forEach(d=>{ const iv=d.data(); if(iv.status==="PENDING_REGISTRATION"&&iv.requestId){ b.update(d.ref,{status:"LINKED",linkedUid:uid,linkedAt:serverTimestamp()}); b.update(doc(db,"coinTransfers",iv.requestId),{receiverUid:uid,receiverName:name,receiverPrlId:prlId,status:"WAITING_FOR_RECEIVER",linkedAt:serverTimestamp()}); } });
             await b.commit(); toast(`Registered! PRL ID: ${prlId}`,"ok"); go("#/profile");
-          } catch(err){ toast(err.message,"err"); }
+          } catch(err){ toast(err.message,"err"); document.getElementById("rb").disabled=false; }
         };
       },
 
       async profile(m) {
         if(!needUser(m)) return;
-        const [oS, rS] = await Promise.all([getDocs(query(collection(db,"orders"),where("uid","==",S.user.uid))), getDocs(query(collection(db,"referrals"),where("referrerUid","==",S.user.uid)))]);
-        const u = S.profile||{}, w = S.wallet||{};
-        m.innerHTML = `<div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;"><img src="${esc(safeImg(u.photoUrl))}" style="width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);" onerror="this.src='${FALLBACK}'"/><div style="flex:1;"><h2 style="margin:0;font-size:18px;">${esc(u.fullName||S.user.email)}</h2><span class="bdg b-g">${esc(u.prlUserId||"NO ID")}</span> ${bdg(u.status||"ACTIVE")}</div></div>
-          <div class="g2" style="font-size:13px;margin-bottom:12px;"><div><span class="lbl">EMAIL</span><br/><strong>${esc(u.email||S.user.email)}</strong></div><div><span class="lbl">MOBILE</span><br/><strong>${esc(u.mobile||"—")}</strong></div><div><span class="lbl">COINS</span><br/><strong style="color:var(--gold-d);">${coins(w.availableCoins)}</strong></div><div><span class="lbl">RESERVED</span><br/><strong>${coins(w.reservedCoins)}</strong></div><div><span class="lbl">REFERRAL CODE</span><br/><strong>${esc(u.referralCode||"—")}</strong></div><div><span class="lbl">ORDERS / REF</span><br/><strong>${oS.size} / ${rS.size}</strong></div></div>
-          <div class="g2">${S.user.emailVerified?'<span class="bdg b-ok">Email Verified</span>':'<button id="ve" class="btn btn-o btn-sm">Verify Email</button>'}<a href="#/edit-profile" class="btn btn-p btn-sm">Edit Profile &amp; Password</a></div></div>
-          <div class="g2"><a href="#/addresses" class="card" style="text-align:center;"><strong>📍 Addresses</strong></a><a href="#/orders" class="card" style="text-align:center;"><strong>📦 Orders</strong></a><a href="#/coin-wallet" class="card" style="text-align:center;"><strong>🪙 PRL Wallet</strong></a><a href="#/referral" class="card" style="text-align:center;"><strong>🎁 Referrals</strong></a></div>
+        const [oS,rS,reqS]=await Promise.all([getDocs(query(collection(db,"orders"),where("uid","==",S.user.uid))),getDocs(query(collection(db,"referrals"),where("referrerUid","==",S.user.uid))),getDoc(doc(db,"idChangeRequests",S.user.uid))]);
+        const u=S.profile||{}, w=S.wallet||{}, req=reqS.exists()?reqS.data():null;
+        m.innerHTML=`<div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;"><img src="${esc(safeImg(u.photoUrl))}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);" onerror="this.src='${FALLBACK}'"/><div style="flex:1;"><h2 style="margin:0;font-size:18px;">${esc(u.fullName||S.user.email)}</h2><span class="bdg b-g">${esc(u.prlUserId||"NOT CREATED")}</span> ${bdg(u.status||"ACTIVE")}</div></div>
+          <div class="g2" style="font-size:12.5px;margin-bottom:12px;"><div><span class="lbl">EMAIL</span><br/><strong>${esc(u.email||S.user.email)}</strong></div><div><span class="lbl">MOBILE</span><br/><strong>${esc(u.mobile||"—")}</strong></div><div><span class="lbl">COINS</span><br/><strong style="color:var(--gd);">${coins(w.availableCoins)}</strong></div><div><span class="lbl">RESERVED</span><br/><strong>${coins(w.reservedCoins)}</strong></div><div><span class="lbl">REFERRAL CODE</span><br/><strong>${esc(u.referralCode||"—")}</strong></div><div><span class="lbl">ORDERS / REF</span><br/><strong>${oS.size} / ${rS.size}</strong></div></div>
+          ${req?`<div style="font-size:12px;margin-bottom:10px;">ID Change Request: ${bdg(req.status)} (${esc(req.reason||"")})</div>`:""}
+          <div class="g2">${S.user.emailVerified?'<span class="bdg b-ok">Email Verified</span>':'<button id="ve" class="btn btn-o btn-sm">Verify Email</button>'}<a href="#/edit-profile" class="btn btn-p btn-sm">Edit Profile &amp; ID Req</a></div></div>
+          <div class="g2"><a href="#/addresses" class="card" style="text-align:center;"><strong>📍 Addresses</strong></a><a href="#/orders" class="card" style="text-align:center;"><strong>📦 Orders</strong></a><a href="#/coin-wallet" class="card" style="text-align:center;"><strong>🪙 PRL Wallet</strong></a><a href="#/referral" class="card" style="text-align:center;"><strong>🎁 Referrals</strong></a><a href="#/wishlist" class="card" style="text-align:center;"><strong>♥ Wishlist</strong></a><a href="#/support" class="card" style="text-align:center;"><strong>🎧 Help &amp; Support</strong></a></div>
           ${u.role==="admin"?`<a href="#/admin" class="btn btn-d btn-blk" style="margin-bottom:10px;">Open Admin Console &rarr;</a>`:""}
-          <button id="lo-m" class="btn btn-err btn-blk">Logout</button>`;
-        const ve=document.getElementById("ve"); if(ve) ve.onclick=async()=>{ try{await sendEmailVerification(S.user); toast("Sent verification email.","ok");}catch(e){toast(e.message,"err");} };
-        document.getElementById("lo-m").onclick=async()=>{ await signOut(auth); toast("Logged out.","info"); go("#/home"); };
+          <button id="lom" class="btn btn-err btn-blk">Logout</button>`;
+        document.getElementById("ve")?.addEventListener("click",async()=>{ try{await sendEmailVerification(S.user); toast("Sent.","ok");}catch(e){toast(e.message,"err");} });
+        document.getElementById("lom").onclick=async()=>{ await signOut(auth); toast("Logged out.","info"); go("#/home"); };
       },
 
       editProfile(m) {
         if(!needUser(m)) return;
         const u=S.profile||{};
-        m.innerHTML = `<div class="card"><h2>Edit Profile</h2><p style="font-size:12px;color:var(--muted);">PRL User ID (<strong>${esc(u.prlUserId||"N/A")}</strong>) is permanent and cannot be changed.</p><form id="ep"><div class="fg"><label class="lbl">Full Name *</label><input name="n" class="inp" required value="${esc(u.fullName||"")}"/></div><div class="fg"><label class="lbl">Mobile *</label><input name="mob" class="inp" required pattern="[0-9]{10,15}" value="${esc(u.mobile||"")}"/></div><div class="fg"><label class="lbl">Photo HTTPS URL</label><input name="img" class="inp" value="${esc(u.photoUrl||"")}"/></div><button class="btn btn-p btn-blk">Save Profile</button></form></div>
-          <div class="card"><h2>Change Password</h2><form id="cp"><div class="fg"><label class="lbl">Current Password *</label><input type="password" name="old" class="inp" required minlength="6"/></div><div class="fg"><label class="lbl">New Password *</label><input type="password" name="nw" class="inp" required minlength="6"/></div><button class="btn btn-d btn-blk">Update Password</button></form></div>`;
+        m.innerHTML=`<div class="card"><h2>Edit Profile</h2><form id="ep"><div class="fg"><label class="lbl">Full Name *</label><input name="n" class="inp" required value="${esc(u.fullName||"")}"/></div><div class="fg"><label class="lbl">Mobile *</label><input name="mob" class="inp" required pattern="[0-9]{10,15}" value="${esc(u.mobile||"")}"/></div><div class="fg"><label class="lbl">Photo HTTPS URL</label><input name="img" class="inp" value="${esc(u.photoUrl||"")}"/></div><button class="btn btn-p btn-blk">Save Profile</button></form></div>
+          <div class="card"><h3>Request PRL User ID Change</h3><p style="font-size:12px;color:var(--mut);margin-top:0;">Current ID: <strong>${esc(u.prlUserId||"None")}</strong>. Admin can only change your User ID after you submit a request.</p><form id="idrf"><div class="fg"><label class="lbl">Reason for ID Change *</label><input name="rs" class="inp" required placeholder="Explain why you need a new ID"/></div><button class="btn btn-w btn-blk">Submit User ID Change Request</button></form></div>
+          <div class="card"><h3>Change Password</h3><form id="cp"><div class="fg"><label class="lbl">Current Password *</label><input type="password" name="old" class="inp" required minlength="6"/></div><div class="fg"><label class="lbl">New Password *</label><input type="password" name="nw" class="inp" required minlength="6"/></div><button class="btn btn-d btn-blk">Update Password</button></form></div>`;
         document.getElementById("ep").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), img=String(fd.get("img")||"").trim(); if(img&&!isHttps(img)){toast("HTTPS URL only.","err");return;} await updateDoc(doc(db,"users",S.user.uid),{fullName:String(fd.get("n")).trim(),mobile:String(fd.get("mob")).trim(),photoUrl:img}); await syncUser(S.user); toast("Saved!","ok"); go("#/profile"); };
+        document.getElementById("idrf").onsubmit=async e=>{ e.preventDefault(); const rs=String(new FormData(e.target).get("rs")).trim(); await setDoc(doc(db,"idChangeRequests",S.user.uid),{uid:S.user.uid,userName:u.fullName||S.user.email,currentPrlId:u.prlUserId||"",reason:rs,status:"PENDING",createdAt:serverTimestamp()}); toast("User ID change request sent to Admin!","ok"); go("#/profile"); };
         document.getElementById("cp").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); try{ await reauthenticateWithCredential(S.user,EmailAuthProvider.credential(S.user.email,String(fd.get("old")))); await updatePassword(S.user,String(fd.get("nw"))); toast("Password updated.","ok"); e.target.reset(); }catch(err){ toast(err.message,"err"); } };
       },
 
       async addresses(m) {
         if(!needUser(m)) return;
-        const snap = await getDocs(query(collection(db,"addresses"),where("uid","==",S.user.uid))), list=snap.docs.map(d=>({id:d.id,...d.data()}));
-        m.innerHTML = `<h2>Saved Addresses (${list.length})</h2>${list.map(a=>`<div class="card" style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><div><strong>${esc(a.customerName)}</strong> (${esc(a.mobile)})<div style="font-size:12.5px;color:var(--muted);">${esc([a.houseNo,a.street,a.city,a.district,a.state,a.pinCode].filter(Boolean).join(", "))}</div></div><button class="btn btn-err btn-sm da" data-id="${esc(a.id)}">Del</button></div>`).join("")}
-          <div class="card"><h3>Add New Address</h3><form id="af"><div class="fg2"><div class="fg"><label class="lbl">Name *</label><input name="cn" class="inp" required value="${esc(S.profile?.fullName||"")}"/></div><div class="fg"><label class="lbl">Mobile *</label><input name="mob" class="inp" required pattern="[0-9]{10,15}" value="${esc(S.profile?.mobile||"")}"/></div><div class="fg"><label class="lbl">House No. *</label><input name="hn" class="inp" required/></div><div class="fg"><label class="lbl">Street *</label><input name="st" class="inp" required/></div><div class="fg"><label class="lbl">City *</label><input name="ct" class="inp" required/></div><div class="fg"><label class="lbl">District *</label><input name="ds" class="inp" required/></div><div class="fg"><label class="lbl">State *</label><input name="sa" class="inp" required/></div><div class="fg"><label class="lbl">PIN (6 digits) *</label><input name="pn" class="inp" required pattern="[0-9]{6}" maxlength="6"/></div></div><div class="fg"><label class="lbl">Instructions</label><input name="di" class="inp"/></div><button class="btn btn-p btn-blk">Save Address</button></form></div>`;
-        m.querySelectorAll(".da").forEach(b=>b.onclick=async()=>{ await deleteDoc(doc(db,"addresses",b.dataset.id)); toast("Deleted.","info"); Pages.addresses(m); });
-        document.getElementById("af").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); await addDoc(collection(db,"addresses"),{uid:S.user.uid,customerName:String(fd.get("cn")).trim(),mobile:String(fd.get("mob")).trim(),houseNo:String(fd.get("hn")).trim(),street:String(fd.get("st")).trim(),city:String(fd.get("ct")).trim(),district:String(fd.get("ds")).trim(),state:String(fd.get("sa")).trim(),pinCode:String(fd.get("pn")).trim(),instructions:String(fd.get("di")||"").trim(),createdAt:serverTimestamp()}); toast("Address added!","ok"); Pages.addresses(m); };
+        const snap=await getDocs(query(collection(db,"addresses"),where("uid","==",S.user.uid))), list=snap.docs.map(d=>({id:d.id,...d.data()}));
+        m.innerHTML=`<h2>Saved Addresses (${list.length})</h2>${list.map(a=>`<div class="card" style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><div><strong>${esc(a.customerName)}</strong> (${esc(a.mobile)})<div style="font-size:12.5px;color:var(--mut);">${esc([a.houseNo,a.street,a.city,a.district,a.state,a.pinCode].filter(Boolean).join(", "))}</div></div><button class="btn btn-err btn-sm da" data-id="${esc(a.id)}">Del</button></div>`).join("")}<div class="card"><h3>Add Address</h3><form id="af"><div class="fg2"><input name="cn" class="inp" required placeholder="Name *" value="${esc(S.profile?.fullName||"")}"/><input name="mob" class="inp" required pattern="[0-9]{10,15}" placeholder="Mobile *" value="${esc(S.profile?.mobile||"")}"/><input name="hn" class="inp" required placeholder="House No *"/><input name="st" class="inp" required placeholder="Street *"/><input name="ct" class="inp" required placeholder="City *"/><input name="ds" class="inp" required placeholder="District *"/><input name="sa" class="inp" required placeholder="State *"/><input name="pn" class="inp" required pattern="[0-9]{6}" maxlength="6" placeholder="PIN (6 digits) *"/></div><input name="di" class="inp" style="margin-top:8px;" placeholder="Instructions"/><button class="btn btn-p btn-blk" style="margin-top:8px;">Save Address</button></form></div>`;
+        m.querySelectorAll(".da").forEach(b=>b.onclick=async()=>{ await deleteDoc(doc(db,"addresses",b.dataset.id)); Pages.addresses(m); });
+        document.getElementById("af").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); await addDoc(collection(db,"addresses"),{uid:S.user.uid,customerName:String(fd.get("cn")).trim(),mobile:String(fd.get("mob")).trim(),houseNo:String(fd.get("hn")).trim(),street:String(fd.get("st")).trim(),city:String(fd.get("ct")).trim(),district:String(fd.get("ds")).trim(),state:String(fd.get("sa")).trim(),pinCode:String(fd.get("pn")).trim(),instructions:String(fd.get("di")||"").trim(),createdAt:serverTimestamp()}); toast("Saved!","ok"); Pages.addresses(m); };
       },
 
       async wishlist(m) {
         if(!needUser(m)) return;
-        const pS = await getDocs(collection(db,"products")), all=pS.docs.map(d=>({id:d.id,...d.data()})).filter(p=>S.wishlist.includes(p.id));
-        m.innerHTML = `<h2>Wishlist (${all.length})</h2><div class="g2">${all.length?all.map(pCard).join(""):'<div class="card" style="grid-column:1/-1;">No saved items.</div>'}</div>`;
-        wireCards(m, all);
+        const pS=await getDocs(collection(db,"products")), all=pS.docs.map(d=>({id:d.id,...d.data()})).filter(p=>S.wishlist.includes(p.id));
+        m.innerHTML=`<h2>Wishlist (${all.length})</h2><div class="g2">${all.length?all.map(pCard).join(""):'<div class="card" style="grid-column:1/-1;">Empty wishlist.</div>'}</div>`;
+        wireCards(m,all);
       },
 
       async cart(m) {
-        if(!S.cart.length){ m.innerHTML=`<div class="card" style="text-align:center;"><h2>Cart is Empty</h2><a href="#/shop" class="btn btn-p btn-blk">Browse Shop</a></div>`; return; }
+        if(!S.cart.length){ m.innerHTML=`<div class="card" style="text-align:center;"><h2>Cart Empty</h2><a href="#/shop" class="btn btn-p btn-blk">Browse Shop</a></div>`; return; }
         const prods={}; await Promise.all(S.cart.map(async i=>{ const s=await getDoc(doc(db,"products",i.productId)); if(s.exists()) prods[i.productId]={id:s.id,...s.data()}; }));
         let sub=0, ship=0; S.cart.forEach(i=>{ const p=prods[i.productId]; if(p){ sub+=(Number(p.sellingPrice)||0)*i.qty; ship=Math.max(ship,Number(p.shippingCharge??S.settings?.defaultShipping??0)); } });
-        m.innerHTML = `<h2>Shopping Cart</h2>${S.cart.map((it,idx)=>{ const p=prods[it.productId]||{sellingPrice:0,name:it.name}; return `<div class="card" style="display:flex;gap:10px;align-items:center;"><img src="${esc(safeImg(p.images&&p.images[0]||it.image))}" style="width:58px;height:58px;object-fit:cover;border-radius:8px;" onerror="this.src='${FALLBACK}'"/><div style="flex:1;"><strong style="font-size:13.5px;">${esc(p.name)}</strong><div style="color:var(--gold-d);font-weight:700;">${money(p.sellingPrice)}</div><div style="display:flex;gap:8px;align-items:center;margin-top:4px;"><button class="btn btn-o btn-sm qd" data-i="${idx}">-</button><strong>${it.qty}</strong><button class="btn btn-o btn-sm qi" data-i="${idx}">+</button><button class="btn btn-err btn-sm qr" data-i="${idx}" style="margin-left:auto;">Del</button></div></div></div>`; }).join("")}
-          <div class="card"><div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong>${money(sub)}</strong></div><div style="display:flex;justify-content:space-between;margin:4px 0 8px;"><span>Shipping</span><strong>${money(ship)}</strong></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;border-top:1px solid var(--bdr);padding-top:8px;margin-bottom:12px;"><span>Total</span><span style="color:var(--gold-d);">${money(sub+ship)}</span></div><a href="#/checkout" class="btn btn-p btn-blk">Proceed to Checkout &rarr;</a></div>`;
+        m.innerHTML=`<h2>Shopping Cart</h2>${S.cart.map((it,idx)=>{ const p=prods[it.productId]||{sellingPrice:0,name:it.name}; return `<div class="card" style="display:flex;gap:10px;align-items:center;"><img src="${esc(safeImg(p.images&&p.images[0]||it.image))}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;" onerror="this.src='${FALLBACK}'"/><div style="flex:1;"><strong style="font-size:13.5px;">${esc(p.name)}</strong><div style="color:var(--gd);font-weight:700;">${money(p.sellingPrice)}</div><div style="display:flex;gap:8px;align-items:center;margin-top:4px;"><button class="btn btn-o btn-sm qd" data-i="${idx}">-</button><strong>${it.qty}</strong><button class="btn btn-o btn-sm qi" data-i="${idx}">+</button><button class="btn btn-err btn-sm qr" data-i="${idx}" style="margin-left:auto;">Del</button></div></div></div>`; }).join("")}<div class="card"><div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong>${money(sub)}</strong></div><div style="display:flex;justify-content:space-between;margin:4px 0 8px;"><span>Shipping</span><strong>${money(ship)}</strong></div><div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;border-top:1px solid var(--bdr);padding-top:8px;margin-bottom:10px;"><span>Total</span><span style="color:var(--gd);">${money(sub+ship)}</span></div><a href="#/checkout" class="btn btn-p btn-blk">Proceed to Checkout &rarr;</a></div>`;
         m.querySelectorAll(".qi").forEach(b=>b.onclick=async()=>{ S.cart[Number(b.dataset.i)].qty++; await saveCart(S.cart); renderChrome(); Pages.cart(m); });
         m.querySelectorAll(".qd").forEach(b=>b.onclick=async()=>{ const i=Number(b.dataset.i); if(S.cart[i].qty>1) S.cart[i].qty--; else S.cart.splice(i,1); await saveCart(S.cart); renderChrome(); Pages.cart(m); });
         m.querySelectorAll(".qr").forEach(b=>b.onclick=async()=>{ S.cart.splice(Number(b.dataset.i),1); await saveCart(S.cart); renderChrome(); Pages.cart(m); });
@@ -359,8 +357,8 @@
       async checkout(m) {
         if(!needUser(m)) return;
         if(!S.cart.length){ go("#/cart"); return; }
-        const aSnap = await getDocs(query(collection(db,"addresses"),where("uid","==",S.user.uid))), addrs=aSnap.docs.map(d=>({id:d.id,...d.data()})), st=S.settings||{};
-        m.innerHTML = `<div class="card"><h2>Checkout</h2><form id="cf">${addrs.length?`<div class="fg"><label class="lbl">Saved Address</label><select id="sa" class="sel"><option value="">-- Enter Manually --</option>${addrs.map(a=>`<option value="${esc(a.id)}">${esc(a.customerName)} - ${esc(a.city)} (${esc(a.pinCode)})</option>`).join("")}</select></div>`:""}<div class="fg2"><div class="fg"><label class="lbl">Name *</label><input name="cn" class="inp" required value="${esc(S.profile?.fullName||"")}"/></div><div class="fg"><label class="lbl">Mobile *</label><input name="mob" class="inp" required pattern="[0-9]{10,15}" value="${esc(S.profile?.mobile||"")}"/></div></div><div class="fg"><label class="lbl">Email *</label><input type="email" name="em" class="inp" required value="${esc(S.user.email||"")}"/></div><div class="fg2"><div class="fg"><label class="lbl">House No *</label><input name="hn" class="inp" required/></div><div class="fg"><label class="lbl">Street *</label><input name="st" class="inp" required/></div><div class="fg"><label class="lbl">City *</label><input name="ct" class="inp" required/></div><div class="fg"><label class="lbl">District *</label><input name="ds" class="inp" required/></div><div class="fg"><label class="lbl">State *</label><input name="sa" class="inp" required/></div><div class="fg"><label class="lbl">PIN *</label><input name="pn" class="inp" required pattern="[0-9]{6}" maxlength="6"/></div></div><div class="fg"><label class="lbl">Instructions</label><input name="di" class="inp"/></div><div class="fg2"><div class="fg"><label class="lbl">Coupon</label><input name="cpn" class="inp" style="text-transform:uppercase;"/></div><div class="fg"><label class="lbl">Payment *</label><select name="pm" class="sel"><option value="UPI">UPI QR Manual</option>${st.codEnabled!==false?'<option value="COD">Cash on Delivery</option>':""}</select></div></div><button type="submit" id="so" class="btn btn-p btn-blk">Place Order</button></form></div>`;
+        const aSnap=await getDocs(query(collection(db,"addresses"),where("uid","==",S.user.uid))), addrs=aSnap.docs.map(d=>({id:d.id,...d.data()})), st=S.settings||{};
+        m.innerHTML=`<div class="card"><h2>Checkout</h2><form id="cf">${addrs.length?`<div class="fg"><label class="lbl">Saved Address</label><select id="sa" class="sel"><option value="">-- Enter Manually --</option>${addrs.map(a=>`<option value="${esc(a.id)}">${esc(a.customerName)} - ${esc(a.city)} (${esc(a.pinCode)})</option>`).join("")}</select></div>`:""}<div class="fg2"><input name="cn" class="inp" required placeholder="Name *" value="${esc(S.profile?.fullName||"")}"/><input name="mob" class="inp" required pattern="[0-9]{10,15}" placeholder="Mobile *" value="${esc(S.profile?.mobile||"")}"/></div><input type="email" name="em" class="inp" style="margin-top:8px;" required value="${esc(S.user.email||"")}"/><div class="fg2" style="margin-top:8px;"><input name="hn" class="inp" required placeholder="House No *"/><input name="st" class="inp" required placeholder="Street *"/><input name="ct" class="inp" required placeholder="City *"/><input name="ds" class="inp" required placeholder="District *"/><input name="sa" class="inp" required placeholder="State *"/><input name="pn" class="inp" required pattern="[0-9]{6}" maxlength="6" placeholder="PIN *"/></div><input name="di" class="inp" style="margin-top:8px;" placeholder="Delivery Instructions"/><div class="fg2" style="margin-top:8px;"><input name="cpn" class="inp" placeholder="Coupon Code" style="text-transform:uppercase;"/><select name="pm" class="sel"><option value="UPI">UPI Manual</option>${st.codEnabled!==false?'<option value="COD">Cash on Delivery</option>':""}</select></div><button id="so" class="btn btn-p btn-blk" style="margin-top:10px;">Confirm Order (Verified Prices)</button></form></div>`;
         const sa=document.getElementById("sa"); if(sa) sa.onchange=()=>{ const a=addrs.find(x=>x.id===sa.value); if(!a)return; const f=document.getElementById("cf"); f.cn.value=a.customerName; f.mob.value=a.mobile; f.hn.value=a.houseNo; f.st.value=a.street; f.ct.value=a.city; f.ds.value=a.district; f.sa.value=a.state; f.pn.value=a.pinCode; };
         let lock=false;
         document.getElementById("cf").onsubmit=async e=>{
@@ -370,24 +368,23 @@
             let disc=0; if(cpn){ const cs=await getDoc(doc(db,"coupons",cpn)); if(!cs.exists()||!cs.data().active) throw new Error("Invalid coupon."); disc=Number(cs.data().discountAmount)||0; }
             const orderRef=doc(collection(db,"orders")), orderId=genCode("ORD-",8);
             await runTransaction(db, async tx=>{
-              const pSnaps = await Promise.all(S.cart.map(i=>tx.get(doc(db,"products",i.productId))));
+              const pSnaps=await Promise.all(S.cart.map(i=>tx.get(doc(db,"products",i.productId))));
               let sub=0, ship=0; const itemsSnap=[];
               pSnaps.forEach((ps,idx)=>{
                 if(!ps.exists()) throw new Error("Product missing.");
                 const p=ps.data(), q=Math.max(1,Number(S.cart[idx].qty)||1);
                 if(p.status==="INACTIVE"||(Number(p.stock)||0)<q) throw new Error(`${p.name} out of stock.`);
-                const pr=Number(p.sellingPrice)||Number(p.regularPrice)||0;
+                const pr=Number(p.sellingPrice)||Number(p.originalPrice??p.regularPrice)||0;
                 sub+=pr*q; ship=Math.max(ship,Number(p.shippingCharge??st.defaultShipping??0));
                 itemsSnap.push({productId:ps.id,name:p.name,qty:q,price:pr,images:(p.images||[]).slice(0,5)});
                 tx.update(ps.ref,{stock:Number(p.stock)-q});
               });
-              const finalAmt=Math.max(0,round2(sub+ship-disc));
-              const addr={customerName:String(fd.get("cn")).trim(),mobile:String(fd.get("mob")).trim(),email:String(fd.get("em")).trim(),houseNo:String(fd.get("hn")).trim(),street:String(fd.get("st")).trim(),city:String(fd.get("ct")).trim(),district:String(fd.get("ds")).trim(),state:String(fd.get("sa")).trim(),pinCode:String(fd.get("pn")).trim(),instructions:String(fd.get("di")||"").trim()};
-              tx.set(orderRef,{orderId,uid:S.user.uid,customerSnapshot:{uid:S.user.uid,fullName:addr.customerName,mobile:addr.mobile,email:addr.email,prlUserId:S.profile?.prlUserId||""},items:itemsSnap,shippingAddress:addr,subtotal:round2(sub),shippingCharge:round2(ship),discount:round2(disc),couponCode:cpn||null,finalAmount:finalAmt,paymentMethod:pm,paymentStatus:pm==="UPI"?"PAYMENT_PENDING":"UNPAID",orderStatus:pm==="UPI"?"PAYMENT_PENDING":"PENDING",createdAt:serverTimestamp()});
+              const finalAmt=Math.max(0,r2(sub+ship-disc)), addr={customerName:String(fd.get("cn")).trim(),mobile:String(fd.get("mob")).trim(),email:String(fd.get("em")).trim(),houseNo:String(fd.get("hn")).trim(),street:String(fd.get("st")).trim(),city:String(fd.get("ct")).trim(),district:String(fd.get("ds")).trim(),state:String(fd.get("sa")).trim(),pinCode:String(fd.get("pn")).trim(),instructions:String(fd.get("di")||"").trim()};
+              tx.set(orderRef,{orderId,uid:S.user.uid,customerSnapshot:{uid:S.user.uid,fullName:addr.customerName,mobile:addr.mobile,email:addr.email,prlUserId:S.profile?.prlUserId||""},items:itemsSnap,shippingAddress:addr,subtotal:r2(sub),shippingCharge:r2(ship),discount:r2(disc),couponCode:cpn||null,finalAmount:finalAmt,paymentMethod:pm,paymentStatus:pm==="UPI"?"PAYMENT_PENDING":"UNPAID",orderStatus:"PENDING",createdAt:serverTimestamp()});
               tx.set(doc(db,"carts",S.user.uid),{uid:S.user.uid,items:[],updatedAt:serverTimestamp()});
             });
-            S.cart=[]; renderChrome(); toast(`Order ${orderId} placed!`,"ok");
-            go(pm==="UPI"?`#/payment?order=${encodeURIComponent(orderRef.id)}`:`#/order-details/${encodeURIComponent(orderRef.id)}`);
+            S.cart=[]; renderChrome(); toast(`Order ${orderId} confirmed!`,"ok");
+            go(pm==="UPI"?`#/payment?order=${encodeURIComponent(orderRef.id)}`:`#/order-confirmation/${encodeURIComponent(orderRef.id)}`);
           } catch(err){ toast(err.message,"err"); lock=false; document.getElementById("so").disabled=false; }
         };
       },
@@ -397,40 +394,75 @@
         const oid=new URLSearchParams(raw.split("?")[1]||"").get("order"); if(!oid){go("#/orders");return;}
         const oS=await getDoc(doc(db,"orders",oid)); if(!oS.exists()||oS.data().uid!==S.user.uid) return;
         const o={id:oS.id,...oS.data()}, st=S.settings||{};
-        m.innerHTML = `<div class="card"><h2>UPI Manual Payment</h2><p>Order: <strong>${esc(o.orderId)}</strong> &bull; <strong style="color:var(--gold-d);">${money(o.finalAmount)}</strong></p><div style="background:var(--s2);padding:14px;border-radius:12px;text-align:center;margin-bottom:12px;">${isHttps(st.qrImageUrl)?`<img src="${esc(st.qrImageUrl)}" style="max-width:200px;margin:0 auto 8px;border-radius:10px;" onerror="this.src='${FALLBACK}'"/>`:'<div class="bdg b-w">Admin QR not configured</div>'}<div><strong>${esc(st.accountName||"Pawan Retail Limited")}</strong></div><div>UPI ID: <strong>${esc(st.upiId||"Not set")}</strong></div><p style="font-size:12px;color:var(--muted);margin:6px 0 0;">${esc(st.instructions||"")}</p></div><form id="uf"><div class="fg"><label class="lbl">12-Digit UTR Number *</label><input name="utr" class="inp" required minlength="8" maxlength="30"/></div><button class="btn btn-p btn-blk">Submit UTR for Verification</button></form></div>`;
-        document.getElementById("uf").onsubmit=async e=>{ e.preventDefault(); const utr=String(new FormData(e.target).get("utr")).trim(), b=writeBatch(db); b.set(doc(collection(db,"payments")),{orderDocId:o.id,orderId:o.orderId,uid:S.user.uid,amount:o.finalAmount,method:"UPI",utr,status:"PENDING_VERIFICATION",createdAt:serverTimestamp()}); b.update(doc(db,"orders",o.id),{paymentStatus:"PENDING_VERIFICATION",utr}); await b.commit(); toast("UTR submitted (PENDING_VERIFICATION).","info"); go(`#/order-details/${encodeURIComponent(o.id)}`); };
+        m.innerHTML=`<div class="card"><h2>UPI Manual Payment</h2><p>Order: <strong>${esc(o.orderId)}</strong> &bull; <strong style="color:var(--gd);">${money(o.finalAmount)}</strong></p><div style="background:var(--s2);padding:14px;border-radius:12px;text-align:center;margin-bottom:12px;">${isHttps(st.qrImageUrl)?`<img src="${esc(st.qrImageUrl)}" style="max-width:200px;margin:0 auto 8px;border-radius:10px;" onerror="this.src='${FALLBACK}'"/>`:'<div class="bdg b-w">Admin QR not set</div>'}<div><strong>${esc(st.accountName||"Pawan Retail Limited")}</strong></div><div>UPI ID: <strong>${esc(st.upiId||"Not set")}</strong></div><p style="font-size:12px;color:var(--mut);margin:6px 0 0;">${esc(st.instructions||"")}</p></div><form id="uf"><div class="fg"><label class="lbl">12-Digit UTR Number *</label><input name="utr" class="inp" required minlength="8" maxlength="30"/></div><button id="ub" class="btn btn-p btn-blk">Submit UTR</button></form></div>`;
+        document.getElementById("uf").onsubmit=async e=>{
+          e.preventDefault(); const utr=String(new FormData(e.target).get("utr")).trim().toUpperCase(); document.getElementById("ub").disabled=true;
+          try {
+            await runTransaction(db, async tx=>{
+              const ur=doc(db,"utrIndex",utr); if((await tx.get(ur)).exists()) throw new Error("Duplicate UTR: This UTR was already submitted.");
+              tx.set(ur,{uid:S.user.uid,orderId:o.orderId,createdAt:serverTimestamp()});
+              tx.set(doc(collection(db,"payments")),{orderDocId:o.id,orderId:o.orderId,uid:S.user.uid,amount:o.finalAmount,method:"UPI",utr,status:"PENDING_VERIFICATION",createdAt:serverTimestamp()});
+              tx.update(doc(db,"orders",o.id),{paymentStatus:"PENDING_VERIFICATION",utr});
+            });
+            toast("UTR submitted! Admin verification pending.","info"); go(`#/order-confirmation/${encodeURIComponent(o.id)}`);
+          } catch(err){ toast(err.message,"err"); document.getElementById("ub").disabled=false; }
+        };
+      },
+
+      async orderConfirmation(m, id) {
+        if(!needUser(m)) return;
+        const s=await getDoc(doc(db,"orders",id)); if(!s.exists()||s.data().uid!==S.user.uid) return;
+        const o=s.data();
+        m.innerHTML=`<div class="card" style="text-align:center;"><div class="bdg b-ok" style="margin-bottom:8px;">Order Confirmed</div><h2>${esc(o.orderId)}</h2><p style="color:var(--mut);">Total: <strong>${money(o.finalAmount)}</strong> &bull; ${esc(o.paymentMethod)} (${esc(o.paymentStatus)})</p><div class="g2"><a href="#/order-details/${encodeURIComponent(id)}" class="btn btn-p">Order Details</a><a href="#/order-tracking/${encodeURIComponent(id)}" class="btn btn-o">Track Status</a></div></div>`;
       },
 
       async orders(m) {
         if(!needUser(m)) return;
         const snap=await getDocs(query(collection(db,"orders"),where("uid","==",S.user.uid))), list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        m.innerHTML = `<h2>My Orders (${list.length})</h2>${list.length?list.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>${esc(o.orderId)}</strong>${bdg(o.orderStatus)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;">${fmtDate(o.createdAt)} &bull; Pay: ${bdg(o.paymentStatus)}</div>${(o.items||[]).map(i=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;"><img src="${esc(safeImg(i.images&&i.images[0]))}" style="width:38px;height:38px;border-radius:6px;object-fit:cover;" onerror="this.src='${FALLBACK}'"/><span style="font-size:13px;">${esc(i.name)} &times; ${i.qty}</span></div>`).join("")}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--bdr);"><strong>${money(o.finalAmount)}</strong><a href="#/order-details/${encodeURIComponent(o.id)}" class="btn btn-o btn-sm">Details &amp; Invoice</a></div></div>`).join(""):'<div class="card">No orders yet.</div>'}`;
+        m.innerHTML=`<h2>My Orders (${list.length})</h2>${list.length?list.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(o.orderId)}</strong>${bdg(o.orderStatus)}</div><div style="font-size:12px;color:var(--mut);margin:4px 0 6px;">${fmtDate(o.createdAt)} &bull; ${bdg(o.paymentStatus)}</div>${(o.items||[]).map(i=>`<div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;"><img src="${esc(safeImg(i.images&&i.images[0]))}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;" onerror="this.src='${FALLBACK}'"/><span style="font-size:13px;">${esc(i.name)} &times; ${i.qty}</span></div>`).join("")}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--bdr);"><strong>${money(o.finalAmount)}</strong><div style="display:flex;gap:6px;"><a href="#/order-tracking/${encodeURIComponent(o.id)}" class="btn btn-o btn-sm">Track</a><a href="#/order-details/${encodeURIComponent(o.id)}" class="btn btn-p btn-sm">Details</a></div></div></div>`).join(""):'<div class="card">No orders yet.</div>'}`;
+      },
+
+      async orderTracking(m, id) {
+        if(!needUser(m)) return;
+        const s=await getDoc(doc(db,"orders",id)); if(!s.exists()||s.data().uid!==S.user.uid) return;
+        const o=s.data(), steps=["PENDING","CONFIRMED","PROCESSING","SHIPPED","OUT_FOR_DELIVERY","DELIVERED","COMPLETED"], cur=steps.indexOf(o.orderStatus);
+        m.innerHTML=`<a href="#/order-details/${encodeURIComponent(id)}" class="btn btn-o btn-sm" style="margin-bottom:10px;">&larr; Order Details</a><div class="card"><h2>Tracking: ${esc(o.orderId)}</h2><div>Current Status: ${bdg(o.orderStatus)}</div><div style="margin-top:12px;">${steps.map((st,i)=>`<div style="padding:8px 0;border-left:3px solid ${i<=cur&&cur>=0?"var(--ok)":"var(--bdr)"};padding-left:12px;margin-left:6px;color:${i<=cur&&cur>=0?"var(--ink)":"var(--lgt)"};font-weight:${i===cur?"800":"500"};">${st}</div>`).join("")}</div></div>`;
       },
 
       async orderDetails(m, id) {
         if(!needUser(m)) return;
         const s=await getDoc(doc(db,"orders",id)); if(!s.exists()||s.data().uid!==S.user.uid) return;
-        const o={id:s.id,...s.data()}, canC=["PENDING","PAYMENT_PENDING","CONFIRMED"].includes(o.orderStatus), canR=["DELIVERED","COMPLETED"].includes(o.orderStatus);
-        m.innerHTML = `<div class="no-print" style="display:flex;justify-content:space-between;margin-bottom:10px;"><a href="#/orders" class="btn btn-o btn-sm">&larr; Orders</a><button onclick="window.print()" class="btn btn-d btn-sm">Print Invoice</button></div><div class="card"><h3 style="margin:0 0 6px;">${esc(o.orderId)}</h3><div>${bdg(o.orderStatus)} ${bdg(o.paymentStatus)} (${esc(o.paymentMethod)})</div><div style="font-size:12.5px;color:var(--muted);margin:8px 0;">${esc([o.shippingAddress?.customerName,o.shippingAddress?.houseNo,o.shippingAddress?.street,o.shippingAddress?.city,o.shippingAddress?.state,o.shippingAddress?.pinCode].filter(Boolean).join(", "))}</div>${(o.items||[]).map(i=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--bdr);font-size:13px;"><span>${esc(i.name)} &times; ${i.qty}</span><strong>${money(i.price*i.qty)}</strong></div>`).join("")}<div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--bdr);font-weight:800;"><span>Final Total</span><span style="color:var(--gold-d);">${money(o.finalAmount)}</span></div><div class="no-print" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">${o.paymentMethod==="UPI"&&o.paymentStatus==="PAYMENT_PENDING"?`<a href="#/payment?order=${encodeURIComponent(o.id)}" class="btn btn-p btn-sm">Submit UTR</a>`:""}${canC?`<button id="oc" class="btn btn-err btn-sm">Cancel Order</button>`:""}${canR?`<button id="or" class="btn btn-w btn-sm">Return Order</button>`:""}</div></div>${canR?`<div class="card no-print"><h3>Leave Review</h3><form id="rvf"><div class="fg2"><select name="pid" class="sel">${(o.items||[]).map(i=>`<option value="${esc(i.productId)}">${esc(i.name)}</option>`).join("")}</select><select name="rt" class="sel"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></div><textarea name="cm" class="txt" style="margin-top:8px;" required placeholder="Your review..."></textarea><button class="btn btn-p btn-blk" style="margin-top:8px;">Submit Review</button></form></div>`:""}`;
-        document.getElementById("oc")?.addEventListener("click",async()=>{ if(!confirm("Cancel?"))return; await updateDoc(doc(db,"orders",o.id),{orderStatus:"CANCELLED"}); toast("Cancelled.","info"); Pages.orderDetails(m,id); });
+        const o={id:s.id,...s.data()}, canC=["PENDING","CONFIRMED"].includes(o.orderStatus), canR=["DELIVERED","COMPLETED"].includes(o.orderStatus);
+        m.innerHTML=`<div class="no-print" style="display:flex;justify-content:space-between;margin-bottom:10px;"><a href="#/orders" class="btn btn-o btn-sm">&larr; Orders</a><button onclick="window.print()" class="btn btn-d btn-sm">Print Invoice</button></div><div class="card"><h3 style="margin:0 0 6px;">${esc(o.orderId)}</h3><div>${bdg(o.orderStatus)} ${bdg(o.paymentStatus)} (${esc(o.paymentMethod)})</div><div style="font-size:12.5px;color:var(--mut);margin:8px 0;">${esc([o.shippingAddress?.customerName,o.shippingAddress?.houseNo,o.shippingAddress?.street,o.shippingAddress?.city,o.shippingAddress?.state,o.shippingAddress?.pinCode].filter(Boolean).join(", "))}</div>${(o.items||[]).map(i=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--bdr);font-size:13px;"><span>${esc(i.name)} &times; ${i.qty}</span><strong>${money(i.price*i.qty)}</strong></div>`).join("")}<div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid var(--bdr);font-weight:800;"><span>Total</span><span style="color:var(--gd);">${money(o.finalAmount)}</span></div><div class="no-print" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">${o.paymentMethod==="UPI"&&o.paymentStatus==="PAYMENT_PENDING"?`<a href="#/payment?order=${encodeURIComponent(o.id)}" class="btn btn-p btn-sm">Submit UTR</a>`:""}${canC?`<button id="oc" class="btn btn-err btn-sm">Cancel &amp; Restore Stock</button>`:""}${canR?`<button id="or" class="btn btn-w btn-sm">Request Return</button>`:""}</div></div>${canR?`<div class="card no-print"><h3>Leave Review</h3><form id="rvf"><div class="fg2"><select name="pid" class="sel">${(o.items||[]).map(i=>`<option value="${esc(i.productId)}">${esc(i.name)}</option>`).join("")}</select><select name="rt" class="sel"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></div><textarea name="cm" class="txt" style="margin-top:8px;" required></textarea><button class="btn btn-p btn-blk" style="margin-top:8px;">Submit Review</button></form></div>`:""}`;
+        document.getElementById("oc")?.addEventListener("click",async()=>{
+          if(!confirm("Cancel this order and restore stock?"))return;
+          try {
+            await runTransaction(db, async tx=>{
+              const oR=doc(db,"orders",o.id), os=await tx.get(oR), od=os.data();
+              if(!["PENDING","CONFIRMED"].includes(od.orderStatus)) throw new Error("Cannot cancel now.");
+              const pSnaps=await Promise.all((od.items||[]).map(it=>tx.get(doc(db,"products",it.productId))));
+              pSnaps.forEach((ps,idx)=>{ if(ps.exists()) tx.update(ps.ref,{stock:(Number(ps.data().stock)||0)+Number(od.items[idx].qty||0)}); });
+              tx.update(oR,{orderStatus:"CANCELLED",cancelledAt:serverTimestamp()});
+            });
+            toast("Order cancelled & stock restored.","info"); Pages.orderDetails(m,id);
+          } catch(e){ toast(e.message,"err"); }
+        });
         document.getElementById("or")?.addEventListener("click",async()=>{ const r=prompt("Return reason:"); if(!r)return; await updateDoc(doc(db,"orders",o.id),{orderStatus:"RETURN_REQUESTED",returnReason:r.trim()}); toast("Return requested.","info"); Pages.orderDetails(m,id); });
         document.getElementById("rvf")?.addEventListener("submit",async e=>{ e.preventDefault(); const fd=new FormData(e.target); await addDoc(collection(db,"reviews"),{productId:String(fd.get("pid")),orderId:o.orderId,uid:S.user.uid,userName:S.profile?.fullName||S.user.email,rating:Number(fd.get("rt")),comment:String(fd.get("cm")).trim(),createdAt:serverTimestamp()}); toast("Review added!","ok"); e.target.reset(); });
       },
 
       async coinWallet(m) {
-        if(!needUser(m)) return;
-        const w=S.wallet||{};
-        m.innerHTML = `<div class="hero-m"><div style="font-size:11.5px;color:#D4C098;">AVAILABLE PRL COINS</div><div style="font-size:30px;font-weight:800;color:#F3D28F;">${coins(w.availableCoins)}</div><div style="font-size:13px;">Reserved: <strong>${coins(w.reservedCoins)}</strong> &bull; Ref Bonus: <strong>${coins(w.totalReferralCoins)}</strong></div></div>
-          <div class="g2"><a href="#/send-coins" class="card" style="text-align:center;"><strong>💸 Send Coins</strong></a><a href="#/received-requests" class="card" style="text-align:center;"><strong>📥 Received</strong></a><a href="#/sent-requests" class="card" style="text-align:center;"><strong>📤 Sent</strong></a><a href="#/coin-history" class="card" style="text-align:center;"><strong>📜 Ledger</strong></a></div>`;
+        if(!needUser(m)) return; const w=S.wallet||{};
+        m.innerHTML=`<div class="hero-m"><div style="font-size:11px;color:#D4C098;">AVAILABLE PRL COINS</div><div style="font-size:28px;font-weight:800;color:#F3D28F;">${coins(w.availableCoins)}</div><div style="font-size:12.5px;">Reserved: <strong>${coins(w.reservedCoins)}</strong> &bull; Sent: ${coins(w.totalSent)} &bull; Recv: ${coins(w.totalReceived)}</div></div><div class="g2"><a href="#/send-coins" class="card" style="text-align:center;"><strong>💸 Send Coins</strong></a><a href="#/received-requests" class="card" style="text-align:center;"><strong>📥 Received</strong></a><a href="#/sent-requests" class="card" style="text-align:center;"><strong>📤 Sent</strong></a><a href="#/coin-history" class="card" style="text-align:center;"><strong>📜 History</strong></a></div>`;
       },
 
       async sendCoins(m) {
         if(!needUser(m)) return;
-        m.innerHTML = `<div class="card"><h2>Send PRL Coins</h2><p>Available: <strong style="color:var(--gold-d);">${coins(S.wallet?.availableCoins||0)}</strong></p><form id="scf"><div class="fg"><label class="lbl">Recipient PRL ID or Mobile *</label><input name="target" class="inp" required placeholder="PRL123456 or 9876543210"/></div><div class="fg"><label class="lbl">Amount (PRL) *</label><input type="number" step="0.01" min="1" name="amt" class="inp" required/></div><div class="fg"><label class="lbl">Note</label><input name="note" class="inp"/></div><button id="scb" class="btn btn-p btn-blk">Reserve &amp; Send Request</button></form></div>`;
+        m.innerHTML=`<div class="card"><h2>Send PRL Coins</h2><p>Available: <strong style="color:var(--gd);">${coins(S.wallet?.availableCoins||0)}</strong></p><form id="scf"><div class="fg"><label class="lbl">Recipient PRL ID or Mobile *</label><input name="target" class="inp" required placeholder="PRL123456 or 9876543210"/></div><div class="fg"><label class="lbl">Amount *</label><input type="number" step="0.01" min="1" name="amt" class="inp" required/></div><div class="fg"><label class="lbl">Note</label><input name="note" class="inp"/></div><button id="scb" class="btn btn-p btn-blk">Reserve &amp; Send</button></form></div>`;
         let lock=false;
         document.getElementById("scf").onsubmit=async e=>{
           e.preventDefault(); if(lock)return; lock=true; document.getElementById("scb").disabled=true;
-          const fd=new FormData(e.target), target=String(fd.get("target")).trim(), amt=round2(Number(fd.get("amt"))), note=String(fd.get("note")||"").trim();
+          const fd=new FormData(e.target), target=String(fd.get("target")).trim(), amt=r2(Number(fd.get("amt"))), note=String(fd.get("note")||"").trim();
           try {
             if(!isFinite(amt)||amt<=0) throw new Error("Invalid amount.");
             const [byId,byMob]=await Promise.all([getDocs(query(collection(db,"users"),where("prlUserId","==",target.toUpperCase()))), getDocs(query(collection(db,"users"),where("mobile","==",target)))]);
@@ -438,17 +470,10 @@
             if(rec&&rec.id===S.user.uid) throw new Error("Cannot send to yourself.");
             await runTransaction(db, async tx=>{
               const wR=doc(db,"coinWallets",S.user.uid), wS=await tx.get(wR);
-              if(!wS.exists()||(wS.data().availableCoins||0)<amt) throw new Error("Insufficient coins.");
-              tx.update(wR,{availableCoins:round2((wS.data().availableCoins||0)-amt),reservedCoins:round2((wS.data().reservedCoins||0)+amt)});
-              if(rec){
-                const r=rec.data();
-                tx.set(doc(db,"coinTransfers",reqId),{requestId:reqId,senderUid:S.user.uid,senderName:S.profile.fullName,senderPrlId:S.profile.prlUserId,receiverUid:rec.id,receiverName:r.fullName,receiverPrlId:r.prlUserId,recipientMobile:r.mobile,amount:amt,note,status:"WAITING_FOR_RECEIVER",releaseAfter:null,createdAt:serverTimestamp()});
-                tx.set(doc(collection(db,"notifications")),{uid:rec.id,title:"Incoming PRL Coins",message:`${S.profile.fullName} sent ${amt} PRL (${reqId}).`,link:"#/received-requests",read:false,createdAt:serverTimestamp()});
-              } else {
-                if(!/^\d{10,15}$/.test(target)) throw new Error("PRL ID not found. Enter 10–15 digit mobile to invite.");
-                tx.set(doc(db,"coinTransfers",reqId),{requestId:reqId,senderUid:S.user.uid,senderName:S.profile.fullName,senderPrlId:S.profile.prlUserId,receiverUid:null,receiverName:"Unregistered",recipientMobile:target,amount:amt,note,status:"PENDING_REGISTRATION",releaseAfter:null,createdAt:serverTimestamp()});
-                tx.set(doc(db,"invitations",reqId),{requestId:reqId,senderUid:S.user.uid,recipientMobile:target,amount:amt,status:"PENDING_REGISTRATION",createdAt:serverTimestamp()});
-              }
+              if(!wS.exists()||(wS.data().availableCoins||0)<amt) throw new Error("Insufficient balance.");
+              tx.update(wR,{availableCoins:r2((wS.data().availableCoins||0)-amt),reservedCoins:r2((wS.data().reservedCoins||0)+amt)});
+              if(rec){ const r=rec.data(); tx.set(doc(db,"coinTransfers",reqId),{requestId:reqId,senderUid:S.user.uid,senderName:S.profile.fullName,senderPrlId:S.profile.prlUserId,receiverUid:rec.id,receiverName:r.fullName,receiverPrlId:r.prlUserId,recipientMobile:r.mobile,amount:amt,note,status:"WAITING_FOR_RECEIVER",releaseAfter:null,createdAt:serverTimestamp()}); tx.set(doc(collection(db,"notifications")),{uid:rec.id,title:"Incoming PRL Coins",message:`${S.profile.fullName} sent ${amt} PRL (${reqId}).`,link:"#/received-requests",read:false,createdAt:serverTimestamp()}); }
+              else { if(!/^\d{10,15}$/.test(target)) throw new Error("PRL ID not found. Enter 10–15 digit mobile to invite."); tx.set(doc(db,"coinTransfers",reqId),{requestId:reqId,senderUid:S.user.uid,senderName:S.profile.fullName,senderPrlId:S.profile.prlUserId,receiverUid:null,receiverName:"Unregistered",recipientMobile:target,amount:amt,note,status:"PENDING_REGISTRATION",releaseAfter:null,createdAt:serverTimestamp()}); tx.set(doc(db,"invitations",reqId),{requestId:reqId,senderUid:S.user.uid,recipientMobile:target,amount:amt,status:"PENDING_REGISTRATION",createdAt:serverTimestamp()}); }
             });
             toast(`Request ${reqId} submitted!`,"ok"); go("#/sent-requests");
           } catch(err){ toast(err.message,"err"); lock=false; document.getElementById("scb").disabled=false; }
@@ -458,83 +483,74 @@
       async receivedRequests(m) {
         if(!needUser(m)) return;
         const snap=await getDocs(query(collection(db,"coinTransfers"),where("receiverUid","==",S.user.uid))), rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        m.innerHTML = `<h2>Received Requests (${rows.length})</h2>${rows.length?rows.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.requestId)}</strong>${bdg(t.status)}</div><div style="font-size:18px;font-weight:800;color:var(--gold-d);margin:4px 0;">${coins(t.amount)}</div><div style="font-size:12.5px;color:var(--muted);">From: ${esc(t.senderName)} (${esc(t.senderPrlId)})</div>${t.status==="WAITING_FOR_RECEIVER"?`<div class="g2" style="margin-top:8px;"><button class="btn btn-ok btn-sm ra" data-a="ACCEPT" data-id="${esc(t.id)}">Accept</button><button class="btn btn-err btn-sm ra" data-a="REJECT" data-id="${esc(t.id)}">Reject</button></div>`:(t.status==="ACCEPTED"?`<div style="font-size:12px;margin-top:4px;">24h Hold until ${fmtDate(t.releaseAfter)}</div>`:"")}</div>`).join(""):'<div class="card">No incoming requests.</div>'}`;
-        m.querySelectorAll(".ra").forEach(b=>b.onclick=async()=>{
-          if(b.dataset.a==="ACCEPT"){ await updateDoc(doc(db,"coinTransfers",b.dataset.id),{status:"ACCEPTED",acceptedAt:serverTimestamp(),releaseAfter:Timestamp.fromMillis(Date.now()+86400000)}); toast("Accepted! 24h hold started.","ok"); }
-          else { await updateDoc(doc(db,"coinTransfers",b.dataset.id),{status:"REJECTED",rejectedAt:serverTimestamp()}); toast("Rejected.","info"); }
-          Pages.receivedRequests(m);
-        });
+        m.innerHTML=`<h2>Received Requests (${rows.length})</h2>${rows.length?rows.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.requestId)}</strong>${bdg(t.status)}</div><div style="font-size:18px;font-weight:800;color:var(--gd);margin:4px 0;">${coins(t.amount)}</div><div style="font-size:12.5px;color:var(--mut);">From: ${esc(t.senderName)} (${esc(t.senderPrlId)})</div>${t.status==="WAITING_FOR_RECEIVER"?`<div class="g2" style="margin-top:8px;"><button class="btn btn-ok btn-sm ra" data-a="ACCEPT" data-id="${esc(t.id)}">Accept</button><button class="btn btn-err btn-sm ra" data-a="REJECT" data-id="${esc(t.id)}">Reject</button></div>`:(t.status==="ACCEPTED"?`<div style="font-size:12px;margin-top:4px;">24h Hold until ${fmtDate(t.releaseAfter)}</div>`:"")}</div>`).join(""):'<div class="card">No incoming requests.</div>'}`;
+        m.querySelectorAll(".ra").forEach(b=>b.onclick=async()=>{ if(b.dataset.a==="ACCEPT"){ await updateDoc(doc(db,"coinTransfers",b.dataset.id),{status:"ACCEPTED",acceptedAt:serverTimestamp(),releaseAfter:Timestamp.fromMillis(Date.now()+86400000)}); toast("Accepted! 24h hold started.","ok"); } else { await updateDoc(doc(db,"coinTransfers",b.dataset.id),{status:"REJECTED",rejectedAt:serverTimestamp()}); toast("Rejected.","info"); } Pages.receivedRequests(m); });
       },
 
       async sentRequests(m) {
         if(!needUser(m)) return;
         const snap=await getDocs(query(collection(db,"coinTransfers"),where("senderUid","==",S.user.uid))), rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        m.innerHTML = `<h2>Sent Requests (${rows.length})</h2>${rows.length?rows.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.requestId)}</strong>${bdg(t.status)}</div><div style="font-size:17px;font-weight:800;color:var(--gold-d);margin:4px 0;">${coins(t.amount)}</div><div style="font-size:12.5px;color:var(--muted);">To: ${esc(t.receiverName||t.recipientMobile)} &bull; ${fmtDate(t.createdAt)}</div></div>`).join(""):'<div class="card">No sent requests.</div>'}`;
+        m.innerHTML=`<h2>Sent Requests (${rows.length})</h2>${rows.length?rows.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.requestId)}</strong>${bdg(t.status)}</div><div style="font-size:17px;font-weight:800;color:var(--gd);margin:4px 0;">${coins(t.amount)}</div><div style="font-size:12.5px;color:var(--mut);">To: ${esc(t.receiverName||t.recipientMobile)} &bull; ${fmtDate(t.createdAt)}</div>${["WAITING_FOR_RECEIVER","PENDING_REGISTRATION"].includes(t.status)?`<button class="btn btn-err btn-sm btn-blk cs" style="margin-top:8px;" data-id="${esc(t.id)}">Cancel &amp; Refund</button>`:""}</div>`).join(""):'<div class="card">No sent requests.</div>'}`;
+        m.querySelectorAll(".cs").forEach(b=>b.onclick=async()=>{ if(!confirm("Cancel transfer?"))return; await runTransaction(db,async tx=>{ const trR=doc(db,"coinTransfers",b.dataset.id), tr=(await tx.get(trR)).data(); if(!["WAITING_FOR_RECEIVER","PENDING_REGISTRATION"].includes(tr.status)) throw new Error("Cannot cancel."); const wR=doc(db,"coinWallets",S.user.uid), ws=await tx.get(wR), amt=r2(tr.amount); tx.update(wR,{reservedCoins:Math.max(0,r2((ws.data().reservedCoins||0)-amt)),availableCoins:r2((ws.data().availableCoins||0)+amt)}); tx.update(trR,{status:"CANCELLED",cancelledAt:serverTimestamp()}); }); toast("Cancelled & refunded.","info"); await syncUser(S.user); Pages.sentRequests(m); });
       },
 
       async coinHistory(m) {
         if(!needUser(m)) return;
         const snap=await getDocs(query(collection(db,"coinLedger"),where("uid","==",S.user.uid))), rows=snap.docs.map(d=>d.data()).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        m.innerHTML = `<h2>PRL Coin Ledger (${rows.length})</h2>${rows.length?rows.map(l=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div>${bdg(l.type)}<div style="font-size:12px;color:var(--muted);margin-top:3px;">${esc(l.referenceId)} &bull; ${esc(l.note||"")}</div></div><strong>${coins(l.amount)}</strong></div>`).join(""):'<div class="card">No ledger entries.</div>'}`;
+        m.innerHTML=`<h2>Coin Transaction History (${rows.length})</h2>${rows.length?rows.map(l=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div>${bdg(l.type)}<div style="font-size:12px;color:var(--mut);margin-top:3px;">${esc(l.referenceId)} &bull; ${esc(l.note||"")}</div></div><strong>${coins(l.amount)}</strong></div>`).join(""):'<div class="card">No ledger entries.</div>'}`;
       },
 
-      async referral(m) {
+      async referral(m, histOnly=false) {
         if(!needUser(m)) return;
         const snap=await getDocs(query(collection(db,"referrals"),where("referrerUid","==",S.user.uid))), rows=snap.docs.map(d=>d.data()), code=S.profile?.referralCode||"", link=`${location.origin}${location.pathname}#/register?ref=${encodeURIComponent(code)}`;
-        m.innerHTML = `<div class="card"><h2>Refer &amp; Earn</h2><div style="background:var(--gold-s);padding:12px;border-radius:10px;margin-bottom:10px;"><strong style="font-size:20px;color:var(--gold-d);">${esc(code)}</strong><div style="font-size:11.5px;word-break:break-all;margin-top:4px;">${esc(link)}</div></div><button id="cpl" class="btn btn-d btn-blk btn-sm">Copy Referral Link</button><p style="font-size:12px;color:var(--muted);margin:10px 0 0;">Referrer: <strong>${S.settings?.referrerReward||100} PRL</strong> &bull; Friend: <strong>${S.settings?.newUserReward||25} PRL</strong> (first qualifying delivered &amp; paid order within 7 days).</p></div><div class="card"><h3>My Referrals (${rows.length})</h3>${rows.length?rows.map(r=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdr);"><span>${esc(r.newUserName)}</span>${bdg(r.status)}</div>`).join(""):'<p style="color:var(--muted);margin:0;">No referrals yet.</p>'}</div>`;
-        document.getElementById("cpl").onclick=async()=>{ try{await navigator.clipboard.writeText(link); toast("Copied!","ok");}catch(_){toast(link,"info");} };
+        m.innerHTML=(!histOnly?`<div class="card"><h2>Referral Dashboard</h2><div style="background:var(--gs);padding:12px;border-radius:10px;margin-bottom:10px;"><strong style="font-size:20px;color:var(--gd);">${esc(code)}</strong><div style="font-size:11.5px;word-break:break-all;margin-top:4px;">${esc(link)}</div></div><button id="cpl" class="btn btn-d btn-blk btn-sm">Copy Referral Link</button><p style="font-size:12px;color:var(--mut);margin:10px 0 0;">Referrer: <strong>${S.settings?.referrerReward||100} PRL</strong> &bull; Friend: <strong>${S.settings?.newUserReward||25} PRL</strong> (first order placed within ${S.settings?.referralDays||7} days, delivered &amp; paid).</p><a href="#/referral-history" class="btn btn-o btn-blk btn-sm" style="margin-top:8px;">View Referral History &rarr;</a></div>`:"")+`<div class="card"><h3>Referral History (${rows.length})</h3>${rows.length?rows.map(r=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bdr);"><span>${esc(r.newUserName)}</span>${bdg(r.status)}</div>`).join(""):'<p style="color:var(--mut);margin:0;">No referrals yet.</p>'}</div>`;
+        document.getElementById("cpl")?.addEventListener("click",async()=>{ try{await navigator.clipboard.writeText(link);toast("Copied!","ok");}catch(_){toast(link,"info");} });
       },
 
       async notifications(m) {
         if(!needUser(m)) return;
         const snap=await getDocs(query(collection(db,"notifications"),where("uid","==",S.user.uid))), list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        m.innerHTML = `<h2>Notifications</h2>${list.length?list.map(n=>`<div class="card" style="background:${n.read?"var(--surface)":"var(--gold-s)"};"><strong>${esc(n.title)}</strong><div style="font-size:13px;color:var(--muted);margin:4px 0 8px;">${esc(n.message)}</div><div style="display:flex;gap:8px;">${n.link?`<a href="${esc(n.link)}" class="btn btn-p btn-sm">Open</a>`:""}${!n.read?`<button class="btn btn-o btn-sm mr" data-id="${esc(n.id)}">Mark Read</button>`:""}</div></div>`).join(""):'<div class="card">No alerts.</div>'}`;
+        m.innerHTML=`<h2>Notifications</h2>${list.length?list.map(n=>`<div class="card" style="background:${n.read?"var(--sf)":"var(--gs)"};"><strong>${esc(n.title)}</strong><div style="font-size:13px;color:var(--mut);margin:4px 0 8px;">${esc(n.message)}</div><div style="display:flex;gap:8px;">${n.link?`<a href="${esc(n.link)}" class="btn btn-p btn-sm">Open</a>`:""}${!n.read?`<button class="btn btn-o btn-sm mr" data-id="${esc(n.id)}">Mark Read</button>`:""}</div></div>`).join(""):'<div class="card">No notifications.</div>'}`;
         m.querySelectorAll(".mr").forEach(b=>b.onclick=async()=>{ await updateDoc(doc(db,"notifications",b.dataset.id),{read:true}); await syncUser(S.user); renderChrome(); Pages.notifications(m); });
       },
 
-      staticPage(m,t,b){ m.innerHTML=`<div class="card"><h2>${esc(t)}</h2><p style="color:var(--muted);">${esc(b)}</p><a href="#/home" class="btn btn-o btn-sm">&larr; Home</a></div>`; },
+      async support(m) {
+        let tks=[]; if(S.user){ const s=await getDocs(query(collection(db,"supportTickets"),where("uid","==",S.user.uid))); tks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt)); }
+        m.innerHTML=`<div class="card"><h2>Help &amp; Support</h2>${S.user?`<form id="sf"><div class="fg"><label class="lbl">Subject *</label><input name="sb" class="inp" required/></div><div class="fg"><label class="lbl">Message *</label><textarea name="ms" class="txt" required></textarea></div><button class="btn btn-p btn-blk">Submit Ticket</button></form>`:`<a href="#/login" class="btn btn-p btn-blk">Login to Submit Ticket</a>`}</div>${tks.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.subject)}</strong>${bdg(t.status)}</div><p style="font-size:13px;color:var(--mut);margin:6px 0 0;">${esc(t.message)}</p>${t.adminReply?`<div style="margin-top:6px;padding:8px;background:var(--gs);border-radius:8px;font-size:12.5px;"><strong>Reply:</strong> ${esc(t.adminReply)}</div>`:""}</div>`).join("")}`;
+        document.getElementById("sf")?.addEventListener("submit",async e=>{ e.preventDefault(); const fd=new FormData(e.target); await addDoc(collection(db,"supportTickets"),{uid:S.user.uid,userName:S.profile?.fullName||S.user.email,subject:String(fd.get("sb")).trim(),message:String(fd.get("ms")).trim(),status:"OPEN",createdAt:serverTimestamp()}); toast("Ticket submitted!","ok"); Pages.support(m); });
+      },
 
-      // ADMIN MOBILE CONSOLE
+      staticPage(m,t,b){ m.innerHTML=`<div class="card"><h2>${esc(t)}</h2><p style="color:var(--mut);">${esc(b)}</p><a href="#/home" class="btn btn-o btn-sm">&larr; Home</a></div>`; },
+
+      // ADMIN MOBILE PANEL
       async adminDashboard(m) {
         if(!needAdmin(m)) return;
-        const [uS,pS,oS,pyS,trS,rfS]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"products")),getDocs(collection(db,"orders")),getDocs(collection(db,"payments")),getDocs(collection(db,"coinTransfers")),getDocs(collection(db,"referrals"))]);
-        const ords=oS.docs.map(d=>d.data()), rev=ords.filter(o=>o.paymentStatus==="PAID"||o.orderStatus==="COMPLETED").reduce((s,o)=>s+(Number(o.finalAmount)||0),0);
-        m.innerHTML = `<h2>Admin Mobile Console</h2><div class="g2" style="margin-bottom:12px;">
-          <div class="card"><span class="lbl">Customers</span><div style="font-size:22px;font-weight:800;">${uS.size}</div></div>
-          <div class="card"><span class="lbl">Products</span><div style="font-size:22px;font-weight:800;">${pS.size}</div></div>
-          <div class="card"><span class="lbl">Orders</span><div style="font-size:22px;font-weight:800;">${oS.size}</div></div>
-          <div class="card"><span class="lbl">Revenue</span><div style="font-size:20px;font-weight:800;color:var(--ok);">${money(rev)}</div></div>
-          <div class="card"><span class="lbl">Pending UPI</span><div style="font-size:22px;font-weight:800;color:var(--warn);">${pyS.docs.filter(d=>d.data().status==="PENDING_VERIFICATION").length}</div></div>
-          <div class="card"><span class="lbl">Pending Transfers</span><div style="font-size:22px;font-weight:800;">${trS.docs.filter(d=>["WAITING_FOR_RECEIVER","ACCEPTED","PENDING_REGISTRATION"].includes(d.data().status)).length}</div></div></div>
-          <div class="g2"><a href="#/admin-customers" class="card"><strong>👤 Users &amp; Create ID</strong></a><a href="#/admin-products" class="card"><strong>📦 Products &amp; Banners</strong></a><a href="#/admin-orders" class="card"><strong>🚚 Orders</strong></a><a href="#/admin-payments" class="card"><strong>💳 Payments</strong></a><a href="#/admin-transfers" class="card"><strong>🪙 Transfers &amp; Invites</strong></a><a href="#/admin-referrals" class="card"><strong>🎁 Referrals</strong></a><a href="#/admin-settings" class="card"><strong>⚙ Settings &amp; Coupons</strong></a><a href="#/admin-logs" class="card"><strong>📜 Activity Logs</strong></a></div>`;
+        const [uS,pS,oS,pyS,trS,rfS,idS]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"products")),getDocs(collection(db,"orders")),getDocs(collection(db,"payments")),getDocs(collection(db,"coinTransfers")),getDocs(collection(db,"referrals")),getDocs(collection(db,"idChangeRequests"))]);
+        const rev=oS.docs.map(d=>d.data()).filter(o=>o.paymentStatus==="PAID"||o.orderStatus==="COMPLETED").reduce((s,o)=>s+(Number(o.finalAmount)||0),0);
+        const idReqs=idS.docs.filter(d=>d.data().status==="PENDING").length;
+        m.innerHTML=`<h2>Admin Mobile Console</h2>${idReqs?`<div class="card" style="background:var(--wrnb);color:var(--wrn);"><strong>${idReqs} User ID Change Request(s) Pending!</strong> <a href="#/admin-customers" style="text-decoration:underline;font-weight:700;">Review &rarr;</a></div>`:""}<div class="g2" style="margin-bottom:12px;"><div class="card"><span class="lbl">Customers</span><div style="font-size:22px;font-weight:800;">${uS.size}</div></div><div class="card"><span class="lbl">Products</span><div style="font-size:22px;font-weight:800;">${pS.size}</div></div><div class="card"><span class="lbl">Orders</span><div style="font-size:22px;font-weight:800;">${oS.size}</div></div><div class="card"><span class="lbl">Revenue</span><div style="font-size:20px;font-weight:800;color:var(--ok);">${money(rev)}</div></div><div class="card"><span class="lbl">Pending UPI</span><div style="font-size:22px;font-weight:800;color:var(--wrn);">${pyS.docs.filter(d=>d.data().status==="PENDING_VERIFICATION").length}</div></div><div class="card"><span class="lbl">Pending Transfers</span><div style="font-size:22px;font-weight:800;">${trS.docs.filter(d=>["WAITING_FOR_RECEIVER","ACCEPTED","PENDING_REGISTRATION"].includes(d.data().status)).length}</div></div></div><div class="g2"><a href="#/admin-customers" class="card"><strong>👤 Users &amp; IDs</strong></a><a href="#/admin-products" class="card"><strong>📦 Products &amp; Banners</strong></a><a href="#/admin-orders" class="card"><strong>🚚 Orders</strong></a><a href="#/admin-payments" class="card"><strong>💳 Payments</strong></a><a href="#/admin-transfers" class="card"><strong>🪙 Transfers &amp; Invites</strong></a><a href="#/admin-referrals" class="card"><strong>🎁 Referrals (${rfS.size})</strong></a><a href="#/admin-notifications" class="card"><strong>🔔 Send Alert</strong></a><a href="#/admin-support" class="card"><strong>🎧 Support</strong></a><a href="#/admin-settings" class="card"><strong>⚙ Settings &amp; Coupons</strong></a><a href="#/admin-logs" class="card"><strong>📜 Audit Logs</strong></a></div>`;
       },
 
       async adminCustomers(m) {
         if(!needAdmin(m)) return;
-        const snap=await getDocs(collection(db,"users")), users=snap.docs.map(d=>({id:d.id,...d.data()}));
-        m.innerHTML = `<div class="card"><h3>Create New User &amp; PRL User ID</h3><p style="font-size:12px;color:var(--muted);margin-top:0;">Admin can CREATE a User ID, but once created, User ID cannot be changed.</p><form id="cuf"><div class="fg2"><div class="fg"><label class="lbl">Full Name *</label><input name="n" class="inp" required/></div><div class="fg"><label class="lbl">Mobile *</label><input name="mob" class="inp" required pattern="[0-9]{10,15}"/></div><div class="fg"><label class="lbl">Email *</label><input type="email" name="em" class="inp" required/></div><div class="fg"><label class="lbl">Password *</label><input type="password" name="pw" class="inp" required minlength="6"/></div></div><div class="fg2"><div class="fg"><label class="lbl">Custom PRL ID (blank=auto)</label><input name="pid" class="inp" placeholder="PRL123456" style="text-transform:uppercase;"/></div><div class="fg"><label class="lbl">Role</label><select name="rl" class="sel"><option value="customer">customer</option><option value="admin">admin</option></select></div></div><div class="fg"><label class="lbl">Mandatory Audit Reason *</label><input name="rs" class="inp" required placeholder="Reason for creating user"/></div><button id="cub" class="btn btn-p btn-blk">Create User &amp; Assign Permanent ID</button></form></div>
-          <h3>All Customers (${users.length})</h3>${users.map(u=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${esc(u.fullName)}</strong><div style="font-size:11.5px;">${u.prlUserId?`<span class="bdg b-g">${esc(u.prlUserId)}</span>`:'<span class="bdg b-e">MISSING ID</span>'} ${bdg(u.status)}</div><div style="font-size:11.5px;color:var(--muted);">${esc(u.email)} &bull; ${esc(u.mobile)}</div></div><button class="btn btn-d btn-sm vc" data-id="${esc(u.id)}">Manage</button></div>`).join("")}`;
-
+        const [uS,rS]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"idChangeRequests"))]);
+        const users=uS.docs.map(d=>({id:d.id,...d.data()})), reqMap=new Map(rS.docs.map(d=>[d.id,d.data()]));
+        m.innerHTML=`<div class="card"><h3>Create New User &amp; PRL ID</h3><form id="cuf"><div class="fg2"><input name="n" class="inp" required placeholder="Full Name *"/><input name="mob" class="inp" required pattern="[0-9]{10,15}" placeholder="Mobile *"/><input type="email" name="em" class="inp" required placeholder="Email *"/><input type="password" name="pw" class="inp" required minlength="6" placeholder="Password *"/></div><div class="fg2" style="margin-top:8px;"><input name="pid" class="inp" placeholder="Custom PRL ID (blank=auto)" style="text-transform:uppercase;"/><select name="rl" class="sel"><option value="customer">customer</option><option value="admin">admin</option></select></div><input name="rs" class="inp" style="margin-top:8px;" required placeholder="Mandatory Audit Reason *"/><button id="cub" class="btn btn-p btn-blk" style="margin-top:8px;">Create User &amp; PRL ID</button></form></div>
+          <h3>Customers (${users.length})</h3>${users.map(u=>{ const rq=reqMap.get(u.id); return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${esc(u.fullName)}</strong><div style="font-size:11px;">${u.prlUserId?`<span class="bdg b-g">${esc(u.prlUserId)}</span>`:'<span class="bdg b-e">MISSING ID</span>'} ${bdg(u.status)} ${rq&&rq.status==="PENDING"?'<span class="bdg b-w">ID CHANGE REQ</span>':""}</div><div style="font-size:11.5px;color:var(--mut);">${esc(u.email)} &bull; ${esc(u.mobile)}</div></div><button class="btn btn-d btn-sm vc" data-id="${esc(u.id)}">Manage</button></div>`; }).join("")}`;
         document.getElementById("cuf").onsubmit=async e=>{
-          e.preventDefault(); const fd=new FormData(e.target), btn=document.getElementById("cub"); btn.disabled=true;
-          let secApp=null;
+          e.preventDefault(); const fd=new FormData(e.target), btn=document.getElementById("cub"); btn.disabled=true; let secApp=null;
           try {
-            const customId=String(fd.get("pid")||"").trim().toUpperCase();
-            const prlId = customId || await genUniquePrlId();
-            if(customId && (await getDoc(doc(db,"prlIdIndex",customId))).exists()) throw new Error("PRL ID already exists.");
-            secApp = initializeApp(firebaseConfig, "AdminUserCreator_" + Date.now());
-            const secAuth = getAuth(secApp);
-            const cred = await createUserWithEmailAndPassword(secAuth, String(fd.get("em")).trim(), String(fd.get("pw")));
-            const uid = cred.user.uid, myRef=genCode("PRLREF",4);
-            await signOut(secAuth);
-            const b = writeBatch(db);
+            const custom=String(fd.get("pid")||"").trim().toUpperCase(), prlId=custom||await genUniquePrlId();
+            if(custom&&(await getDoc(doc(db,"prlIdIndex",custom))).exists()) throw new Error("PRL ID already exists.");
+            secApp=initializeApp(firebaseConfig,"AdminCreate_"+Date.now()); const sAuth=getAuth(secApp), cred=await createUserWithEmailAndPassword(sAuth,String(fd.get("em")).trim(),String(fd.get("pw"))), uid=cred.user.uid, myRef=genCode("PRLREF",4);
+            await signOut(sAuth);
+            const b=writeBatch(db);
             b.set(doc(db,"users",uid),{uid,prlUserId:prlId,fullName:String(fd.get("n")).trim(),email:String(fd.get("em")).trim(),mobile:String(fd.get("mob")).trim(),photoUrl:"",role:String(fd.get("rl")||"customer"),status:"ACTIVE",referralCode:myRef,referredByUid:null,theme:"light",createdAt:serverTimestamp()});
             b.set(doc(db,"prlIdIndex",prlId),{uid,createdAt:serverTimestamp()});
             b.set(doc(db,"coinWallets",uid),{uid,availableCoins:0,reservedCoins:0,totalSent:0,totalReceived:0,totalReferralCoins:0,status:"ACTIVE",createdAt:serverTimestamp()});
             b.set(doc(db,"referralCodes",myRef),{code:myRef,uid,createdAt:serverTimestamp()});
-            await b.commit();
-            await logAdmin("ADMIN_CREATED_USER",uid,null,prlId,String(fd.get("rs")));
-            toast(`User created with permanent ID ${prlId}!`,"ok"); Pages.adminCustomers(m);
+            await b.commit(); await logAdmin("ADMIN_CREATED_USER",uid,null,prlId,String(fd.get("rs")));
+            toast(`Created ${prlId}!`,"ok"); Pages.adminCustomers(m);
           } catch(err){ toast(err.message,"err"); btn.disabled=false; } finally { if(secApp) try{await deleteApp(secApp);}catch(_){} }
         };
         m.querySelectorAll(".vc").forEach(b=>b.onclick=()=>Pages.adminCustomerDetails(m,b.dataset.id));
@@ -542,42 +558,56 @@
 
       async adminCustomerDetails(m, uid) {
         if(!needAdmin(m)) return;
-        const [uS,wS]=await Promise.all([getDoc(doc(db,"users",uid)),getDoc(doc(db,"coinWallets",uid))]);
-        const u=uS.data(), w=wS.data()||{availableCoins:0,reservedCoins:0}, hasId=!!(u.prlUserId&&String(u.prlUserId).trim());
-        m.innerHTML = `<button class="btn btn-o btn-sm" id="bkc" style="margin-bottom:10px;">&larr; Customers</button>
-          <div class="card"><h3>${esc(u.fullName)}</h3><div class="fg"><label class="lbl">PRL User ID (Permanent — Cannot Change Once Created)</label><input class="inp" readonly value="${esc(u.prlUserId||"NOT CREATED YET")}"/></div>
-            ${!hasId?`<form id="cidf" style="margin-bottom:12px;"><div class="fg"><label class="lbl">Create Missing PRL User ID *</label><input name="nid" class="inp" placeholder="Leave blank to auto-generate" style="text-transform:uppercase;"/></div><div class="fg"><label class="lbl">Mandatory Reason *</label><input name="rs" class="inp" required/></div><button class="btn btn-p btn-blk">Create Permanent PRL User ID</button></form>`:'<div class="bdg b-ok" style="margin-bottom:10px;">ID Locked &amp; Immutable</div>'}
+        const [uS,wS,rS]=await Promise.all([getDoc(doc(db,"users",uid)),getDoc(doc(db,"coinWallets",uid)),getDoc(doc(db,"idChangeRequests",uid))]);
+        const u=uS.data(), w=wS.data()||{availableCoins:0,reservedCoins:0}, rq=rS.exists()?rS.data():null, missingId=!(u.prlUserId&&String(u.prlUserId).trim()), canSetId=missingId||(rq&&rq.status==="PENDING");
+        m.innerHTML=`<button class="btn btn-o btn-sm" id="bkc" style="margin-bottom:10px;">&larr; Customers</button>
+          <div class="card"><h3>${esc(u.fullName)}</h3><div class="fg"><label class="lbl">PRL User ID (Changeable ONLY when missing OR requested)</label><input class="inp" readonly value="${esc(u.prlUserId||"NOT CREATED YET")}"/></div>
+            ${rq&&rq.status==="PENDING"?`<div style="background:var(--wrnb);color:var(--wrn);padding:10px;border-radius:8px;font-size:12.5px;margin-bottom:10px;"><strong>User Requested ID Change:</strong> ${esc(rq.reason)}</div>`:""}
+            ${canSetId?`<form id="cidf" style="margin-bottom:12px;"><input name="nid" class="inp" placeholder="${missingId?"Create PRL ID (blank=auto)":"New PRL ID (blank=auto)"}" style="text-transform:uppercase;"/><input name="rs" class="inp" style="margin-top:6px;" required placeholder="Mandatory Audit Reason *"/><div class="g2" style="margin-top:6px;"><button type="submit" class="btn btn-p btn-sm">${missingId?"Create PRL ID":"Approve & Change ID"}</button>${rq&&rq.status==="PENDING"?'<button type="button" id="rjid" class="btn btn-err btn-sm">Reject Request</button>':""}</div></form>`:'<div class="bdg b-ok" style="margin-bottom:10px;">ID Locked (No Pending Change Request)</div>'}
             <form id="umf"><div class="fg"><label class="lbl">Name</label><input name="n" class="inp" value="${esc(u.fullName)}"/></div><div class="fg"><label class="lbl">Status</label><select name="st" class="sel">${["ACTIVE","SUSPENDED","BANNED","DEACTIVATED"].map(s=>`<option ${u.status===s?"selected":""}>${s}</option>`).join("")}</select></div><div class="fg"><label class="lbl">Mandatory Reason *</label><input name="rs" class="inp" required/></div><button class="btn btn-d btn-blk">Update User</button></form></div>
-          <div class="card"><h3>Wallet Adjustment</h3><p>Available: <strong>${coins(w.availableCoins)}</strong> | Reserved: <strong>${coins(w.reservedCoins)}</strong></p><form id="waf"><div class="fg2"><select name="tp" class="sel"><option value="CREDIT">CREDIT (+)</option><option value="DEBIT">DEBIT (-)</option></select><input type="number" step="0.01" min="0.01" name="amt" class="inp" required placeholder="Amount"/></div><div class="fg" style="margin-top:8px;"><input name="rs" class="inp" required placeholder="Mandatory audit reason *"/></div><button class="btn btn-p btn-blk">Apply Wallet Change</button></form></div>`;
+          <div class="card"><h3>Wallet Adjustment</h3><p>Available: <strong>${coins(w.availableCoins)}</strong> | Reserved: <strong>${coins(w.reservedCoins)}</strong></p><form id="waf"><div class="fg2"><select name="tp" class="sel"><option value="CREDIT">CREDIT (+)</option><option value="DEBIT">DEBIT (-)</option></select><input type="number" step="0.01" min="0.01" name="amt" class="inp" required placeholder="Amount"/></div><input name="rs" class="inp" style="margin-top:8px;" required placeholder="Mandatory Reason *"/><button class="btn btn-p btn-blk" style="margin-top:8px;">Apply Wallet Change</button></form></div>`;
         document.getElementById("bkc").onclick=()=>Pages.adminCustomers(m);
+        document.getElementById("rjid")?.addEventListener("click",async()=>{ const rs=prompt("Reject reason:"); if(!rs)return; await updateDoc(doc(db,"idChangeRequests",uid),{status:"REJECTED",adminNote:rs}); await logAdmin("PRL_ID_REQ_REJECTED",uid,u.prlUserId,null,rs); toast("Rejected.","info"); Pages.adminCustomerDetails(m,uid); });
         document.getElementById("cidf")?.addEventListener("submit",async e=>{
           e.preventDefault(); const fd=new FormData(e.target), custom=String(fd.get("nid")||"").trim().toUpperCase(), rs=String(fd.get("rs")).trim();
           try {
-            const newId = custom || await genUniquePrlId();
-            await runTransaction(db, async tx=>{
-              const ur=doc(db,"users",uid), ir=doc(db,"prlIdIndex",newId), [us,is]=await Promise.all([tx.get(ur),tx.get(ir)]);
-              if(us.data().prlUserId) throw new Error("User ID already exists and cannot be changed!");
+            const newId=custom||await genUniquePrlId();
+            await runTransaction(db,async tx=>{
+              const ur=doc(db,"users",uid), ir=doc(db,"prlIdIndex",newId), rr=doc(db,"idChangeRequests",uid), [us,is,rsnap]=await Promise.all([tx.get(ur),tx.get(ir),tx.get(rr)]);
+              const oldId=us.data().prlUserId||"", hasReq=rsnap.exists()&&rsnap.data().status==="PENDING";
+              if(oldId&&!hasReq) throw new Error("Existing ID cannot be changed without a pending user request.");
               if(is.exists()) throw new Error("PRL ID already taken.");
               tx.set(ir,{uid,createdAt:serverTimestamp()}); tx.update(ur,{prlUserId:newId});
+              if(hasReq) tx.update(rr,{status:"APPROVED",newPrlId:newId,resolvedAt:serverTimestamp()});
             });
-            await logAdmin("PRL_ID_CREATED",uid,null,newId,rs); toast(`Created permanent ID ${newId}`,"ok"); Pages.adminCustomerDetails(m,uid);
+            await logAdmin(missingId?"PRL_ID_CREATED":"PRL_ID_CHANGED_BY_REQUEST",uid,u.prlUserId||null,newId,rs); toast(`Assigned ${newId}!`,"ok"); Pages.adminCustomerDetails(m,uid);
           } catch(err){ toast(err.message,"err"); }
         });
         document.getElementById("umf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); await updateDoc(doc(db,"users",uid),{fullName:String(fd.get("n")).trim(),status:String(fd.get("st"))}); await logAdmin("USER_MODERATION",uid,u.status,fd.get("st"),String(fd.get("rs"))); toast("Updated.","ok"); Pages.adminCustomerDetails(m,uid); };
-        document.getElementById("waf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), tp=String(fd.get("tp")), amt=round2(Number(fd.get("amt"))), rs=String(fd.get("rs")).trim(); await runTransaction(db,async tx=>{ const wR=doc(db,"coinWallets",uid), ws=await tx.get(wR), cur=ws.exists()?(ws.data().availableCoins||0):0, nxt=tp==="CREDIT"?round2(cur+amt):round2(cur-amt); if(nxt<0)throw new Error("Negative balance."); tx.set(wR,{uid,availableCoins:nxt,reservedCoins:ws.exists()?(ws.data().reservedCoins||0):0,status:"ACTIVE"},{merge:true}); tx.set(doc(collection(db,"coinLedger")),{uid,type:`ADMIN_${tp}`,amount:amt,referenceId:"ADMIN_ADJ",note:rs,createdAt:serverTimestamp()}); }); await logAdmin(`COIN_${tp}`,uid,w.availableCoins,amt,rs); toast("Wallet adjusted.","ok"); Pages.adminCustomerDetails(m,uid); };
+        document.getElementById("waf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), tp=String(fd.get("tp")), amt=r2(Number(fd.get("amt"))), rs=String(fd.get("rs")).trim(); await runTransaction(db,async tx=>{ const wR=doc(db,"coinWallets",uid), ws=await tx.get(wR), cur=ws.exists()?(ws.data().availableCoins||0):0, nxt=tp==="CREDIT"?r2(cur+amt):r2(cur-amt); if(nxt<0)throw new Error("Negative balance."); tx.set(wR,{uid,availableCoins:nxt,reservedCoins:ws.exists()?(ws.data().reservedCoins||0):0,status:"ACTIVE"},{merge:true}); tx.set(doc(collection(db,"coinLedger")),{uid,type:`ADMIN_${tp}`,amount:amt,referenceId:"ADMIN_ADJ",note:rs,createdAt:serverTimestamp()}); }); await logAdmin(`COIN_${tp}`,uid,w.availableCoins,amt,rs); toast("Wallet adjusted.","ok"); Pages.adminCustomerDetails(m,uid); };
       },
 
       async adminProducts(m) {
         if(!needAdmin(m)) return;
         const [pS,cS,bS]=await Promise.all([getDocs(collection(db,"products")),getDocs(collection(db,"categories")),getDocs(collection(db,"banners"))]);
         const prods=pS.docs.map(d=>({id:d.id,...d.data()})), cats=cS.docs.map(d=>({id:d.id,...d.data()})), bans=bS.docs.map(d=>({id:d.id,...d.data()}));
-        m.innerHTML = `<div class="card"><h3>Add / Edit Product</h3><form id="pf"><input type="hidden" name="id"/><div class="fg2"><input name="name" class="inp" required placeholder="Name *"/><input name="sku" class="inp" required placeholder="SKU *"/><input name="brand" class="inp" value="PRL" placeholder="Brand"/><input name="cat" class="inp" required list="cdl" placeholder="Category *"/><input type="number" step="0.01" name="mrp" class="inp" required placeholder="Regular Price *"/><input type="number" step="0.01" name="sp" class="inp" required placeholder="Selling Price *"/><input type="number" name="stk" class="inp" required value="10" placeholder="Stock *"/><input type="number" step="0.01" name="ship" class="inp" value="49" placeholder="Shipping ₹"/><select name="feat" class="sel"><option value="false">Not Featured</option><option value="true">Featured</option></select><select name="st" class="sel"><option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option></select></div><datalist id="cdl">${cats.map(c=>`<option value="${esc(c.name)}">`).join("")}</datalist><textarea name="desc" class="txt" style="margin-top:8px;" required placeholder="Description *"></textarea><textarea name="spec" class="txt" style="margin-top:8px;" placeholder="Specifications"></textarea><textarea name="imgs" class="txt" style="margin-top:8px;" required placeholder="1–5 HTTPS Image URLs (comma-separated) *"></textarea><div class="g2" style="margin-top:8px;"><button type="submit" class="btn btn-p">Save Product</button><button type="button" id="pvi" class="btn btn-o">Preview URLs</button></div></form><div id="ipv" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;"></div></div>
-          <div class="card"><h3>Categories &amp; Promo Banners</h3><form id="cf" style="display:flex;gap:6px;margin-bottom:8px;"><input name="cn" class="inp" required placeholder="New Category"/><button class="btn btn-d btn-sm">Add</button></form><div style="margin-bottom:10px;">${cats.map(c=>`<span class="bdg b-g" style="margin:2px;">${esc(c.name)} <button class="dc" data-id="${esc(c.id)}" style="border:none;background:none;">&times;</button></span>`).join("")}</div><form id="bf" class="fg2"><input name="bt" class="inp" required placeholder="Banner Title"/><input name="bs" class="inp" required placeholder="Subtitle"/><button class="btn btn-p btn-sm" style="grid-column:1/-1;">Add Banner</button></form>${bans.map(b=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;"><span>${esc(b.title)}</span><button class="btn btn-err btn-sm db" data-id="${esc(b.id)}">Del</button></div>`).join("")}</div>
-          <h3>Products (${prods.length})</h3>${prods.map(p=>`<div class="card" style="display:flex;gap:10px;align-items:center;"><img src="${esc(safeImg(p.images&&p.images[0]))}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" onerror="this.src='${FALLBACK}'"/><div style="flex:1;"><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--muted);">${money(p.sellingPrice)} &bull; Stk: ${p.stock}</div></div><button class="btn btn-o btn-sm ep" data-id="${esc(p.id)}">Edit</button><button class="btn btn-err btn-sm dp" data-id="${esc(p.id)}">Del</button></div>`).join("")}`;
-        document.getElementById("pvi").onclick=async()=>{ const u=document.getElementById("pf").imgs.value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,5), r=await Promise.all(u.map(checkImgUrl)); document.getElementById("ipv").innerHTML=u.map((x,i)=>`<img src="${esc(x)}" style="width:52px;height:52px;object-fit:cover;border-radius:6px;border:2px solid ${r[i]?"var(--ok)":"var(--err)"};" onerror="this.src='${FALLBACK}'"/>`).join(""); };
-        document.getElementById("pf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), imgs=String(fd.get("imgs")).split(",").map(s=>s.trim()).filter(Boolean); if(imgs.length<1||imgs.length>5||!imgs.every(isHttps)){toast("1–5 HTTPS URLs only.","err");return;} const pid=String(fd.get("id")||"").trim(), d={name:String(fd.get("name")).trim(),sku:String(fd.get("sku")).trim(),brand:String(fd.get("brand")).trim(),category:String(fd.get("cat")).trim(),regularPrice:Number(fd.get("mrp")),sellingPrice:Number(fd.get("sp")),stock:parseInt(fd.get("stk"),10)||0,shippingCharge:Number(fd.get("ship"))||0,featured:fd.get("feat")==="true",status:String(fd.get("st")),description:String(fd.get("desc")).trim(),specifications:String(fd.get("spec")||"").trim(),images:imgs}; if(pid){await updateDoc(doc(db,"products",pid),d); await logAdmin("PRODUCT_UPDATED",null,null,pid,"Admin edit");}else{const r=await addDoc(collection(db,"products"),{...d,createdAt:serverTimestamp()}); await logAdmin("PRODUCT_CREATED",null,null,r.id,"Admin add");} toast("Saved!","ok"); Pages.adminProducts(m); };
-        m.querySelectorAll(".ep").forEach(b=>b.onclick=()=>{ const p=prods.find(x=>x.id===b.dataset.id), f=document.getElementById("pf"); f.id.value=p.id; f.name.value=p.name; f.sku.value=p.sku||""; f.brand.value=p.brand||"PRL"; f.cat.value=p.category||""; f.mrp.value=p.regularPrice; f.sp.value=p.sellingPrice; f.stk.value=p.stock; f.ship.value=p.shippingCharge??49; f.feat.value=String(!!p.featured); f.st.value=p.status||"ACTIVE"; f.desc.value=p.description||""; f.spec.value=p.specifications||""; f.imgs.value=(p.images||[]).join(", "); window.scrollTo(0,0); });
-        m.querySelectorAll(".dp").forEach(b=>b.onclick=async()=>{ if(!confirm("Delete?"))return; await deleteDoc(doc(db,"products",b.dataset.id)); Pages.adminProducts(m); });
+        let editImgs=[];
+        const drawImgs=()=>{
+          document.getElementById("img-list").innerHTML=editImgs.map((u,i)=>`<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;background:var(--s2);padding:6px;border-radius:8px;"><img src="${esc(u)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;" onerror="this.src='${FALLBACK}'"/><span style="flex:1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u)}</span><button type="button" class="btn btn-o btn-sm im-up" data-i="${i}">↑</button><button type="button" class="btn btn-o btn-sm im-dn" data-i="${i}">↓</button><button type="button" class="btn btn-err btn-sm im-rm" data-i="${i}">&times;</button></div>`).join("")||'<div style="font-size:12px;color:var(--mut);">Add 1 to 5 HTTPS image URLs below.</div>';
+          document.querySelectorAll(".im-up").forEach(b=>b.onclick=()=>{ const i=Number(b.dataset.i); if(i>0){ [editImgs[i-1],editImgs[i]]=[editImgs[i],editImgs[i-1]]; drawImgs(); } });
+          document.querySelectorAll(".im-dn").forEach(b=>b.onclick=()=>{ const i=Number(b.dataset.i); if(i<editImgs.length-1){ [editImgs[i+1],editImgs[i]]=[editImgs[i],editImgs[i+1]]; drawImgs(); } });
+          document.querySelectorAll(".im-rm").forEach(b=>b.onclick=()=>{ editImgs.splice(Number(b.dataset.i),1); drawImgs(); });
+        };
+        m.innerHTML=`<div class="card"><h3>Add / Edit Product</h3><form id="pf"><input type="hidden" name="id"/><div class="fg2"><input name="name" class="inp" required placeholder="Name *"/><input name="sku" class="inp" required placeholder="SKU *"/><input name="cat" class="inp" required list="cdl" placeholder="Category *"/><input type="number" step="0.01" name="mrp" class="inp" required placeholder="Original Price *"/><input type="number" step="0.01" name="sp" class="inp" required placeholder="Selling Price *"/><input type="number" name="stk" class="inp" required value="10" placeholder="Stock *"/><input type="number" step="0.01" name="ship" class="inp" value="49" placeholder="Shipping ₹"/><select name="feat" class="sel"><option value="false">Not Featured</option><option value="true">Featured</option></select><select name="st" class="sel"><option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option></select></div><datalist id="cdl">${cats.map(c=>`<option value="${esc(c.name)}">`).join("")}</datalist><textarea name="desc" class="txt" style="margin-top:8px;" required placeholder="Description *"></textarea><textarea name="spec" class="txt" style="margin-top:8px;" placeholder="Specifications"></textarea>
+          <div style="margin-top:8px;"><span class="lbl">Product Images (1–5 HTTPS URLs, Reorderable)</span><div id="img-list" style="margin-top:6px;"></div><div style="display:flex;gap:6px;"><input id="new-img-u" class="inp" placeholder="https://..."/><button type="button" id="add-img-b" class="btn btn-d btn-sm">Add URL</button></div></div>
+          <button type="submit" class="btn btn-p btn-blk" style="margin-top:10px;">Save Product</button></form></div>
+          <div class="card"><h3>Categories &amp; Banners</h3><form id="cf" style="display:flex;gap:6px;margin-bottom:8px;"><input name="cn" class="inp" required placeholder="New Category"/><button class="btn btn-d btn-sm">Add</button></form><div style="margin-bottom:10px;">${cats.map(c=>`<span class="bdg b-g" style="margin:2px;">${esc(c.name)} <button class="dc" data-id="${esc(c.id)}" style="border:none;background:none;">&times;</button></span>`).join("")}</div><form id="bf" class="fg2"><input name="bt" class="inp" required placeholder="Banner Title"/><input name="bs" class="inp" required placeholder="Subtitle"/><button class="btn btn-p btn-sm" style="grid-column:1/-1;">Add Banner</button></form>${bans.map(b=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;"><span>${esc(b.title)}</span><button class="btn btn-err btn-sm db" data-id="${esc(b.id)}">Del</button></div>`).join("")}</div>
+          <h3>Products (${prods.length})</h3>${prods.map(p=>`<div class="card" style="display:flex;gap:10px;align-items:center;"><img src="${esc(safeImg(p.images&&p.images[0]))}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;" onerror="this.src='${FALLBACK}'"/><div style="flex:1;"><strong>${esc(p.name)}</strong><div style="font-size:12px;color:var(--mut);">${money(p.sellingPrice)} &bull; Stk: ${p.stock}</div></div><button class="btn btn-o btn-sm ep" data-id="${esc(p.id)}">Edit</button><button class="btn btn-err btn-sm dp" data-id="${esc(p.id)}">Del</button></div>`).join("")}`;
+        drawImgs();
+        document.getElementById("add-img-b").onclick=async()=>{ const u=document.getElementById("new-img-u").value.trim(); if(!isHttps(u)){toast("Must be valid HTTPS URL.","err");return;} if(editImgs.length>=5){toast("Maximum 5 images allowed.","err");return;} const ok=await checkImg(u); if(!ok) toast("Warning: Image failed preview check, using fallback if broken.","info"); editImgs.push(u); document.getElementById("new-img-u").value=""; drawImgs(); };
+        document.getElementById("pf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); if(editImgs.length<1||editImgs.length>5){toast("Add 1 to 5 HTTPS images.","err");return;} const pid=String(fd.get("id")||"").trim(), d={name:String(fd.get("name")).trim(),sku:String(fd.get("sku")).trim(),category:String(fd.get("cat")).trim(),originalPrice:Number(fd.get("mrp")),regularPrice:Number(fd.get("mrp")),sellingPrice:Number(fd.get("sp")),stock:parseInt(fd.get("stk"),10)||0,shippingCharge:Number(fd.get("ship"))||0,featured:fd.get("feat")==="true",status:String(fd.get("st")),description:String(fd.get("desc")).trim(),specifications:String(fd.get("spec")||"").trim(),images:[...editImgs]}; if(pid){await updateDoc(doc(db,"products",pid),d); await logAdmin("PRODUCT_UPDATED",pid,null,d.name,"Admin product edit");}else{const r=await addDoc(collection(db,"products"),{...d,createdAt:serverTimestamp()}); await logAdmin("PRODUCT_CREATED",r.id,null,d.name,"Admin product create");} toast("Product saved!","ok"); Pages.adminProducts(m); };
+        m.querySelectorAll(".ep").forEach(b=>b.onclick=()=>{ const p=prods.find(x=>x.id===b.dataset.id), f=document.getElementById("pf"); f.id.value=p.id; f.name.value=p.name; f.sku.value=p.sku||""; f.cat.value=p.category||""; f.mrp.value=p.originalPrice??p.regularPrice; f.sp.value=p.sellingPrice; f.stk.value=p.stock; f.ship.value=p.shippingCharge??49; f.feat.value=String(!!p.featured); f.st.value=p.status||"ACTIVE"; f.desc.value=p.description||""; f.spec.value=p.specifications||""; editImgs=[...(p.images||[])]; drawImgs(); window.scrollTo(0,0); });
+        m.querySelectorAll(".dp").forEach(b=>b.onclick=async()=>{ if(!confirm("Delete product?"))return; await deleteDoc(doc(db,"products",b.dataset.id)); await logAdmin("PRODUCT_DELETED",b.dataset.id,null,null,"Admin deleted product"); Pages.adminProducts(m); });
         document.getElementById("cf").onsubmit=async e=>{ e.preventDefault(); await addDoc(collection(db,"categories"),{name:String(new FormData(e.target).get("cn")).trim(),createdAt:serverTimestamp()}); Pages.adminProducts(m); };
         m.querySelectorAll(".dc").forEach(b=>b.onclick=async()=>{ await deleteDoc(doc(db,"categories",b.dataset.id)); Pages.adminProducts(m); });
         document.getElementById("bf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); await addDoc(collection(db,"banners"),{title:String(fd.get("bt")).trim(),subtitle:String(fd.get("bs")).trim(),active:true,createdAt:serverTimestamp()}); Pages.adminProducts(m); };
@@ -587,44 +617,58 @@
       async adminOrders(m) {
         if(!needAdmin(m)) return;
         const snap=await getDocs(collection(db,"orders")), list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
-        m.innerHTML = `<h2>Orders (${list.length})</h2>${list.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(o.orderId)}</strong>${bdg(o.paymentStatus)}</div><div style="font-size:12.5px;color:var(--muted);margin:4px 0 8px;">${esc(o.customerSnapshot?.fullName)} (${esc(o.customerSnapshot?.mobile)}) &bull; <strong>${money(o.finalAmount)}</strong></div><select class="sel os" data-id="${esc(o.id)}" data-old="${esc(o.orderStatus)}">${ORDER_STATES.map(s=>`<option ${o.orderStatus===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||'<div class="card">No orders.</div>'}`;
-        m.querySelectorAll(".os").forEach(s=>s.onchange=async()=>{ const r=prompt(`Reason to change to ${s.value}:`); if(!r){s.value=s.dataset.old;return;} await updateDoc(doc(db,"orders",s.dataset.id),{orderStatus:s.value}); await logAdmin("ORDER_STATUS",null,s.dataset.old,s.value,r); toast("Updated.","ok"); });
+        m.innerHTML=`<h2>Orders (${list.length})</h2>${list.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(o.orderId)}</strong>${bdg(o.paymentStatus)}</div><div style="font-size:12.5px;color:var(--mut);margin:4px 0 8px;">${esc(o.customerSnapshot?.fullName)} (${esc(o.customerSnapshot?.mobile)}) &bull; <strong>${money(o.finalAmount)}</strong></div><select class="sel os" data-id="${esc(o.id)}" data-old="${esc(o.orderStatus)}">${ORDER_STATES.map(s=>`<option ${o.orderStatus===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||'<div class="card">No orders.</div>'}`;
+        m.querySelectorAll(".os").forEach(s=>s.onchange=async()=>{ const r=prompt(`Reason to change to ${s.value}:`); if(!r){s.value=s.dataset.old;return;} await updateDoc(doc(db,"orders",s.dataset.id),{orderStatus:s.value}); await logAdmin("ORDER_STATUS",s.dataset.id,s.dataset.old,s.value,r); toast("Updated.","ok"); });
       },
 
       async adminPayments(m) {
         if(!needAdmin(m)) return;
         const [pS,oS]=await Promise.all([getDocs(collection(db,"payments")),getDocs(collection(db,"orders"))]);
         const pays=pS.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt)), cods=oS.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.paymentMethod==="COD"&&o.paymentStatus!=="PAID");
-        m.innerHTML = `<h2>UPI Payments (${pays.length})</h2>${pays.map(p=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(p.orderId)}</strong>${bdg(p.status)}</div><div>UTR: <strong>${esc(p.utr)}</strong> &bull; ${money(p.amount)}</div>${p.status==="PENDING_VERIFICATION"?`<div class="g2" style="margin-top:8px;"><button class="btn btn-ok btn-sm vp" data-a="VERIFIED" data-p="${esc(p.id)}" data-o="${esc(p.orderDocId)}">Approve</button><button class="btn btn-err btn-sm vp" data-a="REJECTED" data-p="${esc(p.id)}" data-o="${esc(p.orderDocId)}">Reject</button></div>`:""}</div>`).join("")}
-          <h3>Unpaid COD (${cods.length})</h3>${cods.map(o=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><span><strong>${esc(o.orderId)}</strong> — ${money(o.finalAmount)}</span><button class="btn btn-ok btn-sm mc" data-o="${esc(o.id)}">Collected</button></div>`).join("")}`;
-        m.querySelectorAll(".vp").forEach(b=>b.onclick=async()=>{ const a=b.dataset.a, r=prompt(`Reason for ${a}:`); if(!r)return; const bt=writeBatch(db); bt.update(doc(db,"payments",b.dataset.p),{status:a,verifiedBy:S.user.uid,verifiedAt:serverTimestamp()}); bt.update(doc(db,"orders",b.dataset.o),{paymentStatus:a==="VERIFIED"?"PAID":"REJECTED",orderStatus:a==="VERIFIED"?"CONFIRMED":"CANCELLED"}); await bt.commit(); await logAdmin("PAYMENT_"+a,null,null,b.dataset.o,r); toast("Updated.","ok"); Pages.adminPayments(m); });
-        m.querySelectorAll(".mc").forEach(b=>b.onclick=async()=>{ const r=prompt("Cash note:"); if(!r)return; await updateDoc(doc(db,"orders",b.dataset.o),{paymentStatus:"PAID",orderStatus:"COMPLETED"}); await logAdmin("COD_COLLECTED",null,null,b.dataset.o,r); toast("Marked paid.","ok"); Pages.adminPayments(m); });
+        m.innerHTML=`<h2>UPI Payments (${pays.length})</h2>${pays.map(p=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(p.orderId)}</strong>${bdg(p.status)}</div><div>UTR: <strong>${esc(p.utr)}</strong> &bull; ${money(p.amount)}</div>${p.status==="PENDING_VERIFICATION"?`<div class="g2" style="margin-top:8px;"><button class="btn btn-ok btn-sm vp" data-a="VERIFIED" data-p="${esc(p.id)}" data-o="${esc(p.orderDocId)}">Approve</button><button class="btn btn-err btn-sm vp" data-a="REJECTED" data-p="${esc(p.id)}" data-o="${esc(p.orderDocId)}">Reject</button></div>`:""}</div>`).join("")}<h3>Unpaid COD (${cods.length})</h3>${cods.map(o=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><span><strong>${esc(o.orderId)}</strong> — ${money(o.finalAmount)}</span><button class="btn btn-ok btn-sm mc" data-o="${esc(o.id)}">Collected</button></div>`).join("")}`;
+        m.querySelectorAll(".vp").forEach(b=>b.onclick=async()=>{ const a=b.dataset.a, r=prompt(`Reason for ${a}:`); if(!r)return; const bt=writeBatch(db); bt.update(doc(db,"payments",b.dataset.p),{status:a,verifiedBy:S.user.uid,verifiedAt:serverTimestamp()}); bt.update(doc(db,"orders",b.dataset.o),{paymentStatus:a==="VERIFIED"?"PAID":"REJECTED",orderStatus:a==="VERIFIED"?"CONFIRMED":"CANCELLED"}); await bt.commit(); await logAdmin("PAYMENT_"+a,b.dataset.o,null,a,r); toast("Updated.","ok"); Pages.adminPayments(m); });
+        m.querySelectorAll(".mc").forEach(b=>b.onclick=async()=>{ const r=prompt("Cash collection note:"); if(!r)return; await updateDoc(doc(db,"orders",b.dataset.o),{paymentStatus:"PAID",orderStatus:"COMPLETED"}); await logAdmin("COD_COLLECTED",b.dataset.o,null,"PAID",r); toast("COD paid.","ok"); Pages.adminPayments(m); });
       },
 
       async adminTransfers(m) {
         if(!needAdmin(m)) return;
         const [tS,iS]=await Promise.all([getDocs(collection(db,"coinTransfers")),getDocs(collection(db,"invitations"))]);
         const trs=tS.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt)), invs=iS.docs.map(d=>({id:d.id,...d.data()}));
-        m.innerHTML = `<h2>Coin Transfers (${trs.length})</h2>${trs.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.requestId)}</strong>${bdg(t.status)}</div><div style="font-size:13px;margin:4px 0;">${esc(t.senderName)} &rarr; ${esc(t.receiverName||t.recipientMobile)} : <strong>${coins(t.amount)}</strong></div>${t.releaseAfter?`<div style="font-size:11.5px;color:var(--muted);">Hold ends: ${fmtDate(t.releaseAfter)}</div>`:""}<div class="g2" style="margin-top:8px;">${t.status==="ACCEPTED"?`<button class="btn btn-ok btn-sm rt" data-id="${esc(t.id)}">Release Coins</button>`:""}${["WAITING_FOR_RECEIVER","ACCEPTED","REJECTED","PENDING_REGISTRATION"].includes(t.status)?`<button class="btn btn-err btn-sm rf" data-id="${esc(t.id)}">Refund Sender</button>`:""}</div></div>`).join("")}
-          <h3>Unregistered Invitations (${invs.length})</h3>${invs.map(i=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${esc(i.requestId)}</strong><div style="font-size:12px;">Mob: ${esc(i.recipientMobile)} &bull; ${coins(i.amount)}</div>${bdg(i.status)}</div>${i.status==="PENDING_REGISTRATION"?`<button class="btn btn-d btn-sm si" data-id="${esc(i.id)}">Mark Invite Sent</button>`:""}</div>`).join("")}`;
-        m.querySelectorAll(".rt").forEach(b=>b.onclick=async()=>{ const r=prompt("Release reason:"); if(!r)return; await runTransaction(db,async tx=>{ const trR=doc(db,"coinTransfers",b.dataset.id), tr=(await tx.get(trR)).data(); if(tr.status!=="ACCEPTED")throw new Error("Not ACCEPTED."); const sW=doc(db,"coinWallets",tr.senderUid), rW=doc(db,"coinWallets",tr.receiverUid), [ss,rs]=await Promise.all([tx.get(sW),tx.get(rW)]), amt=round2(tr.amount); tx.update(sW,{reservedCoins:Math.max(0,round2((ss.data().reservedCoins||0)-amt)),totalSent:round2((ss.data().totalSent||0)+amt)}); tx.set(rW,{uid:tr.receiverUid,availableCoins:round2((rs.exists()?rs.data().availableCoins:0)+amt),totalReceived:round2((rs.exists()?rs.data().totalReceived:0)+amt)},{merge:true}); tx.update(trR,{status:"RELEASED",releasedAt:serverTimestamp(),releasedBy:S.user.uid}); tx.set(doc(collection(db,"coinLedger")),{uid:tr.senderUid,type:"TRANSFER_SENT",amount:amt,referenceId:tr.requestId,note:`To ${tr.receiverName}`,createdAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:tr.receiverUid,type:"TRANSFER_RECEIVED",amount:amt,referenceId:tr.requestId,note:`From ${tr.senderName}`,createdAt:serverTimestamp()}); }); await logAdmin("TRANSFER_RELEASED",null,null,b.dataset.id,r); toast("Released!","ok"); Pages.adminTransfers(m); });
-        m.querySelectorAll(".rf").forEach(b=>b.onclick=async()=>{ const r=prompt("Refund reason:"); if(!r)return; await runTransaction(db,async tx=>{ const trR=doc(db,"coinTransfers",b.dataset.id), tr=(await tx.get(trR)).data(); if(["RELEASED","REFUNDED"].includes(tr.status))throw new Error("Finalized."); const sW=doc(db,"coinWallets",tr.senderUid), ss=await tx.get(sW), amt=round2(tr.amount); tx.update(sW,{reservedCoins:Math.max(0,round2((ss.data().reservedCoins||0)-amt)),availableCoins:round2((ss.data().availableCoins||0)+amt)}); tx.update(trR,{status:"REFUNDED",refundedAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:tr.senderUid,type:"TRANSFER_REFUND",amount:amt,referenceId:tr.requestId,note:r,createdAt:serverTimestamp()}); }); await logAdmin("TRANSFER_REFUNDED",null,null,b.dataset.id,r); toast("Refunded.","info"); Pages.adminTransfers(m); });
-        m.querySelectorAll(".si").forEach(b=>b.onclick=async()=>{ await updateDoc(doc(db,"invitations",b.dataset.id),{manualInviteSentAt:serverTimestamp(),invitedBy:S.user.uid}); toast("Marked manual invitation sent.","info"); Pages.adminTransfers(m); });
+        m.innerHTML=`<h2>Coin Transfers (${trs.length})</h2>${trs.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.requestId)}</strong>${bdg(t.status)}</div><div style="font-size:13px;margin:4px 0;">${esc(t.senderName)} &rarr; ${esc(t.receiverName||t.recipientMobile)} : <strong>${coins(t.amount)}</strong></div>${t.releaseAfter?`<div style="font-size:11.5px;color:var(--mut);">Hold ends: ${fmtDate(t.releaseAfter)}</div>`:""}<div class="g2" style="margin-top:8px;">${t.status==="ACCEPTED"?`<button class="btn btn-ok btn-sm rt" data-id="${esc(t.id)}">Release Coins</button>`:""}${["WAITING_FOR_RECEIVER","ACCEPTED","REJECTED","PENDING_REGISTRATION"].includes(t.status)?`<button class="btn btn-err btn-sm rf" data-id="${esc(t.id)}">Refund Sender</button>`:""}</div></div>`).join("")}<h3>Unregistered Invitations (${invs.length})</h3>${invs.map(i=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${esc(i.requestId)}</strong><div style="font-size:12px;">Mob: ${esc(i.recipientMobile)} &bull; ${coins(i.amount)}</div>${bdg(i.status)}</div>${i.status==="PENDING_REGISTRATION"?`<button class="btn btn-d btn-sm si" data-id="${esc(i.id)}">Invite Sent</button>`:""}</div>`).join("")}`;
+        m.querySelectorAll(".rt").forEach(b=>b.onclick=async()=>{ const r=prompt("Release reason:"); if(!r)return; await runTransaction(db,async tx=>{ const trR=doc(db,"coinTransfers",b.dataset.id), tr=(await tx.get(trR)).data(); if(tr.status!=="ACCEPTED")throw new Error("Not ACCEPTED."); const sW=doc(db,"coinWallets",tr.senderUid), rW=doc(db,"coinWallets",tr.receiverUid), [ss,rs]=await Promise.all([tx.get(sW),tx.get(rW)]), amt=r2(tr.amount); tx.update(sW,{reservedCoins:Math.max(0,r2((ss.data().reservedCoins||0)-amt)),totalSent:r2((ss.data().totalSent||0)+amt)}); tx.set(rW,{uid:tr.receiverUid,availableCoins:r2((rs.exists()?rs.data().availableCoins:0)+amt),totalReceived:r2((rs.exists()?rs.data().totalReceived:0)+amt)},{merge:true}); tx.update(trR,{status:"RELEASED",releasedAt:serverTimestamp(),releasedBy:S.user.uid}); tx.set(doc(collection(db,"coinLedger")),{uid:tr.senderUid,type:"TRANSFER_SENT",amount:amt,referenceId:tr.requestId,note:`To ${tr.receiverName}`,createdAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:tr.receiverUid,type:"TRANSFER_RECEIVED",amount:amt,referenceId:tr.requestId,note:`From ${tr.senderName}`,createdAt:serverTimestamp()}); }); await logAdmin("TRANSFER_RELEASED",b.dataset.id,null,"RELEASED",r); toast("Released!","ok"); Pages.adminTransfers(m); });
+        m.querySelectorAll(".rf").forEach(b=>b.onclick=async()=>{ const r=prompt("Refund reason:"); if(!r)return; await runTransaction(db,async tx=>{ const trR=doc(db,"coinTransfers",b.dataset.id), tr=(await tx.get(trR)).data(); if(["RELEASED","REFUNDED"].includes(tr.status))throw new Error("Finalized."); const sW=doc(db,"coinWallets",tr.senderUid), ss=await tx.get(sW), amt=r2(tr.amount); tx.update(sW,{reservedCoins:Math.max(0,r2((ss.data().reservedCoins||0)-amt)),availableCoins:r2((ss.data().availableCoins||0)+amt)}); tx.update(trR,{status:"REFUNDED",refundedAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:tr.senderUid,type:"TRANSFER_REFUND",amount:amt,referenceId:tr.requestId,note:r,createdAt:serverTimestamp()}); }); await logAdmin("TRANSFER_REFUNDED",b.dataset.id,null,"REFUNDED",r); toast("Refunded.","info"); Pages.adminTransfers(m); });
+        m.querySelectorAll(".si").forEach(b=>b.onclick=async()=>{ await updateDoc(doc(db,"invitations",b.dataset.id),{manualInviteSentAt:serverTimestamp(),invitedBy:S.user.uid}); toast("Marked manual invitation sent (no SMS provider integrated).","info"); Pages.adminTransfers(m); });
       },
 
       async adminReferrals(m) {
         if(!needAdmin(m)) return;
-        const [rS,oS]=await Promise.all([getDocs(collection(db,"referrals")),getDocs(collection(db,"orders"))]), refs=rS.docs.map(d=>({id:d.id,...d.data()})), ords=oS.docs.map(d=>({id:d.id,...d.data()}));
-        m.innerHTML = `<h2>Referrals (${refs.length})</h2>${refs.map(r=>{ const q=ords.find(o=>o.uid===r.newUserUid&&["DELIVERED","COMPLETED"].includes(o.orderStatus)&&o.paymentStatus==="PAID"); return `<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(r.newUserName)}</strong>${bdg(r.status)}</div><div style="font-size:12px;color:var(--muted);">Referrer: ${esc(r.referrerUid)} &bull; Order: ${q?esc(q.orderId):"None eligible"}</div>${r.status!=="REWARDED"&&q?`<button class="btn btn-ok btn-sm btn-blk rr" style="margin-top:8px;" data-id="${esc(r.id)}" data-o="${esc(q.orderId)}">Credit 100 / 25 PRL</button>`:""}</div>`; }).join("")||'<div class="card">No referrals.</div>'}`;
-        m.querySelectorAll(".rr").forEach(b=>b.onclick=async()=>{ const rs=prompt("Audit reason:"); if(!rs)return; const rA=Number(S.settings?.referrerReward||100), nA=Number(S.settings?.newUserReward||25); await runTransaction(db,async tx=>{ const rR=doc(db,"referrals",b.dataset.id), rf=(await tx.get(rR)).data(); if(rf.status==="REWARDED"||rf.referrerUid===rf.newUserUid)throw new Error("Ineligible."); const w1=doc(db,"coinWallets",rf.referrerUid), w2=doc(db,"coinWallets",rf.newUserUid), [s1,s2]=await Promise.all([tx.get(w1),tx.get(w2)]); tx.set(w1,{availableCoins:round2((s1.data()?.availableCoins||0)+rA),totalReferralCoins:round2((s1.data()?.totalReferralCoins||0)+rA)},{merge:true}); tx.set(w2,{availableCoins:round2((s2.data()?.availableCoins||0)+nA),totalReferralCoins:round2((s2.data()?.totalReferralCoins||0)+nA)},{merge:true}); tx.update(rR,{status:"REWARDED",qualifyingOrderId:b.dataset.o,rewardedAt:serverTimestamp()}); tx.set(doc(collection(db,"referralRewards")),{referralId:b.dataset.id,referrerUid:rf.referrerUid,newUserUid:rf.newUserUid,orderId:b.dataset.o,createdAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:rf.referrerUid,type:"REFERRAL_BONUS",amount:rA,referenceId:b.dataset.o,note:"Referrer",createdAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:rf.newUserUid,type:"WELCOME_REFERRAL_BONUS",amount:nA,referenceId:b.dataset.o,note:"New user",createdAt:serverTimestamp()}); }); await logAdmin("REFERRAL_REWARDED",null,null,b.dataset.id,rs); toast("Credited!","ok"); Pages.adminReferrals(m); });
+        const [rS,oS,uS]=await Promise.all([getDocs(collection(db,"referrals")),getDocs(collection(db,"orders")),getDocs(collection(db,"users"))]);
+        const refs=rS.docs.map(d=>({id:d.id,...d.data()})), ords=oS.docs.map(d=>({id:d.id,...d.data()})), uMap=new Map(uS.docs.map(d=>[d.id,d.data()])), days=Number(S.settings?.referralDays||7);
+        m.innerHTML=`<h2>Referrals (${refs.length})</h2>${refs.map(r=>{ const nu=uMap.get(r.newUserUid), regMs=msOf(nu?.createdAt), q=ords.find(o=>o.uid===r.newUserUid&&["DELIVERED","COMPLETED"].includes(o.orderStatus)&&o.paymentStatus==="PAID"&&(!regMs||msOf(o.createdAt)<=regMs+days*86400000)); return `<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(r.newUserName)}</strong>${bdg(r.status)}</div><div style="font-size:12px;color:var(--mut);">Referrer: ${esc(r.referrerUid)} &bull; Eligible Order (${days}d window): ${q?esc(q.orderId):"None eligible"}</div>${r.status==="PENDING_ELIGIBILITY"?`<div class="g2" style="margin-top:8px;">${q?`<button class="btn btn-ok btn-sm rr" data-id="${esc(r.id)}" data-o="${esc(q.orderId)}">Approve ${S.settings?.referrerReward||100}/${S.settings?.newUserReward||25}</button>`:""}<button class="btn btn-err btn-sm rj" data-id="${esc(r.id)}">Reject</button></div>`:""}</div>`; }).join("")||'<div class="card">No referrals.</div>'}`;
+        m.querySelectorAll(".rr").forEach(b=>b.onclick=async()=>{ const rs=prompt("Approval reason:"); if(!rs)return; const rA=Number(S.settings?.referrerReward||100), nA=Number(S.settings?.newUserReward||25); await runTransaction(db,async tx=>{ const rR=doc(db,"referrals",b.dataset.id), rf=(await tx.get(rR)).data(); if(rf.status==="REWARDED"||rf.referrerUid===rf.newUserUid)throw new Error("Ineligible."); const w1=doc(db,"coinWallets",rf.referrerUid), w2=doc(db,"coinWallets",rf.newUserUid), [s1,s2]=await Promise.all([tx.get(w1),tx.get(w2)]); tx.set(w1,{availableCoins:r2((s1.data()?.availableCoins||0)+rA),totalReferralCoins:r2((s1.data()?.totalReferralCoins||0)+rA)},{merge:true}); tx.set(w2,{availableCoins:r2((s2.data()?.availableCoins||0)+nA),totalReferralCoins:r2((s2.data()?.totalReferralCoins||0)+nA)},{merge:true}); tx.update(rR,{status:"REWARDED",qualifyingOrderId:b.dataset.o,rewardedAt:serverTimestamp()}); tx.set(doc(collection(db,"referralRewards")),{referralId:b.dataset.id,referrerUid:rf.referrerUid,newUserUid:rf.newUserUid,orderId:b.dataset.o,createdAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:rf.referrerUid,type:"REFERRAL_BONUS",amount:rA,referenceId:b.dataset.o,note:"Referrer",createdAt:serverTimestamp()}); tx.set(doc(collection(db,"coinLedger")),{uid:rf.newUserUid,type:"WELCOME_REFERRAL_BONUS",amount:nA,referenceId:b.dataset.o,note:"New user",createdAt:serverTimestamp()}); }); await logAdmin("REFERRAL_REWARDED",b.dataset.id,null,"REWARDED",rs); toast("Rewards credited!","ok"); Pages.adminReferrals(m); });
+        m.querySelectorAll(".rj").forEach(b=>b.onclick=async()=>{ const rs=prompt("Rejection reason:"); if(!rs)return; await updateDoc(doc(db,"referrals",b.dataset.id),{status:"REJECTED",rejectionReason:rs}); await logAdmin("REFERRAL_REJECTED",b.dataset.id,null,"REJECTED",rs); toast("Rejected.","info"); Pages.adminReferrals(m); });
+      },
+
+      async adminNotifications(m) {
+        if(!needAdmin(m)) return;
+        const uS=await getDocs(collection(db,"users")), users=uS.docs.map(d=>({id:d.id,...d.data()}));
+        m.innerHTML=`<div class="card"><h2>Send Notification</h2><form id="nf"><div class="fg"><label class="lbl">Target User *</label><select name="uid" class="sel" required><option value="ALL">ALL USERS (${users.length})</option>${users.map(u=>`<option value="${esc(u.id)}">${esc(u.fullName)} (${esc(u.prlUserId||u.email)})</option>`).join("")}</select></div><div class="fg"><label class="lbl">Title *</label><input name="t" class="inp" required/></div><div class="fg"><label class="lbl">Message *</label><textarea name="msg" class="txt" required></textarea></div><button class="btn btn-p btn-blk">Send Alert</button></form></div>`;
+        document.getElementById("nf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), uid=String(fd.get("uid")), t=String(fd.get("t")).trim(), msg=String(fd.get("msg")).trim(), bt=writeBatch(db); (uid==="ALL"?users:[{id:uid}]).forEach(u=>bt.set(doc(collection(db,"notifications")),{uid:u.id,title:t,message:msg,link:"#/notifications",read:false,createdAt:serverTimestamp()})); await bt.commit(); toast("Notification(s) sent!","ok"); e.target.reset(); };
+      },
+
+      async adminSupport(m) {
+        if(!needAdmin(m)) return;
+        const snap=await getDocs(collection(db,"supportTickets")), list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>msOf(b.createdAt)-msOf(a.createdAt));
+        m.innerHTML=`<h2>Support Tickets (${list.length})</h2>${list.map(t=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${esc(t.subject)}</strong>${bdg(t.status)}</div><div style="font-size:12px;color:var(--mut);margin:4px 0;">${esc(t.userName)} &bull; ${fmtDate(t.createdAt)}</div><p style="font-size:13px;margin:4px 0 8px;">${esc(t.message)}</p><button class="btn btn-d btn-sm sr" data-id="${esc(t.id)}">Reply &amp; Resolve</button></div>`).join("")||'<div class="card">No tickets.</div>'}`;
+        m.querySelectorAll(".sr").forEach(b=>b.onclick=async()=>{ const r=prompt("Reply:"); if(!r)return; await updateDoc(doc(db,"supportTickets",b.dataset.id),{adminReply:r.trim(),status:"RESOLVED"}); toast("Resolved.","ok"); Pages.adminSupport(m); });
       },
 
       async adminSettings(m) {
         if(!needAdmin(m)) return;
         const st=S.settings||{}, cS=await getDocs(collection(db,"coupons")), cpns=cS.docs.map(d=>({id:d.id,...d.data()}));
-        m.innerHTML = `<div class="card"><h3>Store, UPI &amp; COD Settings</h3><form id="stf"><div class="fg"><label class="lbl">UPI ID</label><input name="upi" class="inp" value="${esc(st.upiId||"")}"/></div><div class="fg"><label class="lbl">UPI QR HTTPS URL</label><input name="qr" class="inp" value="${esc(st.qrImageUrl||"")}"/></div><div class="fg"><label class="lbl">Account Name</label><input name="an" class="inp" value="${esc(st.accountName||"Pawan Retail Limited")}"/></div><div class="fg"><label class="lbl">Instructions</label><textarea name="ins" class="txt">${esc(st.instructions||"")}</textarea></div><div class="fg2"><div class="fg"><label class="lbl">COD</label><select name="cod" class="sel"><option value="true" ${st.codEnabled!==false?"selected":""}>Enabled</option><option value="false" ${st.codEnabled===false?"selected":""}>Disabled</option></select></div><div class="fg"><label class="lbl">Shipping ₹</label><input type="number" name="sh" class="inp" value="${st.defaultShipping??49}"/></div><div class="fg"><label class="lbl">Referrer PRL</label><input type="number" name="rr" class="inp" value="${st.referrerReward??100}"/></div><div class="fg"><label class="lbl">New User PRL</label><input type="number" name="nr" class="inp" value="${st.newUserReward??25}"/></div></div><button class="btn btn-p btn-blk">Save Settings</button></form></div>
+        m.innerHTML=`<div class="card"><h3>Store, UPI, COD &amp; Referral Settings</h3><form id="stf"><div class="fg"><label class="lbl">UPI ID</label><input name="upi" class="inp" value="${esc(st.upiId||"")}"/></div><div class="fg"><label class="lbl">UPI QR HTTPS URL</label><input name="qr" class="inp" value="${esc(st.qrImageUrl||"")}"/></div><div class="fg"><label class="lbl">Account Name</label><input name="an" class="inp" value="${esc(st.accountName||"Pawan Retail Limited")}"/></div><div class="fg"><label class="lbl">UPI Instructions</label><textarea name="ins" class="txt">${esc(st.instructions||"")}</textarea></div><div class="fg2"><select name="cod" class="sel"><option value="true" ${st.codEnabled!==false?"selected":""}>COD Enabled</option><option value="false" ${st.codEnabled===false?"selected":""}>COD Disabled</option></select><input type="number" name="sh" class="inp" value="${st.defaultShipping??49}" placeholder="Shipping ₹"/><input type="number" name="rr" class="inp" value="${st.referrerReward??100}" placeholder="Referrer PRL"/><input type="number" name="nr" class="inp" value="${st.newUserReward??25}" placeholder="New User PRL"/><input type="number" name="rd" class="inp" value="${st.referralDays??7}" placeholder="Eligibility Days"/></div><button class="btn btn-p btn-blk" style="margin-top:8px;">Save Settings</button></form></div>
           <div class="card"><h3>Coupons</h3><form id="cpf" style="display:flex;gap:6px;margin-bottom:8px;"><input name="cd" class="inp" required placeholder="CODE100" style="text-transform:uppercase;"/><input type="number" name="da" class="inp" required placeholder="₹ Off"/><button class="btn btn-d btn-sm">Add</button></form>${cpns.map(c=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bdr);"><span><strong>${esc(c.id)}</strong> — ${money(c.discountAmount)}</span><button class="btn btn-err btn-sm dc" data-id="${esc(c.id)}">Del</button></div>`).join("")}</div>`;
-        document.getElementById("stf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), qr=String(fd.get("qr")||"").trim(); if(qr&&!isHttps(qr)){toast("HTTPS QR URL only.","err");return;} const nx={upiId:String(fd.get("upi")).trim(),qrImageUrl:qr,accountName:String(fd.get("an")).trim(),instructions:String(fd.get("ins")).trim(),codEnabled:fd.get("cod")==="true",defaultShipping:Number(fd.get("sh"))||0,referrerReward:Number(fd.get("rr"))||100,newUserReward:Number(fd.get("nr"))||25}; await setDoc(doc(db,"settings","store"),nx,{merge:true}); S.settings=nx; await logAdmin("SETTINGS_UPDATED",null,null,nx,"Settings updated"); toast("Saved!","ok"); };
+        document.getElementById("stf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), qr=String(fd.get("qr")||"").trim(); if(qr&&!isHttps(qr)){toast("HTTPS QR URL only.","err");return;} const nx={upiId:String(fd.get("upi")).trim(),qrImageUrl:qr,accountName:String(fd.get("an")).trim(),instructions:String(fd.get("ins")).trim(),codEnabled:fd.get("cod")==="true",defaultShipping:Number(fd.get("sh"))||0,referrerReward:Number(fd.get("rr"))||100,newUserReward:Number(fd.get("nr"))||25,referralDays:Number(fd.get("rd"))||7}; await setDoc(doc(db,"settings","store"),nx,{merge:true}); S.settings=nx; await logAdmin("SETTINGS_UPDATED","store",null,nx,"Settings updated"); toast("Saved!","ok"); };
         document.getElementById("cpf").onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target), cd=String(fd.get("cd")).trim().toUpperCase(); await setDoc(doc(db,"coupons",cd),{code:cd,discountAmount:Number(fd.get("da"))||0,active:true,createdAt:serverTimestamp()}); Pages.adminSettings(m); };
         m.querySelectorAll(".dc").forEach(b=>b.onclick=async()=>{ await deleteDoc(doc(db,"coupons",b.dataset.id)); Pages.adminSettings(m); });
       },
@@ -632,7 +676,7 @@
       async adminLogs(m) {
         if(!needAdmin(m)) return;
         const snap=await getDocs(collection(db,"adminLogs")), logs=snap.docs.map(d=>d.data()).sort((a,b)=>msOf(b.timestamp)-msOf(a.timestamp)).slice(0,40);
-        m.innerHTML = `<h2>Admin Activity Logs (${logs.length})</h2>${logs.map(l=>`<div class="card"><strong>${esc(l.actionType)}</strong><div style="font-size:12px;color:var(--muted);">Reason: ${esc(l.reason)}<br/>Target: ${esc(l.userUid||"—")} &bull; ${fmtDate(l.timestamp)}</div></div>`).join("")||'<div class="card">No logs yet.</div>'}`;
+        m.innerHTML=`<h2>Admin Activity Logs (${logs.length})</h2>${logs.map(l=>`<div class="card"><strong>${esc(l.action)}</strong><div style="font-size:12px;color:var(--mut);">Reason: ${esc(l.reason)}<br/>Target: ${esc(l.targetRecord||"—")} &bull; ${fmtDate(l.timestamp)}</div></div>`).join("")||'<div class="card">No logs yet.</div>'}`;
       }
     };
 
@@ -642,7 +686,8 @@
       try {
         switch(r){
           case "/home": await Pages.home(m); break;
-          case "/shop": case "/category": case "/search": await Pages.shop(m,raw); break;
+          case "/categories": await Pages.categories(m); break;
+          case "/shop": case "/search": await Pages.shop(m,raw); break;
           case "/product": await Pages.product(m,p); break;
           case "/login": Pages.login(m); break;
           case "/register": Pages.register(m,raw); break;
@@ -654,21 +699,23 @@
           case "/cart": await Pages.cart(m); break;
           case "/checkout": await Pages.checkout(m); break;
           case "/payment": await Pages.payment(m,raw); break;
+          case "/order-confirmation": await Pages.orderConfirmation(m,p); break;
           case "/orders": await Pages.orders(m); break;
           case "/order-details": await Pages.orderDetails(m,p); break;
+          case "/order-tracking": await Pages.orderTracking(m,p); break;
           case "/coin-wallet": await Pages.coinWallet(m); break;
           case "/send-coins": await Pages.sendCoins(m); break;
           case "/received-requests": await Pages.receivedRequests(m); break;
           case "/sent-requests": await Pages.sentRequests(m); break;
           case "/coin-history": await Pages.coinHistory(m); break;
-          case "/referral": await Pages.referral(m); break;
+          case "/referral": await Pages.referral(m,false); break;
+          case "/referral-history": await Pages.referral(m,true); break;
           case "/notifications": await Pages.notifications(m); break;
-          case "/about": Pages.staticPage(m,"About PRL","Pawan Retail Limited mobile-first enterprise marketplace."); break;
-          case "/contact": Pages.staticPage(m,"Contact Us","support@pawanretail.com — Pawan Retail Limited."); break;
-          case "/privacy": Pages.staticPage(m,"Privacy Policy","Passwords are protected by Firebase Auth and never stored in Firestore."); break;
-          case "/terms": Pages.staticPage(m,"Terms & Conditions","All orders are subject to stock and manual payment verification."); break;
-          case "/returns": Pages.staticPage(m,"Returns Policy","Request returns from Order Details on delivered orders."); break;
-          case "/shipping": Pages.staticPage(m,"Shipping Policy","Standard shipping charges apply per product."); break;
+          case "/support": await Pages.support(m); break;
+          case "/about": Pages.staticPage(m,"About Pawan Retail Limited","Pawan Retail Limited (PRL) is a mobile-first enterprise e-commerce marketplace powered by Firebase Authentication and Cloud Firestore."); break;
+          case "/privacy": Pages.staticPage(m,"Privacy Policy","Authentication credentials are managed by Firebase Auth; passwords are never stored in Firestore."); break;
+          case "/terms": Pages.staticPage(m,"Terms & Conditions","All orders, UPI payments, and PRL Coin transfers are governed by Pawan Retail Limited terms."); break;
+          case "/shipping-return": Pages.staticPage(m,"Shipping & Return Policy","Orders ship with standard charges configured per item. Delivered items support return requests from Order Details."); break;
           case "/admin": await Pages.adminDashboard(m); break;
           case "/admin-customers": await Pages.adminCustomers(m); break;
           case "/admin-products": await Pages.adminProducts(m); break;
@@ -676,6 +723,8 @@
           case "/admin-payments": await Pages.adminPayments(m); break;
           case "/admin-transfers": await Pages.adminTransfers(m); break;
           case "/admin-referrals": await Pages.adminReferrals(m); break;
+          case "/admin-notifications": await Pages.adminNotifications(m); break;
+          case "/admin-support": await Pages.adminSupport(m); break;
           case "/admin-settings": await Pages.adminSettings(m); break;
           case "/admin-logs": await Pages.adminLogs(m); break;
           default: await Pages.home(m); break;
@@ -684,6 +733,8 @@
       window.scrollTo(0,0);
     }
 
+    const hideSplash = () => document.getElementById("splash")?.classList.add("hidden");
+    setTimeout(hideSplash, 2500);
     window.addEventListener("hashchange",render);
     if(!location.hash) location.hash="#/home";
     loadSettings().then(()=>render());
@@ -691,10 +742,10 @@
       try{
         await syncUser(user);
         if(user&&S.profile&&["BANNED","SUSPENDED","DEACTIVATED"].includes(String(S.profile.status||"").toUpperCase())){
-          await signOut(auth); toast(`Account ${S.profile.status}.`,"err"); go("#/login"); return;
+          await signOut(auth); toast(`Account ${S.profile.status}.`,"err"); hideSplash(); go("#/login"); return;
         }
-        render();
-      }catch(e){ toast(e.message,"err"); }
+        hideSplash(); render();
+      }catch(e){ hideSplash(); toast(e.message,"err"); }
     });
   </script>
 </body>
