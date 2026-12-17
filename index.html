@@ -291,19 +291,17 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. FIREBASE CONFIG (Project: pawan-retail-limited07)
+    // 1. FIREBASE CONFIG (Project: pawan-retail-limited07 — Auth + Firestore ONLY)
     // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
+    const firebaseConfig = {
+      apiKey: "AIzaSyAZy_JeQH7Ofvqru2DME1EsH59Yh5JtRjs",
       authDomain: "pawan-retail-limited07.firebaseapp.com",
       projectId: "pawan-retail-limited07",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_FIREBASE_APP_ID"
+      messagingSenderId: "595261097611",
+      appId: "1:595261097611:web:88a136d144129b142b368e"
     };
-    const IS_CONFIG_PLACEHOLDER =
-      FIREBASE_CONFIG.apiKey.startsWith("YOUR_") || FIREBASE_CONFIG.appId.startsWith("YOUR_");
 
-    const app = initializeApp(FIREBASE_CONFIG);
+    const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     setPersistence(auth, browserLocalPersistence).catch(() => {});
@@ -345,7 +343,7 @@
     };
 
     // =========================================================================
-    // 3. HELPERS & VALIDATION
+    // 3. HELPERS, VALIDATION & AUTO PRL ID GENERATOR
     // =========================================================================
     const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#14141c"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#d4af37" font-family="Georgia,serif" font-size="38" font-weight="bold">PRL</text><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#8b8880" font-family="sans-serif" font-size="13" letter-spacing="3">PAWAN RETAIL</text></svg>`
@@ -380,6 +378,46 @@
       const e = ad.endDate ? Date.parse(ad.endDate) + 86399999 : 0;
       return (!s || now >= s) && (!e || now <= e);
     };
+
+    // System-only auto-generator for Official PRL ID (users cannot pick on registration)
+    async function generateUniquePrlId(uid) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const candidates = [
+        "PRL" + uid.replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase()
+      ];
+      for (let i = 0; i < 6; i++) {
+        let code = "PRL";
+        for (let j = 0; j < 6; j++) code += chars[Math.floor(Math.random() * chars.length)];
+        candidates.push(code);
+      }
+      for (const id of candidates) {
+        const snap = await getDoc(doc(db, "prlIdIndex", id));
+        if (!snap.exists() || snap.data().uid === uid) return id;
+      }
+      return "PRL" + uid.replace(/[^a-zA-Z0-9]/g, "").slice(0, 10).toUpperCase();
+    }
+
+    // Resolve Email OR Mobile OR PRL ID to Email for Firebase Auth Login / Password Reset
+    async function resolveLoginEmail(identifierRaw) {
+      const identifier = String(identifierRaw || "").trim();
+      if (!identifier) throw new Error("Enter Email, Mobile Number, or PRL ID.");
+      if (identifier.includes("@")) return identifier;
+
+      if (validateIndianMobile(identifier)) {
+        const mSnap = await getDoc(doc(db, "mobileIndex", identifier));
+        if (!mSnap.exists() || !mSnap.data().email) {
+          throw new Error("Mobile number not linked for quick login yet. Please login with Email once.");
+        }
+        return mSnap.data().email;
+      }
+
+      const prlId = identifier.toUpperCase();
+      const pSnap = await getDoc(doc(db, "prlIdIndex", prlId));
+      if (!pSnap.exists() || !pSnap.data().email) {
+        throw new Error("PRL ID not found or not linked for quick login. Please login with Email once.");
+      }
+      return pSnap.data().email;
+    }
 
     function showToast(msg, type = "info") {
       const stack = document.getElementById("toast-stack");
@@ -451,12 +489,34 @@
         state.coupons = coupSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
       } catch (err) {
         console.error(err);
-        state.storeError = IS_CONFIG_PLACEHOLDER
-          ? "Update FIREBASE_CONFIG keys inside index.html for project pawan-retail-limited07."
-          : (err.message || "Unable to load Firestore storefront.");
+        state.storeError = err.message || "Unable to load Firestore storefront.";
       } finally {
         state.loadingStore = false; render();
       }
+    }
+
+    async function syncIdentityIndexes(user, profile) {
+      const email = user.email || profile.email || "";
+      if (!email) return;
+      try {
+        if (!profile.prlId) {
+          const autoId = await generateUniquePrlId(user.uid);
+          profile.prlId = autoId;
+          await setDoc(doc(db, "users", user.uid), { prlId: autoId }, { merge: true });
+          await setDoc(doc(db, "prlIdIndex", autoId), { uid: user.uid, email }, { merge: true });
+        } else {
+          const pSnap = await getDoc(doc(db, "prlIdIndex", profile.prlId));
+          if (!pSnap.exists() || (pSnap.data().uid === user.uid && pSnap.data().email !== email)) {
+            await setDoc(doc(db, "prlIdIndex", profile.prlId), { uid: user.uid, email }, { merge: true });
+          }
+        }
+        if (profile.mobile && validateIndianMobile(profile.mobile)) {
+          const mSnap = await getDoc(doc(db, "mobileIndex", profile.mobile));
+          if (!mSnap.exists() || (mSnap.data().uid === user.uid && mSnap.data().email !== email)) {
+            await setDoc(doc(db, "mobileIndex", profile.mobile), { uid: user.uid, email }, { merge: true });
+          }
+        }
+      } catch (e) { console.warn("Index sync skipped:", e.message); }
     }
 
     async function loadUserContext(user) {
@@ -483,6 +543,7 @@
         state.needsProfileRecovery = false;
         state.profile = normalizeUser(userDoc.data(), user.uid);
         state.legacyAdminWarning = !hasAdminRecord && state.profile.role === "admin";
+        await syncIdentityIndexes(user, state.profile);
         await refreshUserCollections(user.uid);
       } catch (err) {
         console.error(err);
@@ -645,6 +706,7 @@
 
       main.innerHTML = `
         ${state.legacyAdminWarning ? `<div class="panel-card gold-outline xs"><strong>Admin Security Setup Needed:</strong> Your profile has <code>role: admin</code>, but <code>admins/${escapeHtml(state.user.uid)}</code> is missing. Create it in Firestore Console to enable protected Admin rules.</div>` : ""}
+        ${state.profile?.prlId ? `<div class="panel-card gold-outline" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><div><span class="xs muted">OFFICIAL PRL ID: </span><strong class="gold-text">${escapeHtml(state.profile.prlId)}</strong></div><button class="btn btn-dark btn-sm" data-action="copy-text" data-text="${escapeHtml(state.profile.prlId)}">Copy ID</button></div>` : ""}
         <section class="slider-wrap">
           <div class="slider-track" id="slider-track">
             ${slides.length ? slides.map((s) => `
@@ -977,7 +1039,7 @@
         const batch = writeBatch(db);
 
         batch.set(orderRef, {
-          orderNumber, uid: state.user.uid, customerName: state.profile?.fullName || address.fullName, customerEmail: state.user.email || "",
+          orderNumber, uid: state.user.uid, prlId: state.profile?.prlId || "", customerName: state.profile?.fullName || address.fullName, customerEmail: state.user.email || "",
           items: snapshots, addressSnapshot: { ...address }, subtotal, productDiscount: Math.max(0, regularTotal - subtotal),
           couponCode: appliedCoupon, couponDiscount, shippingCharge, finalAmount, paymentId: payRef.id,
           paymentMethod: payMethod, paymentStatus, paymentVerified: false, utr, orderStatus: "PENDING",
@@ -1003,11 +1065,11 @@
     // =========================================================================
     function renderAccount(main) {
       if (!state.user) {
-        main.innerHTML = `<div class="panel-card gold-outline" style="text-align:center;padding:28px 18px;margin-top:16px"><div class="brand-mark" style="margin:0 auto 12px;width:52px;height:52px">PRL</div><h3>Welcome to PRL</h3><p class="muted small">Login to manage orders, addresses, wishlist &amp; PRL Coin.</p><button class="btn btn-gold btn-full" data-action="open-auth">Login / Register</button></div>`;
+        main.innerHTML = `<div class="panel-card gold-outline" style="text-align:center;padding:28px 18px;margin-top:16px"><div class="brand-mark" style="margin:0 auto 12px;width:52px;height:52px">PRL</div><h3>Welcome to PRL</h3><p class="muted small">Login using your PRL ID, Mobile Number, or Email ID.</p><button class="btn btn-gold btn-full" data-action="open-auth">Login / Register</button></div>`;
         return;
       }
       if (state.needsProfileRecovery) {
-        main.innerHTML = `<div class="panel-card gold-outline" style="text-align:center;padding:24px"><h3>Complete Your PRL Profile</h3><p class="muted small">Authenticated UID: <code>${escapeHtml(state.user.uid)}</code></p><button class="btn btn-gold" data-action="open-profile-recovery">Complete Profile</button></div>`;
+        main.innerHTML = `<div class="panel-card gold-outline" style="text-align:center;padding:24px"><h3>Complete Your PRL Profile</h3><p class="muted small">Authenticated UID: <code>${escapeHtml(state.user.uid)}</code></p><button class="btn btn-gold" data-action="open-profile-recovery">Generate PRL ID &amp; Complete Profile</button></div>`;
         return;
       }
       if (state.accountSubView !== "menu") return renderAccountSubView(main);
@@ -1019,8 +1081,8 @@
             <div class="brand-mark" style="width:52px;height:52px;border-radius:16px">${escapeHtml((p.fullName || state.user.email || "P").slice(0, 2).toUpperCase())}</div>
             <div style="flex:1;min-width:0">
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><h3 style="margin:0;font-size:17px">${escapeHtml(p.fullName || "PRL Member")}</h3><span class="pill-badge ${state.isAdmin ? "pill-gold" : "pill-dark"}">${escapeHtml(state.isAdmin ? "ADMIN" : p.role || "CUSTOMER")}</span></div>
-              <div class="xs muted">${escapeHtml(state.user.email || "")}</div>
-              <div class="xs gold-text" style="font-weight:700">PRL ID: ${escapeHtml(p.prlId || "—")} &bull; ${state.user.emailVerified ? "Verified" : "Unverified"}</div>
+              <div class="xs muted">${escapeHtml(state.user.email || "")} &bull; ${escapeHtml(p.mobile || "")}</div>
+              <div class="xs gold-text" style="font-weight:800;margin-top:3px">OFFICIAL PRL ID: ${escapeHtml(p.prlId || "—")} &bull; ${state.user.emailVerified ? "Verified" : "Unverified"}</div>
             </div>
           </div>
           ${!state.user.emailVerified ? `<button class="btn btn-outline-gold btn-sm btn-full" style="margin-top:10px" data-action="resend-verify">Resend Verification Email</button>` : ""}
@@ -1028,7 +1090,7 @@
         ${state.isAdmin ? `<button class="menu-tile gold-outline" data-action="acc-sub" data-sub="admin"><div class="menu-tile-left"><div class="menu-icon-box">${ICONS.shield}</div><div><strong>PRL Admin Panel</strong><div class="xs gold-text">Full Store, UTR, Ads &amp; Coin Control</div></div></div>${ICONS.chevronRight}</button>` : ""}
         ${[
           ["profile", "Personal Info & Edit Profile", ICONS.account],
-          ["prlid", `PRL User ID (${p.prlId || "—"})`, ICONS.star],
+          ["prlid", `Official PRL ID (${p.prlId || "—"})`, ICONS.star],
           ["orders", `My Orders (${state.orders.length})`, ICONS.truck],
           ["addresses", `My Addresses (${state.addresses.length})`, ICONS.mapPin],
           ["wishlist", `Wishlist (${state.wishlist.length})`, ICONS.heart],
@@ -1048,9 +1110,9 @@
       const p = state.profile || {};
 
       if (sub === "profile") {
-        main.innerHTML = `${head("Edit Profile")}<form id="edit-profile-form" class="panel-card"><div class="form-group"><label class="form-label">Full Name</label><input name="fullName" class="form-input" value="${escapeHtml(p.fullName)}" required /></div><div class="form-group"><label class="form-label">Mobile (10-digit)</label><input name="mobile" class="form-input" maxlength="10" value="${escapeHtml(p.mobile)}" required /></div><div class="form-group"><label class="form-label">Role (Locked)</label><input class="form-input" value="${escapeHtml(p.role)}" disabled /></div><button type="submit" class="btn btn-gold btn-full">Save Profile</button></form>`;
+        main.innerHTML = `${head("Edit Profile")}<form id="edit-profile-form" class="panel-card"><div class="form-group"><label class="form-label">Official PRL ID (Locked)</label><input class="form-input" value="${escapeHtml(p.prlId)}" disabled /></div><div class="form-group"><label class="form-label">Full Name</label><input name="fullName" class="form-input" value="${escapeHtml(p.fullName)}" required /></div><div class="form-group"><label class="form-label">Mobile (10-digit)</label><input name="mobile" class="form-input" maxlength="10" value="${escapeHtml(p.mobile)}" required /></div><div class="form-group"><label class="form-label">Role (Locked)</label><input class="form-input" value="${escapeHtml(p.role)}" disabled /></div><button type="submit" class="btn btn-gold btn-full">Save Profile</button></form>`;
       } else if (sub === "prlid") {
-        main.innerHTML = `${head("PRL User ID")}<div class="panel-card gold-outline"><div class="xs muted">Current PRL ID</div><h3 class="gold-text" style="margin:4px 0">${escapeHtml(p.prlId)}</h3><button class="btn btn-dark btn-sm" data-action="copy-text" data-text="${escapeHtml(p.prlId)}">Copy ID</button></div><form id="id-change-form" class="panel-card"><h4 style="margin:0 0 8px">Request ID Change</h4><input name="requestedPrlId" class="form-input" placeholder="New PRL ID (4-20 chars)" required style="margin-bottom:8px" /><input name="reason" class="form-input" placeholder="Reason" required style="margin-bottom:8px" /><button type="submit" class="btn btn-outline-gold btn-full">Submit Request</button></form>${state.idChangeRequests.map((r) => `<div class="panel-card small"><strong>${escapeHtml(r.requestedPrlId)}</strong> &bull; ${escapeHtml(r.status)}</div>`).join("")}`;
+        main.innerHTML = `${head("Official PRL User ID")}<div class="panel-card gold-outline"><div class="xs muted">Your Permanent System-Generated PRL ID</div><h2 class="gold-text" style="margin:6px 0">${escapeHtml(p.prlId)}</h2><p class="xs muted" style="margin:0 0 10px">You can use this PRL ID, your Mobile Number, or your Email to log in anytime.</p><button class="btn btn-dark btn-sm" data-action="copy-text" data-text="${escapeHtml(p.prlId)}">Copy Official ID</button></div><form id="id-change-form" class="panel-card"><h4 style="margin:0 0 8px">Request Admin ID Change</h4><input name="requestedPrlId" class="form-input" placeholder="Requested PRL ID (4-20 chars)" required style="margin-bottom:8px" /><input name="reason" class="form-input" placeholder="Reason for Admin review" required style="margin-bottom:8px" /><button type="submit" class="btn btn-outline-gold btn-full">Submit Request to Admin</button></form>${state.idChangeRequests.map((r) => `<div class="panel-card small"><strong>${escapeHtml(r.requestedPrlId)}</strong> &bull; ${escapeHtml(r.status)}</div>`).join("")}`;
       } else if (sub === "orders") {
         main.innerHTML = `${head("My Orders")}${state.orders.map((o) => `<div class="panel-card"><div style="display:flex;justify-content:space-between"><strong>${escapeHtml(o.orderNumber)}</strong><span class="pill-badge pill-gold">${escapeHtml(o.orderStatus)}</span></div><div class="xs muted" style="margin:4px 0">${formatDateTime(o.createdAt)} • ${formatINR(o.finalAmount)} • ${escapeHtml(o.paymentStatus)}</div><button class="btn btn-outline-gold btn-sm" data-action="track-order" data-id="${escapeHtml(o.id)}">Track Order</button></div>`).join("") || `<div class="empty-state"><p class="muted small">No orders yet.</p></div>`}`;
       } else if (sub === "addresses") {
@@ -1118,7 +1180,7 @@
 
       if (t === "overview") html = `<div class="stat-grid stat-grid-4"><div class="stat-card"><div class="xs muted">Revenue</div><div class="stat-val gold-text">${formatINR(rev)}</div></div><div class="stat-card"><div class="xs muted">Orders</div><div class="stat-val">${ad.orders.length}</div></div><div class="stat-card"><div class="xs muted">Pending UTR</div><div class="stat-val">${pendingUtrs.length}</div></div><div class="stat-card"><div class="xs muted">Users</div><div class="stat-val">${ad.users.length}</div></div></div><button class="btn btn-outline-gold btn-full" data-action="admin-refresh">${ICONS.refresh} Refresh Admin Data</button>`;
       else if (t === "utr") html = pendingUtrs.map((p) => `<div class="panel-card gold-outline"><div style="display:flex;justify-content:space-between"><strong>${escapeHtml(p.orderNumber)}</strong><strong class="gold-text">${formatINR(p.amount)}</strong></div><div class="xs" style="margin:6px 0">UTR: <code>${escapeHtml(p.utr)}</code></div><div style="display:flex;gap:8px"><button class="btn btn-emerald btn-sm btn-full" data-action="admin-verify-utr" data-pay="${escapeHtml(p.id)}" data-order="${escapeHtml(p.orderId)}" data-ok="1">Verify</button><button class="btn btn-danger btn-sm btn-full" data-action="admin-verify-utr" data-pay="${escapeHtml(p.id)}" data-order="${escapeHtml(p.orderId)}" data-ok="0">Reject</button></div></div>`).join("") || `<div class="empty-state"><p class="muted small">No pending UTRs.</p></div>`;
-      else if (t === "orders") html = ad.orders.map((o) => `<div class="panel-card small"><div style="display:flex;justify-content:space-between"><strong>${escapeHtml(o.orderNumber)}</strong><strong>${formatINR(o.finalAmount)}</strong></div><div class="xs muted">${escapeHtml(o.customerName)} • ${escapeHtml(o.paymentMethod)}: ${escapeHtml(o.paymentStatus)}</div><div style="display:flex;gap:8px;margin-top:6px"><select class="form-select admin-ord-status" data-id="${escapeHtml(o.id)}" style="padding:6px;font-size:12px">${["PENDING","CONFIRMED","PROCESSING","SHIPPED","OUT_FOR_DELIVERY","DELIVERED","CANCELLED"].map((s) => `<option ${o.orderStatus === s ? "selected" : ""}>${s}</option>`).join("")}</select><button class="btn btn-dark btn-sm" data-action="track-order" data-id="${escapeHtml(o.id)}">View</button></div></div>`).join("");
+      else if (t === "orders") html = ad.orders.map((o) => `<div class="panel-card small"><div style="display:flex;justify-content:space-between"><strong>${escapeHtml(o.orderNumber)}</strong><strong>${formatINR(o.finalAmount)}</strong></div><div class="xs muted">${escapeHtml(o.customerName)} (${escapeHtml(o.prlId || "—")}) • ${escapeHtml(o.paymentMethod)}: ${escapeHtml(o.paymentStatus)}</div><div style="display:flex;gap:8px;margin-top:6px"><select class="form-select admin-ord-status" data-id="${escapeHtml(o.id)}" style="padding:6px;font-size:12px">${["PENDING","CONFIRMED","PROCESSING","SHIPPED","OUT_FOR_DELIVERY","DELIVERED","CANCELLED"].map((s) => `<option ${o.orderStatus === s ? "selected" : ""}>${s}</option>`).join("")}</select><button class="btn btn-dark btn-sm" data-action="track-order" data-id="${escapeHtml(o.id)}">View</button></div></div>`).join("");
       else if (t === "payments") html = ad.payments.map((p) => `<div class="panel-card small"><strong>${escapeHtml(p.orderNumber)} (${escapeHtml(p.method)})</strong> • ${formatINR(p.amount)} • <span class="gold-text">${escapeHtml(p.status)}</span> ${p.utr ? "• " + escapeHtml(p.utr) : ""}</div>`).join("");
       else if (t === "cod") html = `<div class="panel-card" style="display:flex;justify-content:space-between;align-items:center"><strong>COD: ${state.settings.codEnabled ? "Enabled" : "Disabled"}</strong><button class="btn btn-outline-gold btn-sm" data-action="admin-toggle-cod">Toggle</button></div>` + ad.orders.filter((o) => o.paymentMethod === "COD").map((o) => `<div class="panel-card small"><strong>${escapeHtml(o.orderNumber)}</strong> • ${formatINR(o.finalAmount)} • ${escapeHtml(o.paymentStatus)} ${o.paymentStatus !== "PAID" ? `<button class="btn btn-emerald btn-sm" data-action="admin-cod-paid" data-order="${escapeHtml(o.id)}" data-pay="${escapeHtml(o.paymentId || "")}">Mark Collected</button>` : ""}</div>`).join("");
       else if (t === "products") html = `<button class="btn btn-gold btn-full" style="margin-bottom:10px" data-action="admin-prod-modal">+ Add Product</button>` + state.products.map((p) => `<div class="panel-card small" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${escapeHtml(p.name)}</strong><div class="xs muted">${formatINR(effectivePrice(p))} • Stock: ${p.stock ?? 0}</div></div><div style="display:flex;gap:6px"><button class="btn btn-dark btn-sm" data-action="admin-prod-modal" data-id="${escapeHtml(p.id)}">Edit</button><button class="btn btn-danger btn-sm" data-action="admin-del-doc" data-col="products" data-id="${escapeHtml(p.id)}">${ICONS.trash}</button></div></div>`).join("");
@@ -1143,7 +1205,7 @@
     }
 
     // =========================================================================
-    // 9. MODALS
+    // 9. MODALS (Auto PRL ID Registration, 3-Way Login, Recovery, Editors)
     // =========================================================================
     const openModal = (html) => { document.getElementById("modal-root").innerHTML = `<div class="modal-backdrop" id="modal-backdrop"><div class="modal-sheet">${html}</div></div>`; };
     const closeModal = () => { document.getElementById("modal-root").innerHTML = ""; };
@@ -1152,13 +1214,48 @@
       openModal(`
         <div class="modal-head"><div><span class="xs gold-text">PAWAN RETAIL LIMITED</span><h3 style="margin:2px 0 0">${mode === "register" ? "Create Account" : "Sign In"}</h3></div><button class="icon-btn" data-action="close-modal">${ICONS.close}</button></div>
         ${mode === "register"
-          ? `<form id="auth-register-form"><input name="fullName" class="form-input" placeholder="Full Name" required style="margin-bottom:8px" /><div class="grid-2" style="margin-bottom:8px"><input name="mobile" class="form-input" maxlength="10" placeholder="10-digit Mobile" required /><input name="prlId" class="form-input" placeholder="PRL ID (4-20 chars)" required /></div><input name="email" type="email" class="form-input" placeholder="Email" required style="margin-bottom:8px" /><input name="password" type="password" minlength="6" class="form-input" placeholder="Password (6+ chars)" required style="margin-bottom:8px" /><input name="referralCode" class="form-input" placeholder="Referral Code (Optional)" style="margin-bottom:10px" /><button class="btn btn-gold btn-full">Register</button><p class="xs muted" style="text-align:center;margin-top:10px">Existing customer? <button type="button" class="gold-text" data-action="auth-switch" data-mode="login">Login</button></p></form>`
-          : `<form id="auth-login-form"><input name="email" type="email" class="form-input" placeholder="Email" required style="margin-bottom:8px" /><input name="password" type="password" class="form-input" placeholder="Password" required style="margin-bottom:10px" /><button class="btn btn-gold btn-full">Login</button><div style="display:flex;justify-content:space-between;margin-top:10px" class="xs"><button type="button" class="muted" data-action="auth-reset">Forgot Password?</button><button type="button" class="gold-text" data-action="auth-switch" data-mode="register">Create Account</button></div></form>`}`);
+          ? `<div class="panel-card gold-outline xs" style="margin-bottom:12px">Your unique <strong>Official PRL ID</strong> will be generated automatically first upon registration. Users cannot manually select an ID.</div>
+             <form id="auth-register-form">
+               <input name="fullName" class="form-input" placeholder="Full Name" required style="margin-bottom:8px" />
+               <input name="mobile" class="form-input" maxlength="10" placeholder="10-digit Mobile Number" required style="margin-bottom:8px" />
+               <input name="email" type="email" class="form-input" placeholder="Email Address" required style="margin-bottom:8px" />
+               <input name="password" type="password" minlength="6" class="form-input" placeholder="Password (6+ chars)" required style="margin-bottom:8px" />
+               <input name="referralCode" class="form-input" placeholder="Referral Code (Optional)" style="margin-bottom:10px" />
+               <button class="btn btn-gold btn-full">Register &amp; Generate Official PRL ID</button>
+               <p class="xs muted" style="text-align:center;margin-top:10px">Existing customer? <button type="button" class="gold-text" data-action="auth-switch" data-mode="login">Login</button></p>
+             </form>`
+          : `<form id="auth-login-form">
+               <label class="form-label">PRL ID / Mobile Number / Email</label>
+               <input name="identifier" type="text" class="form-input" placeholder="e.g. PRL8K4M92 or 9876543210 or email" required style="margin-bottom:10px" />
+               <label class="form-label">Password</label>
+               <input name="password" type="password" class="form-input" placeholder="Enter password" required style="margin-bottom:12px" />
+               <button class="btn btn-gold btn-full">Login</button>
+               <div style="display:flex;justify-content:space-between;margin-top:10px" class="xs">
+                 <button type="button" class="muted" data-action="auth-reset">Forgot Password?</button>
+                 <button type="button" class="gold-text" data-action="auth-switch" data-mode="register">Create Account</button>
+               </div>
+             </form>`}`);
+    }
+
+    function openWelcomeIdModal(prlId, email, mobile) {
+      openModal(`
+        <div style="text-align:center;padding:12px 6px">
+          <div class="brand-mark" style="margin:0 auto 12px;width:54px;height:54px;font-size:20px">PRL</div>
+          <span class="pill-badge pill-gold">ACCOUNT CREATED</span>
+          <h3 style="margin:10px 0 4px">Your Official PRL ID</h3>
+          <div class="panel-card gold-outline" style="margin:12px 0">
+            <div style="font-size:24px;font-weight:800;letter-spacing:1.4px" class="gold-text">${escapeHtml(prlId)}</div>
+            <button class="btn btn-outline-gold btn-sm" style="margin-top:8px" data-action="copy-text" data-text="${escapeHtml(prlId)}">Copy Official PRL ID</button>
+          </div>
+          <p class="xs muted">This is your permanent PRL ID. You can sign in anytime using:<br/><strong>${escapeHtml(prlId)}</strong> &bull; <strong>${escapeHtml(mobile)}</strong> &bull; <strong>${escapeHtml(email)}</strong></p>
+          <button class="btn btn-gold btn-full" data-action="close-modal">Continue Shopping</button>
+        </div>
+      `);
     }
 
     function openProfileRecoveryModal() {
       if (!state.user) return;
-      openModal(`<div class="modal-head"><div><span class="xs gold-text">PROFILE RECOVERY</span><h3 style="margin:2px 0 0">Complete Your PRL Profile</h3></div></div><p class="xs muted">Existing UID: <code>${escapeHtml(state.user.uid)}</code></p><form id="profile-recovery-form"><input name="fullName" class="form-input" placeholder="Full Name" required style="margin-bottom:8px" /><input name="mobile" class="form-input" maxlength="10" placeholder="10-digit Mobile" required style="margin-bottom:8px" /><input name="prlId" class="form-input" placeholder="Desired PRL ID (4-20 chars)" required style="margin-bottom:10px" /><button class="btn btn-gold btn-full">Save Profile</button></form>`);
+      openModal(`<div class="modal-head"><div><span class="xs gold-text">PROFILE RECOVERY</span><h3 style="margin:2px 0 0">Complete Your PRL Profile</h3></div></div><p class="xs muted">Existing UID: <code>${escapeHtml(state.user.uid)}</code><br/>Your official PRL ID will be auto-generated immediately on save.</p><form id="profile-recovery-form"><input name="fullName" class="form-input" placeholder="Full Name" required style="margin-bottom:8px" /><input name="mobile" class="form-input" maxlength="10" placeholder="10-digit Mobile" required style="margin-bottom:10px" /><button class="btn btn-gold btn-full">Generate PRL ID &amp; Save</button></form>`);
     }
 
     function openAddressModal(existingId = "") {
@@ -1237,7 +1334,14 @@
       else if (act === "logout") { await signOut(auth); state.accountSubView = "menu"; showToast("Signed out."); }
       else if (act === "resend-verify" && state.user) { await sendEmailVerification(state.user); showToast("Verification email sent!", "success"); }
       else if (act === "send-reset-current" && state.user?.email) { await sendPasswordResetEmail(auth, state.user.email); showToast("Reset link sent!", "success"); }
-      else if (act === "auth-reset") { const em = document.querySelector('#auth-login-form input[name="email"]')?.value?.trim(); if (!em) return showToast("Enter email first.", "error"); await sendPasswordResetEmail(auth, em); showToast("Reset link sent!", "success"); }
+      else if (act === "auth-reset") {
+        try {
+          const ident = document.querySelector('#auth-login-form input[name="identifier"]')?.value?.trim();
+          const email = await resolveLoginEmail(ident);
+          await sendPasswordResetEmail(auth, email);
+          showToast(`Password reset link sent to ${email}!`, "success");
+        } catch (err) { showToast(err.message, "error"); }
+      }
       else if (act === "open-add-address") openAddressModal("");
       else if (act === "addr-edit") openAddressModal(btn.dataset.id);
       else if (act === "addr-delete") { await deleteDoc(doc(db, "addresses", btn.dataset.id)); await refreshUserCollections(state.user.uid); render(); }
@@ -1301,9 +1405,10 @@
         const newId = btn.dataset.new, oldId = btn.dataset.old, uid = btn.dataset.uid;
         const idxSnap = await getDoc(doc(db, "prlIdIndex", newId));
         if (idxSnap.exists() && idxSnap.data().uid !== uid) return showToast("PRL ID already taken.", "error");
+        const targetUser = state.adminData.users.find((u) => u.uid === uid);
         const b = writeBatch(db);
         if (oldId) b.delete(doc(db, "prlIdIndex", oldId));
-        b.set(doc(db, "prlIdIndex", newId), { uid, updatedAt: serverTimestamp() });
+        b.set(doc(db, "prlIdIndex", newId), { uid, email: targetUser?.email || "", updatedAt: serverTimestamp() });
         b.update(doc(db, "users", uid), { prlId: newId });
         b.update(doc(db, "idChangeRequests", btn.dataset.id), { status: "APPROVED" });
         await b.commit(); await writeAdminLog("ID_CHANGE_APPROVED", uid, newId); await loadAdminData(); render();
@@ -1329,59 +1434,68 @@
       const btn = form.querySelector('button[type="submit"]');
 
       if (form.id === "auth-login-form") {
-        await withLock("login", btn, async () => { await signInWithEmailAndPassword(auth, val("email"), val("password")); closeModal(); showToast("Welcome back!", "success"); });
+        await withLock("login", btn, async () => {
+          const email = await resolveLoginEmail(val("identifier"));
+          await signInWithEmailAndPassword(auth, email, val("password"));
+          closeModal();
+          showToast("Welcome back!", "success");
+        });
       }
       else if (form.id === "auth-register-form") {
         await withLock("reg", btn, async () => {
-          const fullName = val("fullName"), mobile = val("mobile"), prlId = val("prlId").toUpperCase(), email = val("email"), password = val("password"), refIn = val("referralCode").toUpperCase();
+          const fullName = val("fullName"), mobile = val("mobile"), email = val("email"), password = val("password"), refIn = val("referralCode").toUpperCase();
           if (!validateIndianMobile(mobile)) throw new Error("Enter valid 10-digit Indian mobile.");
-          if (!validatePrlId(prlId)) throw new Error("PRL ID must be 4–20 alphanumeric characters.");
-          const [mIdx, pIdx] = await Promise.all([getDoc(doc(db, "mobileIndex", mobile)), getDoc(doc(db, "prlIdIndex", prlId))]);
+          const mIdx = await getDoc(doc(db, "mobileIndex", mobile));
           if (mIdx.exists()) throw new Error("Mobile number already registered.");
-          if (pIdx.exists()) throw new Error("PRL ID already taken.");
           let refDoc = null;
           if (refIn) { refDoc = await getDoc(doc(db, "referralCodes", refIn)); if (!refDoc.exists()) throw new Error("Invalid referral code."); }
+
           const cred = await createUserWithEmailAndPassword(auth, email, password);
-          const uid = cred.user.uid, myRefCode = "PRL" + uid.slice(0, 6).toUpperCase();
+          const uid = cred.user.uid;
+          // Auto-create Official PRL ID immediately as first identity step
+          const prlId = await generateUniquePrlId(uid);
+          const myRefCode = "REF" + uid.slice(0, 6).toUpperCase();
+
           const b = writeBatch(db);
+          b.set(doc(db, "prlIdIndex", prlId), { uid, email, createdAt: serverTimestamp() });
           b.set(doc(db, "users", uid), { uid, fullName, email, mobile, prlId, role: "customer", status: "active", referralCode: myRefCode, createdAt: serverTimestamp() });
-          b.set(doc(db, "mobileIndex", mobile), { uid, createdAt: serverTimestamp() });
-          b.set(doc(db, "prlIdIndex", prlId), { uid, createdAt: serverTimestamp() });
+          b.set(doc(db, "mobileIndex", mobile), { uid, email, createdAt: serverTimestamp() });
           b.set(doc(db, "referralCodes", myRefCode), { uid, code: myRefCode, createdAt: serverTimestamp() });
           if (refDoc && refDoc.data().uid !== uid) b.set(doc(db, "referrals", uid), { referrerUid: refDoc.data().uid, referredUid: uid, code: refIn, rewardStatus: "PENDING", createdAt: serverTimestamp() });
           await b.commit();
           sendEmailVerification(cred.user).catch(() => {});
-          closeModal(); showToast("Account created!", "success");
+          openWelcomeIdModal(prlId, email, mobile);
         });
       }
       else if (form.id === "profile-recovery-form") {
         await withLock("rec", btn, async () => {
-          const uid = state.user.uid, fullName = val("fullName"), mobile = val("mobile"), prlId = val("prlId").toUpperCase();
+          const uid = state.user.uid, fullName = val("fullName"), mobile = val("mobile"), email = state.user.email || "";
           if (!validateIndianMobile(mobile)) throw new Error("Valid 10-digit Indian mobile required.");
-          if (!validatePrlId(prlId)) throw new Error("PRL ID must be 4–20 alphanumeric.");
-          const [mIdx, pIdx] = await Promise.all([getDoc(doc(db, "mobileIndex", mobile)), getDoc(doc(db, "prlIdIndex", prlId))]);
+          const mIdx = await getDoc(doc(db, "mobileIndex", mobile));
           if (mIdx.exists() && mIdx.data().uid !== uid) throw new Error("Mobile already linked to another account.");
-          if (pIdx.exists() && pIdx.data().uid !== uid) throw new Error("PRL ID already taken.");
-          const myRef = "PRL" + uid.slice(0, 6).toUpperCase();
+          const prlId = await generateUniquePrlId(uid);
+          const myRef = "REF" + uid.slice(0, 6).toUpperCase();
           const b = writeBatch(db);
-          b.set(doc(db, "users", uid), { uid, fullName, email: state.user.email || "", mobile, prlId, role: "customer", status: "active", referralCode: myRef, recoveredAt: serverTimestamp() }, { merge: true });
-          b.set(doc(db, "mobileIndex", mobile), { uid });
-          b.set(doc(db, "prlIdIndex", prlId), { uid });
+          b.set(doc(db, "prlIdIndex", prlId), { uid, email });
+          b.set(doc(db, "users", uid), { uid, fullName, email, mobile, prlId, role: "customer", status: "active", referralCode: myRef, recoveredAt: serverTimestamp() }, { merge: true });
+          b.set(doc(db, "mobileIndex", mobile), { uid, email });
           b.set(doc(db, "referralCodes", myRef), { uid, code: myRef });
           await b.commit();
-          closeModal(); await loadUserContext(state.user); showToast("Profile recovered!", "success");
+          await loadUserContext(state.user);
+          openWelcomeIdModal(prlId, email, mobile);
         });
       }
       else if (form.id === "edit-profile-form") {
         await withLock("editprof", btn, async () => {
           const uid = state.user.uid, fullName = val("fullName"), mobile = val("mobile"), oldMob = state.profile?.mobile || "";
+          const email = state.user.email || state.profile?.email || "";
           if (!validateIndianMobile(mobile)) throw new Error("Invalid 10-digit Indian mobile.");
           const b = writeBatch(db);
           if (mobile !== oldMob) {
             const mIdx = await getDoc(doc(db, "mobileIndex", mobile));
             if (mIdx.exists() && mIdx.data().uid !== uid) throw new Error("Mobile already used.");
             if (oldMob) b.delete(doc(db, "mobileIndex", oldMob));
-            b.set(doc(db, "mobileIndex", mobile), { uid });
+            b.set(doc(db, "mobileIndex", mobile), { uid, email });
           }
           b.update(doc(db, "users", uid), { fullName, mobile, updatedAt: serverTimestamp() });
           await b.commit(); await loadUserContext(state.user); showToast("Profile updated!", "success");
@@ -1413,7 +1527,7 @@
           const reqId = val("requestedPrlId").toUpperCase();
           if (!validatePrlId(reqId)) throw new Error("PRL ID must be 4–20 alphanumeric.");
           await addDoc(collection(db, "idChangeRequests"), { uid: state.user.uid, currentPrlId: state.profile?.prlId || "", requestedPrlId: reqId, reason: val("reason"), status: "PENDING", createdAt: serverTimestamp() });
-          await refreshUserCollections(state.user.uid); render(); showToast("Request submitted.", "success");
+          await refreshUserCollections(state.user.uid); render(); showToast("Request sent to Admin.", "success");
         });
       }
       else if (form.id === "support-ticket-form") {
@@ -1428,7 +1542,6 @@
           await refreshUserCollections(state.user.uid); render(); showToast("Reactivation request sent.", "success");
         });
       }
-      // Admin forms
       else if (form.id === "admin-prod-form" && state.isAdmin) {
         await withLock("aprod", btn, async () => {
           const imgs = val("imageUrls").split(/\n+/).map((s) => sanitizeHttpsUrl(s)).filter(Boolean);
